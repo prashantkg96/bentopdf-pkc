@@ -31,7 +31,9 @@ THEME_BOOTSTRAP = """    <script>
           'data-theme',
           t === 'light' ? 'light' : 'dark'
         );
-        if (localStorage.getItem('glass') !== 'off') {
+        // Never chosen: glass on, except on a device short of memory (lite mode).
+        var g = localStorage.getItem('glass');
+        if (g === 'on' || (g !== 'off' && (navigator.deviceMemory || 8) > 2)) {
           document.documentElement.setAttribute('data-glass', 'on');
         }
       })();
