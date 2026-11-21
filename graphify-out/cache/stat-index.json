@@ -61,9 +61,9 @@
     }
   },
   "404.html": {
-    "size": 6256,
-    "mtime_ns": 1788453273072830100,
-    "word_count": 536
+    "size": 6411,
+    "mtime_ns": 1795266828473134800,
+    "word_count": 564
   },
   "CONTRIBUTING.md": {
     "size": 1425,
@@ -101,9 +101,9 @@
     "word_count": 2036
   },
   "about.html": {
-    "size": 11575,
-    "mtime_ns": 1788491497515079500,
-    "word_count": 901
+    "size": 11425,
+    "mtime_ns": 1795267848819255700,
+    "word_count": 929
   },
   "chart/Chart.yaml": {
     "size": 828,
@@ -171,9 +171,9 @@
     "word_count": 1921
   },
   "contact.html": {
-    "size": 4022,
-    "mtime_ns": 1788453273074827900,
-    "word_count": 388
+    "size": 4177,
+    "mtime_ns": 1795266828473134800,
+    "word_count": 416
   },
   "docker-compose.dev.yml": {
     "size": 355,
@@ -1164,9 +1164,9 @@
     "word_count": 192
   },
   "faq.html": {
-    "size": 14783,
-    "mtime_ns": 1788453273074827900,
-    "word_count": 1511
+    "size": 14938,
+    "mtime_ns": 1795266828473134800,
+    "word_count": 1539
   },
   "index.html": {
     "size": 56424,
@@ -1174,9 +1174,9 @@
     "word_count": 4243
   },
   "licensing.html": {
-    "size": 47237,
-    "mtime_ns": 1788504235388583900,
-    "word_count": 3470
+    "size": 47392,
+    "mtime_ns": 1795266828473134800,
+    "word_count": 3498
   },
   "nginx-ipv6.sh": {
     "size": 633,
@@ -1203,29 +1203,29 @@
     }
   },
   "pdf-converter.html": {
-    "size": 24399,
-    "mtime_ns": 1788491497902794200,
-    "word_count": 2044
+    "size": 24022,
+    "mtime_ns": 1795267848995345000,
+    "word_count": 2072
   },
   "pdf-editor.html": {
-    "size": 18032,
-    "mtime_ns": 1788491497903800700,
-    "word_count": 1495
+    "size": 17782,
+    "mtime_ns": 1795267849028379900,
+    "word_count": 1523
   },
   "pdf-merge-split.html": {
-    "size": 15111,
-    "mtime_ns": 1788491497904811400,
-    "word_count": 1312
+    "size": 14909,
+    "mtime_ns": 1795267849056658500,
+    "word_count": 1340
   },
   "pdf-security.html": {
-    "size": 13837,
-    "mtime_ns": 1788453273081749900,
-    "word_count": 1193
+    "size": 13992,
+    "mtime_ns": 1795266828503742700,
+    "word_count": 1221
   },
   "privacy.html": {
-    "size": 8940,
-    "mtime_ns": 1788453273083277000,
-    "word_count": 963
+    "size": 9095,
+    "mtime_ns": 1795266828504084700,
+    "word_count": 991
   },
   "public/CHANGELOG.md": {
     "size": 3174,
@@ -2651,9 +2651,9 @@
     }
   },
   "simple-index.html": {
-    "size": 19147,
-    "mtime_ns": 1788504235473628900,
-    "word_count": 1491
+    "size": 19302,
+    "mtime_ns": 1795266828505091000,
+    "word_count": 1519
   },
   "src/js/canvasEditor.ts": {
     "size": 10802,
@@ -4371,524 +4371,524 @@
     "word_count": 354
   },
   "src/pages/add-attachments.html": {
-    "size": 18504,
-    "mtime_ns": 1788453273163186600,
-    "word_count": 1405
-  },
-  "src/pages/add-blank-page.html": {
-    "size": 17880,
-    "mtime_ns": 1788453273164188600,
-    "word_count": 1401
-  },
-  "src/pages/add-page-labels.html": {
-    "size": 19914,
-    "mtime_ns": 1788453273164188600,
-    "word_count": 1387
-  },
-  "src/pages/add-stamps.html": {
-    "size": 16127,
-    "mtime_ns": 1792738744151770600,
-    "word_count": 1230
-  },
-  "src/pages/add-watermark.html": {
-    "size": 36582,
-    "mtime_ns": 1788491497996390100,
-    "word_count": 2205
-  },
-  "src/pages/adjust-colors.html": {
-    "size": 22111,
-    "mtime_ns": 1788453273166027400,
-    "word_count": 1473
-  },
-  "src/pages/alternate-merge.html": {
-    "size": 17124,
-    "mtime_ns": 1788453273167035400,
-    "word_count": 1334
-  },
-  "src/pages/background-color.html": {
-    "size": 15955,
-    "mtime_ns": 1788453273167035400,
-    "word_count": 1237
-  },
-  "src/pages/bates-numbering.html": {
-    "size": 21805,
-    "mtime_ns": 1788453273168037300,
-    "word_count": 1523
-  },
-  "src/pages/bmp-to-pdf.html": {
-    "size": 16023,
-    "mtime_ns": 1788453273168037300,
-    "word_count": 1281
-  },
-  "src/pages/bookmark.html": {
-    "size": 39129,
-    "mtime_ns": 1792777391521453700,
-    "word_count": 2540
-  },
-  "src/pages/cbz-to-pdf.html": {
-    "size": 16269,
-    "mtime_ns": 1788453273169039000,
-    "word_count": 1293
-  },
-  "src/pages/change-permissions.html": {
-    "size": 20966,
-    "mtime_ns": 1788453273170037900,
-    "word_count": 1521
-  },
-  "src/pages/combine-single-page.html": {
-    "size": 19131,
-    "mtime_ns": 1788453273170037900,
-    "word_count": 1434
-  },
-  "src/pages/compare-pdfs.html": {
-    "size": 44607,
-    "mtime_ns": 1792738744203982100,
-    "word_count": 2952
-  },
-  "src/pages/compress-pdf.html": {
-    "size": 24726,
-    "mtime_ns": 1788453273171034200,
-    "word_count": 1790
-  },
-  "src/pages/crop-pdf.html": {
-    "size": 17850,
-    "mtime_ns": 1788453273172037000,
-    "word_count": 1398
-  },
-  "src/pages/csv-to-pdf.html": {
-    "size": 16215,
-    "mtime_ns": 1788453273172037000,
-    "word_count": 1297
-  },
-  "src/pages/decrypt-pdf.html": {
-    "size": 17087,
-    "mtime_ns": 1788453273173038400,
-    "word_count": 1329
-  },
-  "src/pages/delete-pages.html": {
-    "size": 16051,
-    "mtime_ns": 1788453273173038400,
-    "word_count": 1251
-  },
-  "src/pages/deskew-pdf.html": {
-    "size": 18124,
-    "mtime_ns": 1788453273174037200,
-    "word_count": 1362
-  },
-  "src/pages/digital-sign-pdf.html": {
-    "size": 36780,
-    "mtime_ns": 1788453273174037200,
-    "word_count": 2248
-  },
-  "src/pages/divide-pages.html": {
-    "size": 17760,
-    "mtime_ns": 1788453273175036200,
-    "word_count": 1387
-  },
-  "src/pages/edit-attachments.html": {
-    "size": 15737,
-    "mtime_ns": 1788453273175036200,
-    "word_count": 1230
-  },
-  "src/pages/edit-metadata.html": {
-    "size": 20653,
-    "mtime_ns": 1788453273176035400,
-    "word_count": 1514
-  },
-  "src/pages/edit-pdf.html": {
-    "size": 15894,
-    "mtime_ns": 1792738744235156600,
-    "word_count": 1221
-  },
-  "src/pages/email-to-pdf.html": {
-    "size": 19847,
-    "mtime_ns": 1788491497999393200,
-    "word_count": 1527
-  },
-  "src/pages/encrypt-pdf.html": {
-    "size": 17381,
-    "mtime_ns": 1788453273177034600,
-    "word_count": 1359
-  },
-  "src/pages/epub-to-pdf.html": {
-    "size": 16247,
-    "mtime_ns": 1788453273177034600,
-    "word_count": 1291
-  },
-  "src/pages/extract-attachments.html": {
-    "size": 16076,
-    "mtime_ns": 1788453273178036300,
-    "word_count": 1245
-  },
-  "src/pages/extract-images.html": {
-    "size": 16842,
-    "mtime_ns": 1788453273178036300,
-    "word_count": 1315
-  },
-  "src/pages/extract-pages.html": {
-    "size": 16194,
-    "mtime_ns": 1788453273179544700,
-    "word_count": 1283
-  },
-  "src/pages/extract-tables.html": {
-    "size": 17001,
-    "mtime_ns": 1788453273179544700,
-    "word_count": 1301
-  },
-  "src/pages/fb2-to-pdf.html": {
-    "size": 16198,
-    "mtime_ns": 1788453273180552500,
-    "word_count": 1291
-  },
-  "src/pages/fix-page-size.html": {
-    "size": 21208,
-    "mtime_ns": 1788453273180552500,
-    "word_count": 1586
-  },
-  "src/pages/flatten-pdf.html": {
-    "size": 17183,
-    "mtime_ns": 1788453273180552500,
-    "word_count": 1349
-  },
-  "src/pages/font-to-outline.html": {
-    "size": 17558,
-    "mtime_ns": 1788453273182061900,
-    "word_count": 1388
-  },
-  "src/pages/form-creator.html": {
-    "size": 33614,
-    "mtime_ns": 1792777391523459800,
-    "word_count": 2241
-  },
-  "src/pages/form-filler.html": {
-    "size": 17366,
-    "mtime_ns": 1792738744280302700,
-    "word_count": 1361
-  },
-  "src/pages/header-footer.html": {
-    "size": 20436,
-    "mtime_ns": 1788453273183593700,
-    "word_count": 1486
-  },
-  "src/pages/heic-to-pdf.html": {
-    "size": 16053,
-    "mtime_ns": 1788453273183593700,
-    "word_count": 1281
-  },
-  "src/pages/image-to-pdf.html": {
-    "size": 17476,
-    "mtime_ns": 1788453273184601500,
-    "word_count": 1387
-  },
-  "src/pages/invert-colors.html": {
-    "size": 15636,
-    "mtime_ns": 1788453273184601500,
-    "word_count": 1232
-  },
-  "src/pages/jpg-to-pdf.html": {
-    "size": 17301,
-    "mtime_ns": 1788453273185601300,
-    "word_count": 1384
-  },
-  "src/pages/json-to-pdf.html": {
-    "size": 14787,
-    "mtime_ns": 1788453273185601300,
-    "word_count": 1181
-  },
-  "src/pages/linearize-pdf.html": {
-    "size": 17166,
-    "mtime_ns": 1788453273186610900,
-    "word_count": 1346
-  },
-  "src/pages/markdown-to-pdf.html": {
-    "size": 13116,
-    "mtime_ns": 1792738744281302500,
-    "word_count": 1049
-  },
-  "src/pages/merge-pdf.html": {
-    "size": 22191,
-    "mtime_ns": 1788491497999898600,
-    "word_count": 1702
-  },
-  "src/pages/mobi-to-pdf.html": {
-    "size": 16196,
-    "mtime_ns": 1788453273187604400,
-    "word_count": 1290
-  },
-  "src/pages/n-up-pdf.html": {
-    "size": 19585,
-    "mtime_ns": 1788453273188603000,
-    "word_count": 1500
-  },
-  "src/pages/ocr-pdf.html": {
-    "size": 28930,
-    "mtime_ns": 1788453273188603000,
-    "word_count": 1932
-  },
-  "src/pages/organize-pdf.html": {
-    "size": 17009,
-    "mtime_ns": 1788453273189600100,
-    "word_count": 1301
-  },
-  "src/pages/overlay-pdf.html": {
-    "size": 18770,
-    "mtime_ns": 1788453273189600100,
-    "word_count": 1304
-  },
-  "src/pages/page-dimensions.html": {
-    "size": 17057,
-    "mtime_ns": 1788453273190608600,
-    "word_count": 1304
-  },
-  "src/pages/page-numbers.html": {
-    "size": 18008,
-    "mtime_ns": 1788453273190608600,
-    "word_count": 1358
-  },
-  "src/pages/pdf-booklet.html": {
-    "size": 26356,
-    "mtime_ns": 1788453273191606400,
-    "word_count": 1859
-  },
-  "src/pages/pdf-layers.html": {
-    "size": 19765,
-    "mtime_ns": 1788453273191606400,
-    "word_count": 1558
-  },
-  "src/pages/pdf-multi-tool.html": {
-    "size": 19724,
-    "mtime_ns": 1789079456742904300,
-    "word_count": 1627
-  },
-  "src/pages/pdf-to-bmp.html": {
-    "size": 15414,
-    "mtime_ns": 1788453273192600500,
-    "word_count": 1238
-  },
-  "src/pages/pdf-to-cbz.html": {
-    "size": 24736,
-    "mtime_ns": 1788453273193604400,
-    "word_count": 1645
-  },
-  "src/pages/pdf-to-csv.html": {
-    "size": 15203,
-    "mtime_ns": 1788453273194604300,
-    "word_count": 1237
-  },
-  "src/pages/pdf-to-docx.html": {
-    "size": 16600,
-    "mtime_ns": 1788491498003433300,
-    "word_count": 1295
-  },
-  "src/pages/pdf-to-excel.html": {
-    "size": 15348,
-    "mtime_ns": 1788453273195603500,
-    "word_count": 1242
-  },
-  "src/pages/pdf-to-greyscale.html": {
-    "size": 15565,
-    "mtime_ns": 1788453273195603500,
-    "word_count": 1237
-  },
-  "src/pages/pdf-to-jpg.html": {
-    "size": 17192,
-    "mtime_ns": 1788453273195603500,
-    "word_count": 1358
-  },
-  "src/pages/pdf-to-json.html": {
-    "size": 14271,
-    "mtime_ns": 1788453273197111200,
-    "word_count": 1143
-  },
-  "src/pages/pdf-to-markdown.html": {
-    "size": 16593,
-    "mtime_ns": 1788453273197111200,
-    "word_count": 1314
-  },
-  "src/pages/pdf-to-pdfa.html": {
-    "size": 18040,
-    "mtime_ns": 1788453273198700000,
-    "word_count": 1419
-  },
-  "src/pages/pdf-to-png.html": {
-    "size": 16429,
-    "mtime_ns": 1788453273198700000,
-    "word_count": 1290
-  },
-  "src/pages/pdf-to-svg.html": {
-    "size": 16168,
-    "mtime_ns": 1788453273198700000,
-    "word_count": 1295
-  },
-  "src/pages/pdf-to-text.html": {
-    "size": 17293,
-    "mtime_ns": 1788453273200275800,
-    "word_count": 1370
-  },
-  "src/pages/pdf-to-tiff.html": {
-    "size": 19088,
-    "mtime_ns": 1788453273200275800,
+    "size": 18659,
+    "mtime_ns": 1795266828514827000,
     "word_count": 1433
   },
-  "src/pages/pdf-to-webp.html": {
-    "size": 16458,
-    "mtime_ns": 1788453273201283700,
-    "word_count": 1287
+  "src/pages/add-blank-page.html": {
+    "size": 18035,
+    "mtime_ns": 1795266828514827000,
+    "word_count": 1429
   },
-  "src/pages/pdf-to-zip.html": {
-    "size": 16166,
-    "mtime_ns": 1788453273201283700,
-    "word_count": 1299
+  "src/pages/add-page-labels.html": {
+    "size": 20069,
+    "mtime_ns": 1795266828514827000,
+    "word_count": 1415
   },
-  "src/pages/pdf-workflow.html": {
-    "size": 18017,
-    "mtime_ns": 1788453273202284500,
-    "word_count": 1424
+  "src/pages/add-stamps.html": {
+    "size": 15860,
+    "mtime_ns": 1795267849421247800,
+    "word_count": 1258
   },
-  "src/pages/png-to-pdf.html": {
-    "size": 17187,
-    "mtime_ns": 1788453273202284500,
-    "word_count": 1370
+  "src/pages/add-watermark.html": {
+    "size": 35843,
+    "mtime_ns": 1795267849466560500,
+    "word_count": 2233
   },
-  "src/pages/posterize-pdf.html": {
-    "size": 24083,
-    "mtime_ns": 1788453273203287700,
-    "word_count": 1697
+  "src/pages/adjust-colors.html": {
+    "size": 22266,
+    "mtime_ns": 1795266828523700600,
+    "word_count": 1501
   },
-  "src/pages/prepare-pdf-for-ai.html": {
-    "size": 17227,
-    "mtime_ns": 1788453273203287700,
-    "word_count": 1385
+  "src/pages/alternate-merge.html": {
+    "size": 17279,
+    "mtime_ns": 1795266828523700600,
+    "word_count": 1362
   },
-  "src/pages/psd-to-pdf.html": {
-    "size": 16143,
-    "mtime_ns": 1788453273203287700,
-    "word_count": 1292
+  "src/pages/background-color.html": {
+    "size": 16110,
+    "mtime_ns": 1795266828523700600,
+    "word_count": 1265
   },
-  "src/pages/rasterize-pdf.html": {
-    "size": 17955,
-    "mtime_ns": 1788453273204287800,
-    "word_count": 1373
+  "src/pages/bates-numbering.html": {
+    "size": 21960,
+    "mtime_ns": 1795266828523700600,
+    "word_count": 1551
   },
-  "src/pages/remove-annotations.html": {
-    "size": 15872,
-    "mtime_ns": 1788453273204287800,
-    "word_count": 1233
+  "src/pages/bmp-to-pdf.html": {
+    "size": 16178,
+    "mtime_ns": 1795266828523700600,
+    "word_count": 1309
   },
-  "src/pages/remove-blank-pages.html": {
-    "size": 17227,
-    "mtime_ns": 1788453273205287200,
-    "word_count": 1338
+  "src/pages/bookmark.html": {
+    "size": 38343,
+    "mtime_ns": 1795267849595551700,
+    "word_count": 2568
   },
-  "src/pages/remove-metadata.html": {
-    "size": 16254,
-    "mtime_ns": 1788453273205287200,
-    "word_count": 1277
+  "src/pages/cbz-to-pdf.html": {
+    "size": 16424,
+    "mtime_ns": 1795266828540204900,
+    "word_count": 1321
   },
-  "src/pages/remove-restrictions.html": {
-    "size": 17015,
-    "mtime_ns": 1788453273206284800,
-    "word_count": 1311
+  "src/pages/change-permissions.html": {
+    "size": 21121,
+    "mtime_ns": 1795266828540204900,
+    "word_count": 1549
   },
-  "src/pages/repair-pdf.html": {
-    "size": 16228,
-    "mtime_ns": 1788453273206284800,
+  "src/pages/combine-single-page.html": {
+    "size": 19286,
+    "mtime_ns": 1795266828540204900,
+    "word_count": 1462
+  },
+  "src/pages/compare-pdfs.html": {
+    "size": 43473,
+    "mtime_ns": 1795267849755059200,
+    "word_count": 2980
+  },
+  "src/pages/compress-pdf.html": {
+    "size": 24881,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1818
+  },
+  "src/pages/crop-pdf.html": {
+    "size": 18005,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1426
+  },
+  "src/pages/csv-to-pdf.html": {
+    "size": 16370,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1325
+  },
+  "src/pages/decrypt-pdf.html": {
+    "size": 17242,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1357
+  },
+  "src/pages/delete-pages.html": {
+    "size": 16206,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1279
+  },
+  "src/pages/deskew-pdf.html": {
+    "size": 18279,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1390
+  },
+  "src/pages/digital-sign-pdf.html": {
+    "size": 36935,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 2276
+  },
+  "src/pages/divide-pages.html": {
+    "size": 17915,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1415
+  },
+  "src/pages/edit-attachments.html": {
+    "size": 15892,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1258
+  },
+  "src/pages/edit-metadata.html": {
+    "size": 20808,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1542
+  },
+  "src/pages/edit-pdf.html": {
+    "size": 15622,
+    "mtime_ns": 1795267850022623300,
+    "word_count": 1249
+  },
+  "src/pages/email-to-pdf.html": {
+    "size": 19485,
+    "mtime_ns": 1795267850045176200,
+    "word_count": 1555
+  },
+  "src/pages/encrypt-pdf.html": {
+    "size": 17536,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1387
+  },
+  "src/pages/epub-to-pdf.html": {
+    "size": 16402,
+    "mtime_ns": 1795266828546835900,
+    "word_count": 1319
+  },
+  "src/pages/extract-attachments.html": {
+    "size": 16231,
+    "mtime_ns": 1795266828555800300,
     "word_count": 1273
   },
-  "src/pages/reverse-pages.html": {
-    "size": 16256,
-    "mtime_ns": 1788453273207285900,
-    "word_count": 1290
-  },
-  "src/pages/rotate-custom.html": {
-    "size": 17270,
-    "mtime_ns": 1788453273207285900,
-    "word_count": 1342
-  },
-  "src/pages/rotate-pdf.html": {
-    "size": 16963,
-    "mtime_ns": 1788453273208285400,
-    "word_count": 1329
-  },
-  "src/pages/sanitize-pdf.html": {
-    "size": 20799,
-    "mtime_ns": 1788453273208285400,
-    "word_count": 1509
-  },
-  "src/pages/scanner-effect.html": {
-    "size": 24359,
-    "mtime_ns": 1788453273209289000,
-    "word_count": 1571
-  },
-  "src/pages/sign-pdf.html": {
-    "size": 16847,
-    "mtime_ns": 1792738744321388500,
-    "word_count": 1300
-  },
-  "src/pages/split-pdf.html": {
-    "size": 26120,
-    "mtime_ns": 1788453273210287900,
-    "word_count": 1939
-  },
-  "src/pages/svg-to-pdf.html": {
-    "size": 17153,
-    "mtime_ns": 1788453273210287900,
-    "word_count": 1369
-  },
-  "src/pages/table-of-contents.html": {
-    "size": 18196,
-    "mtime_ns": 1788453273211284900,
-    "word_count": 1350
-  },
-  "src/pages/text-color.html": {
-    "size": 15787,
-    "mtime_ns": 1788453273211284900,
-    "word_count": 1242
-  },
-  "src/pages/tiff-to-pdf.html": {
-    "size": 17025,
-    "mtime_ns": 1788453273212287400,
+  "src/pages/extract-images.html": {
+    "size": 16997,
+    "mtime_ns": 1795266828555800300,
     "word_count": 1343
   },
+  "src/pages/extract-pages.html": {
+    "size": 16349,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1311
+  },
+  "src/pages/extract-tables.html": {
+    "size": 17156,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1329
+  },
+  "src/pages/fb2-to-pdf.html": {
+    "size": 16353,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1319
+  },
+  "src/pages/fix-page-size.html": {
+    "size": 21363,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1614
+  },
+  "src/pages/flatten-pdf.html": {
+    "size": 17338,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1377
+  },
+  "src/pages/font-to-outline.html": {
+    "size": 17713,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1416
+  },
+  "src/pages/form-creator.html": {
+    "size": 32957,
+    "mtime_ns": 1795267850259295700,
+    "word_count": 2269
+  },
+  "src/pages/form-filler.html": {
+    "size": 17063,
+    "mtime_ns": 1795267850275312900,
+    "word_count": 1389
+  },
+  "src/pages/header-footer.html": {
+    "size": 20591,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1514
+  },
+  "src/pages/heic-to-pdf.html": {
+    "size": 16208,
+    "mtime_ns": 1795266828557400900,
+    "word_count": 1309
+  },
+  "src/pages/image-to-pdf.html": {
+    "size": 17631,
+    "mtime_ns": 1795266828562653900,
+    "word_count": 1415
+  },
+  "src/pages/invert-colors.html": {
+    "size": 15791,
+    "mtime_ns": 1795266828562653900,
+    "word_count": 1260
+  },
+  "src/pages/jpg-to-pdf.html": {
+    "size": 17456,
+    "mtime_ns": 1795266828562653900,
+    "word_count": 1412
+  },
+  "src/pages/json-to-pdf.html": {
+    "size": 14942,
+    "mtime_ns": 1795266828562653900,
+    "word_count": 1209
+  },
+  "src/pages/linearize-pdf.html": {
+    "size": 17321,
+    "mtime_ns": 1795266828562653900,
+    "word_count": 1374
+  },
+  "src/pages/markdown-to-pdf.html": {
+    "size": 12921,
+    "mtime_ns": 1795267850404717800,
+    "word_count": 1077
+  },
+  "src/pages/merge-pdf.html": {
+    "size": 21760,
+    "mtime_ns": 1795267850418727700,
+    "word_count": 1730
+  },
+  "src/pages/mobi-to-pdf.html": {
+    "size": 16351,
+    "mtime_ns": 1795266828565664200,
+    "word_count": 1318
+  },
+  "src/pages/n-up-pdf.html": {
+    "size": 19740,
+    "mtime_ns": 1795266828566552600,
+    "word_count": 1528
+  },
+  "src/pages/ocr-pdf.html": {
+    "size": 29085,
+    "mtime_ns": 1795266828567558000,
+    "word_count": 1960
+  },
+  "src/pages/organize-pdf.html": {
+    "size": 17164,
+    "mtime_ns": 1795266828567558000,
+    "word_count": 1329
+  },
+  "src/pages/overlay-pdf.html": {
+    "size": 18925,
+    "mtime_ns": 1795266828567558000,
+    "word_count": 1332
+  },
+  "src/pages/page-dimensions.html": {
+    "size": 17212,
+    "mtime_ns": 1795266828567558000,
+    "word_count": 1332
+  },
+  "src/pages/page-numbers.html": {
+    "size": 18163,
+    "mtime_ns": 1795266828567558000,
+    "word_count": 1386
+  },
+  "src/pages/pdf-booklet.html": {
+    "size": 26511,
+    "mtime_ns": 1795266828572883400,
+    "word_count": 1887
+  },
+  "src/pages/pdf-layers.html": {
+    "size": 19920,
+    "mtime_ns": 1795266828572883400,
+    "word_count": 1586
+  },
+  "src/pages/pdf-multi-tool.html": {
+    "size": 19879,
+    "mtime_ns": 1795266828572883400,
+    "word_count": 1655
+  },
+  "src/pages/pdf-to-bmp.html": {
+    "size": 15569,
+    "mtime_ns": 1795266828578522700,
+    "word_count": 1266
+  },
+  "src/pages/pdf-to-cbz.html": {
+    "size": 24891,
+    "mtime_ns": 1795266828578522700,
+    "word_count": 1673
+  },
+  "src/pages/pdf-to-csv.html": {
+    "size": 15358,
+    "mtime_ns": 1795266828578522700,
+    "word_count": 1265
+  },
+  "src/pages/pdf-to-docx.html": {
+    "size": 16316,
+    "mtime_ns": 1795267849464933100,
+    "word_count": 1323
+  },
+  "src/pages/pdf-to-excel.html": {
+    "size": 15503,
+    "mtime_ns": 1795266828578522700,
+    "word_count": 1270
+  },
+  "src/pages/pdf-to-greyscale.html": {
+    "size": 15720,
+    "mtime_ns": 1795266828581065500,
+    "word_count": 1265
+  },
+  "src/pages/pdf-to-jpg.html": {
+    "size": 17347,
+    "mtime_ns": 1795266828581065500,
+    "word_count": 1386
+  },
+  "src/pages/pdf-to-json.html": {
+    "size": 14426,
+    "mtime_ns": 1795266828581065500,
+    "word_count": 1171
+  },
+  "src/pages/pdf-to-markdown.html": {
+    "size": 16748,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1342
+  },
+  "src/pages/pdf-to-pdfa.html": {
+    "size": 18195,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1447
+  },
+  "src/pages/pdf-to-png.html": {
+    "size": 16584,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1318
+  },
+  "src/pages/pdf-to-svg.html": {
+    "size": 16323,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1323
+  },
+  "src/pages/pdf-to-text.html": {
+    "size": 17448,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1398
+  },
+  "src/pages/pdf-to-tiff.html": {
+    "size": 19243,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1461
+  },
+  "src/pages/pdf-to-webp.html": {
+    "size": 16613,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1315
+  },
+  "src/pages/pdf-to-zip.html": {
+    "size": 16321,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1327
+  },
+  "src/pages/pdf-workflow.html": {
+    "size": 18172,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1452
+  },
+  "src/pages/png-to-pdf.html": {
+    "size": 17342,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1398
+  },
+  "src/pages/posterize-pdf.html": {
+    "size": 24238,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1725
+  },
+  "src/pages/prepare-pdf-for-ai.html": {
+    "size": 17382,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1413
+  },
+  "src/pages/psd-to-pdf.html": {
+    "size": 16298,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1320
+  },
+  "src/pages/rasterize-pdf.html": {
+    "size": 18110,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1401
+  },
+  "src/pages/remove-annotations.html": {
+    "size": 16027,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1261
+  },
+  "src/pages/remove-blank-pages.html": {
+    "size": 17382,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1366
+  },
+  "src/pages/remove-metadata.html": {
+    "size": 16409,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1305
+  },
+  "src/pages/remove-restrictions.html": {
+    "size": 17170,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1339
+  },
+  "src/pages/repair-pdf.html": {
+    "size": 16383,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1301
+  },
+  "src/pages/reverse-pages.html": {
+    "size": 16411,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1318
+  },
+  "src/pages/rotate-custom.html": {
+    "size": 17425,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1370
+  },
+  "src/pages/rotate-pdf.html": {
+    "size": 17118,
+    "mtime_ns": 1795266828582691800,
+    "word_count": 1357
+  },
+  "src/pages/sanitize-pdf.html": {
+    "size": 20954,
+    "mtime_ns": 1795266828594466900,
+    "word_count": 1537
+  },
+  "src/pages/scanner-effect.html": {
+    "size": 24514,
+    "mtime_ns": 1795266828594466900,
+    "word_count": 1599
+  },
+  "src/pages/sign-pdf.html": {
+    "size": 16545,
+    "mtime_ns": 1795267850103124700,
+    "word_count": 1328
+  },
+  "src/pages/split-pdf.html": {
+    "size": 26275,
+    "mtime_ns": 1795266828594466900,
+    "word_count": 1967
+  },
+  "src/pages/svg-to-pdf.html": {
+    "size": 17308,
+    "mtime_ns": 1795266828596972800,
+    "word_count": 1397
+  },
+  "src/pages/table-of-contents.html": {
+    "size": 18351,
+    "mtime_ns": 1795266828597306100,
+    "word_count": 1378
+  },
+  "src/pages/text-color.html": {
+    "size": 15942,
+    "mtime_ns": 1795266828597306100,
+    "word_count": 1270
+  },
+  "src/pages/tiff-to-pdf.html": {
+    "size": 17180,
+    "mtime_ns": 1795266828598348100,
+    "word_count": 1371
+  },
   "src/pages/timestamp-pdf.html": {
-    "size": 17949,
-    "mtime_ns": 1788453273212287400,
-    "word_count": 1403
+    "size": 18104,
+    "mtime_ns": 1795266828599397900,
+    "word_count": 1431
   },
   "src/pages/txt-to-pdf.html": {
-    "size": 23191,
-    "mtime_ns": 1788453273213287000,
-    "word_count": 1766
+    "size": 23346,
+    "mtime_ns": 1795266828599397900,
+    "word_count": 1794
   },
   "src/pages/validate-signature-pdf.html": {
-    "size": 16138,
-    "mtime_ns": 1788453273213287000,
-    "word_count": 1221
+    "size": 16293,
+    "mtime_ns": 1795266828599397900,
+    "word_count": 1249
   },
   "src/pages/view-metadata.html": {
-    "size": 15930,
-    "mtime_ns": 1788453273213287000,
-    "word_count": 1254
+    "size": 16085,
+    "mtime_ns": 1795266828599397900,
+    "word_count": 1282
   },
   "src/pages/wasm-settings.html": {
-    "size": 15807,
-    "mtime_ns": 1788453273214795600,
-    "word_count": 993
+    "size": 15962,
+    "mtime_ns": 1795266828601038600,
+    "word_count": 1021
   },
   "src/pages/webp-to-pdf.html": {
-    "size": 17169,
-    "mtime_ns": 1788453273214795600,
-    "word_count": 1369
+    "size": 17324,
+    "mtime_ns": 1795266828601038600,
+    "word_count": 1397
   },
   "src/pages/xml-to-pdf.html": {
-    "size": 16099,
-    "mtime_ns": 1788453273214795600,
-    "word_count": 1287
+    "size": 16254,
+    "mtime_ns": 1795266828601038600,
+    "word_count": 1315
   },
   "src/pages/xps-to-pdf.html": {
-    "size": 16194,
-    "mtime_ns": 1788453273215804700,
-    "word_count": 1291
+    "size": 16349,
+    "mtime_ns": 1795266828601038600,
+    "word_count": 1319
   },
   "src/partials/footer-simple.html": {
     "size": 481,
@@ -5174,14 +5174,14 @@
     }
   },
   "terms.html": {
-    "size": 11211,
-    "mtime_ns": 1788491498019860600,
-    "word_count": 1158
+    "size": 11095,
+    "mtime_ns": 1795267850416972200,
+    "word_count": 1186
   },
   "tools.html": {
-    "size": 24645,
-    "mtime_ns": 1788491498020866800,
-    "word_count": 1869
+    "size": 23912,
+    "mtime_ns": 1795267850464154700,
+    "word_count": 1897
   },
   "tsconfig.json": {
     "size": 1933,
@@ -5255,11 +5255,11 @@
     }
   },
   "scripts/pkc/pkcify-page.py": {
-    "size": 7011,
-    "mtime_ns": 1788491497917829700,
-    "word_count": 794,
+    "size": 7168,
+    "mtime_ns": 1795266828504084700,
+    "word_count": 822,
     "hashes": {
-      "scripts/pkc/pkcify-page.py": "ad4741d59ea34620123afb9fde17080649c6a6b8745989f3571b2b024982f252"
+      "scripts/pkc/pkcify-page.py": "fc3b659857ff9871b00e79c5bec6884cdbc50f200f9375dcdee213623f532e3c"
     }
   },
   "scripts/security-patterns-check.mjs": {
@@ -5483,79 +5483,79 @@
     "word_count": 235
   },
   "src/pages/duplex-collate.html": {
-    "size": 25252,
-    "mtime_ns": 1788491497997397400,
-    "word_count": 1800
+    "size": 24750,
+    "mtime_ns": 1795267849930539200,
+    "word_count": 1828
   },
   "src/pages/edit-pdf-text.html": {
-    "size": 47131,
-    "mtime_ns": 1788491497998412200,
-    "word_count": 2678
+    "size": 45928,
+    "mtime_ns": 1795267850011689200,
+    "word_count": 2706
   },
   "src/pages/excel-to-pdf.html": {
-    "size": 17028,
-    "mtime_ns": 1788491497999898600,
-    "word_count": 1308
+    "size": 16734,
+    "mtime_ns": 1795267850095652500,
+    "word_count": 1336
   },
   "src/pages/odg-to-pdf.html": {
-    "size": 17071,
-    "mtime_ns": 1788491498000916800,
-    "word_count": 1329
+    "size": 16772,
+    "mtime_ns": 1795267850499650200,
+    "word_count": 1357
   },
   "src/pages/odp-to-pdf.html": {
-    "size": 17083,
-    "mtime_ns": 1788491498000916800,
-    "word_count": 1329
+    "size": 16784,
+    "mtime_ns": 1795267848792784000,
+    "word_count": 1357
   },
   "src/pages/ods-to-pdf.html": {
-    "size": 17080,
-    "mtime_ns": 1788491498001908100,
-    "word_count": 1329
+    "size": 16781,
+    "mtime_ns": 1795267848862616200,
+    "word_count": 1357
   },
   "src/pages/odt-to-pdf.html": {
-    "size": 16663,
-    "mtime_ns": 1788491498001908100,
-    "word_count": 1293
+    "size": 16375,
+    "mtime_ns": 1795267848900197600,
+    "word_count": 1321
   },
   "src/pages/pages-to-pdf.html": {
-    "size": 17085,
-    "mtime_ns": 1788491498002428000,
-    "word_count": 1324
+    "size": 16788,
+    "mtime_ns": 1795267849028379900,
+    "word_count": 1352
   },
   "src/pages/powerpoint-to-pdf.html": {
-    "size": 17200,
-    "mtime_ns": 1788491498003433300,
-    "word_count": 1301
-  },
-  "src/pages/pub-to-pdf.html": {
-    "size": 17065,
-    "mtime_ns": 1788491498003433300,
+    "size": 16900,
+    "mtime_ns": 1795267849806417300,
     "word_count": 1329
   },
+  "src/pages/pub-to-pdf.html": {
+    "size": 16766,
+    "mtime_ns": 1795267849872363900,
+    "word_count": 1357
+  },
   "src/pages/rtf-to-pdf.html": {
-    "size": 16638,
-    "mtime_ns": 1788491498004447200,
-    "word_count": 1296
-  },
-  "src/pages/vsd-to-pdf.html": {
-    "size": 17081,
-    "mtime_ns": 1788491498004447200,
-    "word_count": 1332
-  },
-  "src/pages/word-to-pdf.html": {
-    "size": 18088,
-    "mtime_ns": 1788491498005438500,
-    "word_count": 1396
-  },
-  "src/pages/wpd-to-pdf.html": {
-    "size": 17035,
-    "mtime_ns": 1788491498005438500,
+    "size": 16351,
+    "mtime_ns": 1795267850045176200,
     "word_count": 1324
   },
+  "src/pages/vsd-to-pdf.html": {
+    "size": 16782,
+    "mtime_ns": 1795267850280120000,
+    "word_count": 1360
+  },
+  "src/pages/word-to-pdf.html": {
+    "size": 17763,
+    "mtime_ns": 1795267850334515200,
+    "word_count": 1424
+  },
+  "src/pages/wpd-to-pdf.html": {
+    "size": 16738,
+    "mtime_ns": 1795267850354990800,
+    "word_count": 1352
+  },
   "src/pages/wps-to-pdf.html": {
-    "size": 17013,
-    "mtime_ns": 1788491498006435600,
-    "word_count": 1326
+    "size": 16717,
+    "mtime_ns": 1795267850369302300,
+    "word_count": 1354
   },
   "src/tests/duplex-collate.test.ts": {
     "size": 1377,
