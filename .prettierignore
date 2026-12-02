@@ -1,2 +1,6 @@
 # Handlebars partials with template syntax inside HTML attributes
 src/partials/footer.html
+
+# Vendored pdf.js viewers: keep byte-identical to upstream
+public/pdfjs-viewer/
+public/pdfjs-annotation-viewer/
