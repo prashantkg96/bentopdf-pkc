@@ -7,6 +7,10 @@ export default defineConfig({
     description: "Documentation for PKC PDF Tools - The free, open-source, privacy-first PDF toolkit",
     base: '/docs/',
     cleanUrls: true,
+    // Upstream f1d685bc: keep VitePress's page hash map in a file, so the
+    // docs pages' only inline scripts are the two pinned in the docs CSP
+    // (DOCS_INLINE_SCRIPT_HASHES in scripts/generate-security-headers.mjs).
+    metaChunk: true,
 
     transformPageData(pageData) {
         const relPath = pageData.relativePath.replace(/\.md$/, '')

@@ -1,6 +1,11 @@
 #!/usr/bin/env node
-import { writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+// Builds the Content-Security-Policy and friends from the VITE_* URLs the app
+// was built with. Ported from upstream f1d685bc (buildSecurityHeaders, docs
+// script hashes, version-pinned jsDelivr sources), with the PKC differences
+// marked "PKC:" below. src/tests/csp-headers.test.ts checks it.
+import { existsSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,107 +21,207 @@ function originOf(urlStr) {
   }
 }
 
+const JSDELIVR_HOST = 'cdn.jsdelivr.net';
+
+// The docs (VitePress) pages' two inline scripts: dark-mode and mac-os checks.
+// `metaChunk: true` in docs/.vitepress/config.mts keeps the page hash map out
+// of the page, so these are the only ones. If a VitePress upgrade changes
+// them, the docs build's inline scripts must be re-hashed here.
+export const DOCS_INLINE_SCRIPT_HASHES = [
+  'sha256-DQUgNM9X0iH2019NkUxeBvnBoEoRKkHBc/I0iLqPNPA=',
+  'sha256-La1r0VSk0Po4KFI0duEKhmPu+u0I416JW3oONqtdf4M=',
+];
+
+// jsDelivr serves every npm package and GitHub repo, so allowing its origin
+// allows anyone's script. Allow only the version-pinned directory instead.
+function toScriptSource(url) {
+  const origin = originOf(url);
+  if (!origin) return null;
+  const { host, pathname } = new URL(url);
+  if (host !== JSDELIVR_HOST) return origin;
+  const directory = /\.m?js$/.test(pathname)
+    ? pathname.replace(/[^/]*$/, '')
+    : pathname.replace(/\/?$/, '/');
+  return `${origin}${directory.replace(/;/g, '%3B').replace(/,/g, '%2C')}`;
+}
+
 function uniq(values) {
   return Array.from(new Set(values.filter(Boolean)));
 }
 
-const DEFAULT_WASM_ORIGINS = {
-  pymupdf: 'https://cdn.jsdelivr.net',
-  gs: 'https://cdn.jsdelivr.net',
-  cpdf: 'https://cdn.jsdelivr.net',
+const DEFAULT_WASM_URLS = {
+  pymupdf: 'https://cdn.jsdelivr.net/npm/@bentopdf/pymupdf-wasm@0.11.16/',
+  gs: 'https://cdn.jsdelivr.net/npm/@bentopdf/gs-wasm@0.1.1/assets/',
+  cpdf: 'https://cdn.jsdelivr.net/npm/coherentpdf@2.5.5/dist/',
 };
-// PKC: no default CORS-proxy origin. Upstream shipped its own Worker here,
-// which would put a live connect-src permission for someone else's
-// infrastructure into our CSP. This deploy does not set
-// VITE_CORS_PROXY_URL at all, so the directive simply omits it; set that
-// env var to allow your own proxy.
-const DEFAULT_OCR_FONT_CDN_ORIGIN = 'https://rawcdn.githack.com';
 
-const wasmOrigins = [
-  originOf(process.env.VITE_WASM_PYMUPDF_URL) || DEFAULT_WASM_ORIGINS.pymupdf,
-  originOf(process.env.VITE_WASM_GS_URL) || DEFAULT_WASM_ORIGINS.gs,
-  originOf(process.env.VITE_WASM_CPDF_URL) || DEFAULT_WASM_ORIGINS.cpdf,
-];
-
-const tesseractOrigins = uniq([
-  originOf(process.env.VITE_TESSERACT_WORKER_URL),
-  originOf(process.env.VITE_TESSERACT_CORE_URL),
-  originOf(process.env.VITE_TESSERACT_LANG_URL),
-]);
-
-const corsProxyOrigin = originOf(process.env.VITE_CORS_PROXY_URL);
-
-const ocrFontOrigin =
-  originOf(process.env.VITE_OCR_FONT_BASE_URL) || DEFAULT_OCR_FONT_CDN_ORIGIN;
-
-// The PDF Editor's PDFium engine fetches a fallback font for every page that
-// uses a font the PDF does not embed. If its origin is missing from
-// connect-src those pages render blank (see src/js/config/editor-fonts.ts).
-const editorFontOrigin =
-  originOf(process.env.VITE_EMBEDPDF_FONTS_URL) || 'https://cdn.jsdelivr.net';
-
-const scriptOrigins = uniq([...wasmOrigins, ...tesseractOrigins]);
-const connectOrigins = uniq([
-  ...wasmOrigins,
-  ...tesseractOrigins,
-  corsProxyOrigin,
-  ocrFontOrigin,
-  editorFontOrigin,
-]);
-const fontOrigins = uniq([ocrFontOrigin].filter(Boolean));
-
-const directives = [
-  `default-src 'self'`,
-  `script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: ${scriptOrigins.join(' ')}`.trim(),
-  `worker-src 'self' blob:`,
-  `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
-  `img-src 'self' data: blob: https:`,
-  `font-src 'self' data: https://fonts.gstatic.com ${fontOrigins.join(' ')}`.trim(),
-  `connect-src 'self' blob: https://api.github.com https://fonts.gstatic.com ${connectOrigins.join(' ')}`.trim(),
-  `object-src 'none'`,
-  `base-uri 'self'`,
-  `frame-src 'self' blob:`,
-  `frame-ancestors 'self'`,
-  `form-action 'self'`,
-];
-
-const docsDirectives = [
-  `default-src 'self'`,
-  `script-src 'self' 'unsafe-inline' ${scriptOrigins.join(' ')}`.trim(),
-  `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
-  `img-src 'self' data: blob: https:`,
-  `font-src 'self' data: https://fonts.gstatic.com ${fontOrigins.join(' ')}`.trim(),
-  `connect-src 'self' https://api.github.com https://fonts.gstatic.com ${connectOrigins.join(' ')}`.trim(),
-  `object-src 'none'`,
-  `base-uri 'self'`,
-  `frame-ancestors 'self'`,
-  `form-action 'self'`,
-];
-
-const csp = directives.join('; ');
-const docsCsp = docsDirectives.join('; ');
-
-const commonHeaders = `add_header X-Frame-Options "SAMEORIGIN" always;
-add_header X-Content-Type-Options "nosniff" always;
-add_header X-XSS-Protection "1; mode=block" always;
-add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()" always;
-add_header Cross-Origin-Opener-Policy "same-origin" always;
-add_header Cross-Origin-Embedder-Policy "credentialless" always;
-add_header Cross-Origin-Resource-Policy "cross-origin" always;
-`;
-
-const contents = `add_header Content-Security-Policy "${csp}" always;
-${commonHeaders}`;
-
-const docsContents = `add_header Content-Security-Policy "${docsCsp}" always;
-${commonHeaders}`;
-
-const outPath = join(repoRoot, 'security-headers.conf');
-const docsOutPath = join(repoRoot, 'security-headers-docs.conf');
-writeFileSync(outPath, contents);
-writeFileSync(docsOutPath, docsContents);
-console.log(
-  `[security-headers] wrote ${outPath} with ${scriptOrigins.length} script-src / ${connectOrigins.length} connect-src origin(s)`
+const tesseractPackage = createRequire(import.meta.url)(
+  'tesseract.js/package.json'
 );
-console.log(`[security-headers] wrote ${docsOutPath} (docs CSP)`);
+const DEFAULT_TESSERACT_WORKER_URL = `https://cdn.jsdelivr.net/npm/tesseract.js@v${tesseractPackage.version}/dist/worker.min.js`;
+const DEFAULT_TESSERACT_CORE_URL = `https://cdn.jsdelivr.net/npm/tesseract.js-core@v${tesseractPackage.dependencies['tesseract.js-core'].substring(1)}/`;
+
+// PKC: no default CORS-proxy origin. Upstream defaults to its own Worker,
+// which would put a live connect-src permission for someone else's
+// infrastructure into our CSP. This deploy does not set VITE_CORS_PROXY_URL,
+// so the directive omits it; set that env var to allow your own proxy.
+const DEFAULT_OCR_FONT_CDN_ORIGIN = 'https://rawcdn.githack.com';
+// PKC: the PDF Editor's PDFium engine fetches a fallback font for every page
+// that uses a font the PDF does not embed. If its origin is missing from
+// connect-src those pages render blank (see src/js/config/editor-fonts.ts).
+const DEFAULT_EDITOR_FONTS_URL = 'https://cdn.jsdelivr.net';
+
+const COMMON_HEADERS = [
+  ['X-Frame-Options', 'SAMEORIGIN'],
+  ['X-Content-Type-Options', 'nosniff'],
+  ['X-XSS-Protection', '1; mode=block'],
+  ['Referrer-Policy', 'strict-origin-when-cross-origin'],
+  [
+    'Permissions-Policy',
+    'geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',
+  ],
+  ['Cross-Origin-Opener-Policy', 'same-origin'],
+  ['Cross-Origin-Embedder-Policy', 'credentialless'],
+  ['Cross-Origin-Resource-Policy', 'cross-origin'],
+];
+
+function urlOrDefault(value, fallback) {
+  return originOf(value) ? value : fallback;
+}
+
+export function buildSecurityHeaders(env = process.env) {
+  const wasmUrls = [
+    urlOrDefault(env.VITE_WASM_PYMUPDF_URL, DEFAULT_WASM_URLS.pymupdf),
+    urlOrDefault(env.VITE_WASM_GS_URL, DEFAULT_WASM_URLS.gs),
+    urlOrDefault(env.VITE_WASM_CPDF_URL, DEFAULT_WASM_URLS.cpdf),
+  ];
+  const wasmOrigins = wasmUrls.map(originOf);
+
+  const tesseractOrigins = uniq([
+    originOf(env.VITE_TESSERACT_WORKER_URL),
+    originOf(env.VITE_TESSERACT_CORE_URL),
+    originOf(env.VITE_TESSERACT_LANG_URL),
+  ]);
+
+  const corsProxyOrigin = originOf(env.VITE_CORS_PROXY_URL);
+
+  const ocrFontOrigin =
+    originOf(env.VITE_OCR_FONT_BASE_URL) || DEFAULT_OCR_FONT_CDN_ORIGIN;
+
+  const editorFontOrigin = originOf(
+    urlOrDefault(env.VITE_EMBEDPDF_FONTS_URL, DEFAULT_EDITOR_FONTS_URL)
+  );
+
+  const scriptSources = uniq([
+    ...wasmUrls.map(toScriptSource),
+    toScriptSource(
+      urlOrDefault(env.VITE_TESSERACT_WORKER_URL, DEFAULT_TESSERACT_WORKER_URL)
+    ),
+    toScriptSource(
+      urlOrDefault(env.VITE_TESSERACT_CORE_URL, DEFAULT_TESSERACT_CORE_URL)
+    ),
+  ]);
+  const connectOrigins = uniq([
+    ...wasmOrigins,
+    ...tesseractOrigins,
+    corsProxyOrigin,
+    ocrFontOrigin,
+    editorFontOrigin,
+  ]);
+  const fontOrigins = uniq([ocrFontOrigin]);
+
+  const githubStarsDisabled =
+    env.DISABLE_GITHUB_STARS === 'true' || env.SIMPLE_MODE === 'true';
+  const githubApiSource = githubStarsDisabled ? '' : ' https://api.github.com';
+
+  const directives = [
+    `default-src 'self'`,
+    `script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: ${scriptSources.join(' ')}`.trim(),
+    `worker-src 'self' blob:`,
+    `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
+    `img-src 'self' data: blob: https:`,
+    `font-src 'self' data: https://fonts.gstatic.com ${fontOrigins.join(' ')}`.trim(),
+    `connect-src 'self' blob:${githubApiSource} https://fonts.gstatic.com ${connectOrigins.join(' ')}`.trim(),
+    `object-src 'none'`,
+    `base-uri 'self'`,
+    `frame-src 'self' blob:`,
+    `frame-ancestors 'self'`,
+    `form-action 'self'`,
+  ];
+
+  const docsDirectives = [
+    `default-src 'self'`,
+    `script-src 'self' ${DOCS_INLINE_SCRIPT_HASHES.map((hash) => `'${hash}'`).join(' ')}`,
+    `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
+    `img-src 'self' data: blob: https:`,
+    `font-src 'self' data: https://fonts.gstatic.com ${fontOrigins.join(' ')}`.trim(),
+    `connect-src 'self'${githubApiSource} https://fonts.gstatic.com ${connectOrigins.join(' ')}`.trim(),
+    `object-src 'none'`,
+    `base-uri 'self'`,
+    `frame-ancestors 'self'`,
+    `form-action 'self'`,
+  ];
+
+  const csp = directives.join('; ');
+  const docsCsp = docsDirectives.join('; ');
+
+  const nginxHeaders = (policy) =>
+    [['Content-Security-Policy', policy], ...COMMON_HEADERS]
+      .map(([name, value]) => `add_header ${name} "${value}" always;\n`)
+      .join('');
+
+  const staticHeaders = [
+    '/*',
+    `  Content-Security-Policy: ${csp}`,
+    ...COMMON_HEADERS.map(([name, value]) => `  ${name}: ${value}`),
+    '',
+    ...['/docs', '/docs/*'].flatMap((docsPath) => [
+      docsPath,
+      '  ! Content-Security-Policy',
+      `  Content-Security-Policy: ${docsCsp}`,
+      '',
+    ]),
+  ].join('\n');
+
+  return {
+    csp,
+    docsCsp,
+    scriptSources,
+    connectOrigins,
+    nginx: nginxHeaders(csp),
+    nginxDocs: nginxHeaders(docsCsp),
+    staticHeaders,
+  };
+}
+
+function main() {
+  const headers = buildSecurityHeaders();
+  const outPath = join(repoRoot, 'security-headers.conf');
+  const docsOutPath = join(repoRoot, 'security-headers-docs.conf');
+  writeFileSync(outPath, headers.nginx);
+  writeFileSync(docsOutPath, headers.nginxDocs);
+  console.log(
+    `[security-headers] wrote ${outPath} with ${headers.scriptSources.length} script-src / ${headers.connectOrigins.length} connect-src source(s)`
+  );
+  console.log(`[security-headers] wrote ${docsOutPath} (docs CSP)`);
+  // PKC: the Cloudflare deploy uses the hand-kept public/_headers (it adds the
+  // Web Analytics beacon and HSTS); the test keeps it in step with this file.
+  const distDir = join(repoRoot, 'dist');
+  const customHeaders = join(repoRoot, 'public', '_headers');
+  if (existsSync(customHeaders)) {
+    console.log(
+      `[security-headers] kept your own ${customHeaders} for static hosts`
+    );
+  } else if (existsSync(distDir)) {
+    const distOutPath = join(distDir, '_headers');
+    writeFileSync(distOutPath, headers.staticHeaders);
+    console.log(`[security-headers] wrote ${distOutPath}`);
+  }
+}
+
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main();
+}
