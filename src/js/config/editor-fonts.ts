@@ -1,3 +1,9 @@
+// PDFium fetches one of these for any page whose fonts are not embedded in the
+// PDF (Helvetica, Arial...). A blocked fetch leaves that whole page blank, so
+// whatever origin this resolves to must be allowed by the site CSP's
+// connect-src. The deploy build points it at the first-party wasm proxy's
+// /embedpdf route (package.json build:deploy), since public/_headers does not
+// trust jsDelivr.
 const FONT_CDN =
   import.meta.env.VITE_EMBEDPDF_FONTS_URL ||
   'https://cdn.jsdelivr.net/npm/@embedpdf';

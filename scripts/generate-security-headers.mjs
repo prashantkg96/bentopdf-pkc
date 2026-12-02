@@ -49,12 +49,19 @@ const corsProxyOrigin = originOf(process.env.VITE_CORS_PROXY_URL);
 const ocrFontOrigin =
   originOf(process.env.VITE_OCR_FONT_BASE_URL) || DEFAULT_OCR_FONT_CDN_ORIGIN;
 
+// The PDF Editor's PDFium engine fetches a fallback font for every page that
+// uses a font the PDF does not embed. If its origin is missing from
+// connect-src those pages render blank (see src/js/config/editor-fonts.ts).
+const editorFontOrigin =
+  originOf(process.env.VITE_EMBEDPDF_FONTS_URL) || 'https://cdn.jsdelivr.net';
+
 const scriptOrigins = uniq([...wasmOrigins, ...tesseractOrigins]);
 const connectOrigins = uniq([
   ...wasmOrigins,
   ...tesseractOrigins,
   corsProxyOrigin,
   ocrFontOrigin,
+  editorFontOrigin,
 ]);
 const fontOrigins = uniq([ocrFontOrigin].filter(Boolean));
 

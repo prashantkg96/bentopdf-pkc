@@ -10,6 +10,8 @@
  * - /gs/* - Proxies to Ghostscript WASM source
  * - /cpdf/* - Proxies to CoherentPDF WASM source
  * - /libreoffice/* - Proxies to the LibreOffice WASM source (Office to PDF)
+ * - /tesseract/*, /tesseract-lang/* - Tesseract.js (OCR) from jsDelivr
+ * - /embedpdf/* - PDF Editor fallback fonts (@embedpdf/fonts-*) from jsDelivr
  *
  * Deploy: cd cloudflare && npx wrangler deploy -c wasm-wrangler.toml
  *
@@ -49,6 +51,8 @@ const ALLOWED_EXTENSIONS = [
   '.html',
   '.gz', // tesseract.js-data/*/**.traineddata.gz
   '.whl', // pymupdf's pyodide Python wheel dependencies (numpy, opencv, etc.)
+  '.ttf', // PDF Editor fallback fonts (/embedpdf/*)
+  '.otf',
 ];
 
 // PKC: /tesseract/* is a scoped passthrough to jsDelivr's npm CDN, not an open
@@ -67,6 +71,21 @@ const TESSERACT_ALLOWED_PREFIXES = [
 function isAllowedTesseractPath(subpath) {
   const p = subpath.replace(/^\/+/, '');
   return TESSERACT_ALLOWED_PREFIXES.some((prefix) => p.startsWith(prefix));
+}
+
+// PKC: /embedpdf/* serves the PDF Editor's fallback fonts (src/js/config/
+// editor-fonts.ts). The editor's PDFium engine fetches one of these whenever a
+// page uses a font the PDF does not embed (Helvetica, Arial... as jsPDF and
+// many bank/airline statements do). The site CSP does not trust jsDelivr, so
+// before this route those fetches were blocked and every such page rendered
+// blank. Like /tesseract/*, this is scoped to the @embedpdf/fonts-* packages
+// and font files only, not an open jsDelivr mirror.
+const EMBEDPDF_JSDELIVR_BASE = 'https://cdn.jsdelivr.net/npm/@embedpdf';
+const EMBEDPDF_FONT_PATH =
+  /^\/fonts-(latin|jp|kr|sc|tc|arabic|hebrew)@[0-9][0-9A-Za-z.-]*\/fonts\/[A-Za-z0-9_.-]+\.(ttf|otf)$/;
+
+function isAllowedEmbedPdfFontPath(subpath) {
+  return EMBEDPDF_FONT_PATH.test(subpath) && !subpath.includes('..');
 }
 
 function isAllowedOrigin(origin) {
@@ -119,6 +138,8 @@ function getContentType(pathname) {
     '.html': 'text/html',
     '.gz': 'application/gzip',
     '.whl': 'application/zip',
+    '.ttf': 'font/ttf',
+    '.otf': 'font/otf',
   };
   return contentTypes[ext] || 'application/octet-stream';
 }
@@ -573,6 +594,33 @@ export default {
       return proxyTesseractLangData(request, subpath, origin);
     }
 
+    if (pathname.startsWith('/embedpdf/')) {
+      const subpath = pathname.replace('/embedpdf', '');
+      if (!isAllowedEmbedPdfFontPath(subpath)) {
+        return new Response(
+          JSON.stringify({
+            error: 'Forbidden package',
+            message:
+              'Only font files from the @embedpdf/fonts-* packages may be proxied.',
+          }),
+          {
+            status: 403,
+            headers: {
+              ...corsHeaders(origin),
+              'Content-Type': 'application/json',
+            },
+          }
+        );
+      }
+      return proxyRequest(
+        request,
+        env,
+        EMBEDPDF_JSDELIVR_BASE,
+        subpath,
+        origin
+      );
+    }
+
     if (pathname === '/' || pathname === '/health') {
       return new Response(
         JSON.stringify({
@@ -585,6 +633,7 @@ export default {
             libreoffice: '/libreoffice/*',
             tesseract: '/tesseract/*',
             tesseractLang: '/tesseract-lang/<lang>.traineddata.gz',
+            embedpdfFonts: '/embedpdf/fonts-<pack>@<version>/fonts/<file>',
           },
           configured: {
             pymupdf: !!env.PYMUPDF_SOURCE,
@@ -598,6 +647,7 @@ export default {
                 : 'unconfigured',
             tesseract: true,
             tesseractLang: true,
+            embedpdfFonts: true,
           },
         }),
         {
@@ -614,7 +664,7 @@ export default {
       JSON.stringify({
         error: 'Not Found',
         message:
-          'Use /pymupdf/*, /gs/*, /cpdf/*, /libreoffice/*, /tesseract/* or /tesseract-lang/* endpoints',
+          'Use /pymupdf/*, /gs/*, /cpdf/*, /libreoffice/*, /tesseract/*, /tesseract-lang/* or /embedpdf/* endpoints',
       }),
       {
         status: 404,

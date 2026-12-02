@@ -96,9 +96,17 @@ npx wrangler deploy -c wasm-wrangler.toml
 
 ## Endpoints
 
-| Endpoint     | Description                            |
-| ------------ | -------------------------------------- |
-| `/`          | Health check, shows configured modules |
-| `/pymupdf/*` | PyMuPDF WASM files                     |
-| `/gs/*`      | Ghostscript WASM files                 |
-| `/cpdf/*`    | CoherentPDF files                      |
+| Endpoint            | Description                                                            |
+| ------------------- | ---------------------------------------------------------------------- |
+| `/`                 | Health check, shows configured modules                                 |
+| `/pymupdf/*`        | PyMuPDF WASM files                                                     |
+| `/gs/*`             | Ghostscript WASM files                                                 |
+| `/cpdf/*`           | CoherentPDF files                                                      |
+| `/libreoffice/*`    | LibreOffice WASM payload (R2)                                          |
+| `/tesseract/*`      | Tesseract.js worker and core (jsDelivr, allowlisted)                   |
+| `/tesseract-lang/*` | Tesseract language data                                                |
+| `/embedpdf/*`       | PDF Editor fallback fonts, `@embedpdf/fonts-*` (jsDelivr, allowlisted) |
+
+The PDF Editor needs `/embedpdf/*`: PDFium fetches a fallback font for every
+page whose fonts are not embedded, and with jsDelivr outside the site CSP a
+blocked fetch renders that page blank.
