@@ -8,6 +8,7 @@ import { makeUniqueFileKey } from '../utils/deduplicate-filename.js';
 import { showWasmRequiredDialog } from '../utils/wasm-provider.js';
 import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
 import { interleavePdfs } from '../utils/alternate-merge.js';
+import { enableFileListSort } from '../utils/sortable-file-list.js';
 
 const pageState: AlternateMergeState = {
   files: [],
@@ -46,7 +47,7 @@ async function updateUI() {
     // Show file count summary
     const summaryDiv = document.createElement('div');
     summaryDiv.className =
-      'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
+      'flex items-center justify-between gap-3 bg-gray-700 p-3 rounded-lg text-sm';
 
     const infoSpan = document.createElement('span');
     infoSpan.className = 'text-gray-200';
@@ -111,6 +112,16 @@ async function updateUI() {
         handle: '.drag-handle',
         animation: 150,
       });
+      enableFileListSort(
+        summaryDiv,
+        pageState.files,
+        (sorted) => {
+          pageState.files = sorted;
+          updateUI();
+        },
+        fileList
+      );
+      summaryDiv.appendChild(clearBtn);
 
       hideLoader();
 
