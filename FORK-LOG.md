@@ -29,6 +29,57 @@ git log --format='%h %ad %s' --date=short <last-synced-sha>..upstream/main \
 
 ---
 
+## 2026-12-03 — Upstream sync: 2026-09-03 → 2026-11-19 (upstream v2.8.12, `f1d685bc`)
+
+Branch: `upstream-sync-2026-12`, commits "Upstream sync 3a" to "3f". **Next survey
+starts from `f1d685bc`.** Baseline: 972 tests, all passing; after: 1055.
+
+**Commit titles lie.** Two upstream commits with chore-sounding titles carried
+security fixes, and the 2026-09 sync missed one of them. Survey by diff, not
+by title. A useful check: for each upstream code commit,
+`git show C -- src/js | git apply --check -R` passing means it is already in.
+
+### Taken
+
+| Upstream                         | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `6f02f2d2` "update dependencies" | **Missed by the 2026-09 sync.** A signature with bytes appended after signing reported as valid; bookmark colours went unvalidated into `style=""`; Extract Attachments wrote `../` names into the ZIP (zip-slip).                                                                                                                                                                                                                                                                              |
+| `70dc47d2` "GitHub Actions"      | Text redaction also strips copies from metadata, bookmarks, comments, attachments. Flatten/remove-annotations/remove-metadata drop leftover objects. `sw.js` stops caching redirected responses and drops the file-name fallback; cache is now `bentopdf-pkc-v17`.                                                                                                                                                                                                                              |
+| `edd959f3` (source half)         | Hidden-content sanitize, hidden form fields on flatten, content-stream redaction, signature coverage, workflow control validation, sanitized translation HTML, JSON-LD `</script>` escaping (`scripts/json-ld.mjs`, used by `generate-i18n-pages.mjs`). **WASM proxy hardening**: path guard, no `.html`, `nosniff`, no upstream URL in errors, IPv6 /64 rate-limit keys, KV failures fail open. The fork's path guard also allows `@`, which its npm-backed routes (tesseract, embedpdf) need. |
+| `d86de593` `2daa7e2a` `c244fbe8` | Validate Signature: dictionaries without `/Type`; RFC 3161 document timestamps detected and verified; weak timestamp imprints flagged. Upstream's `trText`/`trHtml` calls are plain strings here (English-only fork).                                                                                                                                                                                                                                                                           |
+| `90fe1066`                       | Five tool pages linked to `/` instead of `BASE_URL`.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `f0a18685`                       | Workflow nodes pass `wasmUrl` to pdf.js (JPEG2000 pages no longer blank); Remove Blank Pages node works.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `15c0435d` `4d3e8b96`            | Markdown: task lists with links no longer corrupt the DOM; wide tables fit when printing; panes don't collapse; "Upload" → "Select".                                                                                                                                                                                                                                                                                                                                                            |
+| `4fd0b1d3` `6d8ef7d6` `f7a8a604` | Sign PDF flattened text stays where placed; Crop scrolls to top after use; scanner XPS packages are repaired before MuPDF.                                                                                                                                                                                                                                                                                                                                                                      |
+| `ab8f4c20` `448035b7`            | Merge PDF alerts go through i18n and never show the raw worker error. `merge-pdf-i18n.test.ts` checks `en` only.                                                                                                                                                                                                                                                                                                                                                                                |
+| `46bf0fbb`                       | The annotation pdf.js viewer checks the file's origin.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| dependabot bumps                 | Covered by `npm audit fix` (semver-compatible): 50 advisories → 17. node-forge 1.4.4, zgapdfsigner 2.8.0, dompurify 3.5.1, vite 8.4.1, among others.                                                                                                                                                                                                                                                                                                                                            |
+
+### Not taken
+
+| Upstream                                                                    | Why not                                                                                                                                                                     |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `edd959f3` CSP generator refactor, `public/_headers`, `csp-headers.test.ts` | Pins versioned jsDelivr paths. The fork's CSP does not trust jsDelivr at all and is generated from the proxy origins. The test only covers upstream's refactored generator. |
+| `edd959f3` / `58cd1a8` cors-proxy worker                                    | Not deployed here.                                                                                                                                                          |
+| `3aefd7bb` timestamp CORS fallback                                          | Only applies on upstream's own domains.                                                                                                                                     |
+| `0d430027` Hyper Compress, `1a55d8d4` license terms                         | Upstream's commercial compressor with its own bundle conditions.                                                                                                            |
+| `d69566eb` footer fix                                                       | The fork fixed its footers itself (`08cff50f`, sticky footer on every page).                                                                                                |
+| Languages (Polish, Catalan, Farsi, zh-TW...), `4edb1718`, `edd824e1`        | The fork ships English only.                                                                                                                                                |
+| Ads/Dodo checkout, sponsors, testimonials, Vercel, Docker, nginx, SEO, blog | Upstream's own site and hosting.                                                                                                                                            |
+| `5bf54f1d` LibreOffice gzip sniffing (from the earlier window)              | The fork serves the Office payload through its own proxy route.                                                                                                             |
+
+### Features offered, not yet taken
+
+Sorting file lists (`57f90e6c`, `0be06e55`); drag-to-reorder for multi-file
+conversions (`49ab2ef1`); favourite tools (`7eec9a0d`); LaTeX math in Markdown to
+PDF (`9c796a87`, `2a8ce12b`); FAQ modal on Multi Tool and Workflow (`d931a715`);
+editor theme matched to site colours (`3ce02c9e`); Edit PDF Text fallback fonts
+for non-Latin scripts (`5a792757`); Multi Tool's page grid replaced by the
+pdfium organizer, with PDF engine and viewer bumps (`6ac0599c`, `d4e270a0` and
+the other engine bumps).
+
+---
+
 ## 2026-09-04 — Upstream sync: 2026-06-27 → 2026-09-03 (upstream v2.8.8)
 
 Branch: `upstream-sync-2026-09`.
