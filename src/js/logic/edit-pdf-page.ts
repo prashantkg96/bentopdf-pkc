@@ -6,6 +6,7 @@ import { makeUniqueFileKey } from '../utils/deduplicate-filename.js';
 import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
 import { getEditorDisabledCategories } from '../utils/disabled-tools.js';
 import { editorFontFallback } from '../config/editor-fonts.js';
+import { viewerTheme, siteThemePreference } from '../config/viewer-theme.js';
 import { needsFontEmbedding } from '../utils/freetext-script.js';
 import { autoOpenAnnotationStylePanel } from '../utils/editor-annotation-panel.js';
 
@@ -343,6 +344,7 @@ async function handleFiles(files: FileList) {
         worker: true,
         wasmUrl: embedPdfWasmUrl,
         fontFallback: editorFontFallback,
+        theme: { ...viewerTheme, preference: siteThemePreference() },
         export: {
           defaultFileName: firstFile.name,
         },
