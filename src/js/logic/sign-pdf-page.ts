@@ -16,6 +16,88 @@ import {
   flattenFormsInDoc,
 } from '../utils/flatten-annotations.js';
 import type { SignState, PDFViewerWindow } from '@/types';
+import {
+  AccountSignatureStorage,
+  fetchAccount,
+  limitMessage,
+  quotaNote,
+  withFallback,
+  type Account,
+  type QuotaState,
+  type SignatureStorageLike,
+} from '../utils/account-signatures.js';
+
+// Looked up once, as the page loads, so it is ready by the time a PDF is
+// picked: the viewer asks for its signature storage once, while it starts.
+const accountReady: Promise<Account | null> = fetchAccount();
+
+declare global {
+  interface Window {
+    /** Called by public/pdfjs-viewer/viewer.mjs (PKC hook) for its storage. */
+    pkcCreateSignatureStorage?: (
+      eventBus: unknown,
+      signal: unknown,
+      browserStorage: SignatureStorageLike
+    ) => SignatureStorageLike;
+  }
+}
+
+function showSignatureNote(account: Account | null, q: QuotaState | null) {
+  const note = document.getElementById('saved-signatures-note');
+  if (!note) return;
+  note.textContent = quotaNote(account, q);
+  if (!account) {
+    const link = document.createElement('a');
+    const next = window.location.pathname + window.location.search;
+    link.href = `/login?next=${encodeURIComponent(next)}`;
+    link.className = 'text-indigo-400 hover:text-indigo-300 underline ml-1';
+    link.textContent = 'Sign in';
+    note.append(' ', link);
+  }
+  note.classList.remove('hidden');
+}
+
+/** pdf.js's own "limit reached" line says 5; make it say the account's limit. */
+function showLimitInViewer(iframe: HTMLIFrameElement, q: QuotaState) {
+  if (q.limit === null) return;
+  const el = iframe.contentDocument?.getElementById('addSignatureSaveWarning');
+  if (!el) return;
+  el.removeAttribute('data-l10n-id');
+  el.textContent = limitMessage(q.limit);
+}
+
+/**
+ * Hand the viewer account storage when someone is signed in. Signed out, the
+ * viewer keeps its own browser storage (we return it unchanged).
+ */
+function installSignatureStorage(
+  account: Account | null,
+  iframe: HTMLIFrameElement
+) {
+  window.pkcCreateSignatureStorage = (_bus, _signal, browserStorage) => {
+    if (!account) return browserStorage;
+    const onChange = (q: QuotaState) => {
+      showSignatureNote(account, q);
+      showLimitInViewer(iframe, q);
+    };
+    const storage = withFallback(
+      new AccountSignatureStorage(account, undefined, onChange),
+      browserStorage,
+      (err) => {
+        console.warn('[signatures] account storage unavailable:', err);
+        const note = document.getElementById('saved-signatures-note');
+        if (note) {
+          note.textContent =
+            'Could not reach your account just now. Signatures you save stay in this browser until you reload.';
+        }
+      }
+    );
+    // pdf.js only reads the list when the signature menu is first opened; read
+    // it now so the note can say how many are saved straight away.
+    storage.getAll().catch((): void => undefined);
+    return storage;
+  };
+}
 
 const signState: SignState = {
   file: null,
@@ -206,6 +288,9 @@ async function setupSignTool() {
     window.location.origin
   );
   const query = new URLSearchParams({ file: signState.blobUrl });
+  const account = await accountReady;
+  installSignatureStorage(account, iframe);
+  showSignatureNote(account, null);
   iframe.src = `${viewerUrl.toString()}?${query.toString()}`;
 
   iframe.onload = () => {

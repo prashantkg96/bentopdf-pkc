@@ -3300,7 +3300,17 @@ class ExternalServices extends BaseExternalServices {
     return new GenericScripting(AppOptions.get("sandboxBundleSrc"));
   }
   createSignatureStorage(eventBus, signal) {
-    return new SignatureStorage(eventBus, signal);
+    // PKC: Sign PDF (same origin, the parent page) can swap in account storage
+    // for a signed-in visitor: src/js/utils/account-signatures.ts. Anywhere
+    // else, or signed out, this stays pdf.js's own localStorage storage.
+    const browserStorage = new SignatureStorage(eventBus, signal);
+    try {
+      const create = window.parent !== window && window.parent.pkcCreateSignatureStorage;
+      if (typeof create === "function") {
+        return create(eventBus, signal, browserStorage) || browserStorage;
+      }
+    } catch {}
+    return browserStorage;
   }
 }
 class MLManager {
