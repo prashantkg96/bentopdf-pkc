@@ -998,6 +998,51 @@ input[type='number']::-webkit-outer-spin-button {
 .pkc-tool-header .pkc-crumb-sep {
   margin: 0 0.5rem;
 }
+/* PKC: STICKY FOOTER. Every page ends with two footers: this app's
+   .pkc-tool-footer and the main site's .site-footer, which the shared
+   top-pills.js appends to <body>. On a page shorter than the window they used to
+   sit right under the content, so on a large screen both floated a few hundred
+   pixels above the bottom with empty space below them (110 of 132 pages at
+   1920x1200).
+
+   The body becomes a full-height flex column, and an empty ::before spacer is
+   moved (with `order`) between the content and the footers, where it takes up
+   whatever height is left. On a page taller than the window it shrinks to
+   nothing and the footers follow the content as before. A spacer rather than
+   `margin-top: auto` on the footer, because an auto margin collapses to 0 on a
+   long page and would eat the footer's 2.5rem gap above it.
+
+   `flex-shrink: 0` keeps the flex column from squeezing any block to fit, so
+   long pages keep their natural heights.
+
+   .pkc-app-viewport opts out the two full-screen builders (PDF Multi Tool, PDF
+   Workflow): their <body> is already a clipped 100dvh flex column whose
+   workspace takes the spare height, and a second growing item would split it. */
+body:not(.pkc-app-viewport) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body:not(.pkc-app-viewport) > * {
+  flex-shrink: 0;
+}
+body:not(.pkc-app-viewport)::before {
+  content: '';
+  order: 1;
+  flex: 1 0 0;
+}
+body:not(.pkc-app-viewport) > :is(.pkc-tool-footer, .site-footer) {
+  order: 2;
+}
+/* Margins between flex items add up instead of collapsing. In normal flow the
+   nav pill's bottom margin (17.6px, shared top-pills.css) swallowed the first
+   block's 8px top margin; as flex items they would sum and push every page's
+   content 8px down. Dropping that first top margin keeps the original gap. */
+body:not(.pkc-app-viewport) > .pkc-nav-shell + * {
+  margin-top: 0;
+}
+
 /* PKC: minimal tool-page footer (carries the AGPL-3.0 source offer). flex: none
    keeps it pinned at the bottom on the full-screen builder pages. */
 .pkc-tool-footer {

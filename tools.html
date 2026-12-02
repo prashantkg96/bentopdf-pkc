@@ -126,7 +126,10 @@
         </div>
 
         <!-- Results Count -->
-        <div class="text-gray-400 text-sm mb-4">
+        <!-- PKC: no mb-4 here. It used to collapse into the section's mb-8 and
+             did nothing; with <body> now a flex column (sticky footer) it can no
+             longer collapse out of the section and would add 16px. -->
+        <div class="text-gray-400 text-sm">
           Showing <span id="results-count">103</span> tools
         </div>
       </div>
