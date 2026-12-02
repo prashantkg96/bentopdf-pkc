@@ -7,6 +7,10 @@ import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
 import { getEditorDisabledCategories } from '../utils/disabled-tools.js';
 import { editorFontFallback } from '../config/editor-fonts.js';
 import { needsFontEmbedding } from '../utils/freetext-script.js';
+import { autoOpenAnnotationStylePanel } from '../utils/editor-annotation-panel.js';
+
+// Per open document: removes the annotation-panel auto-open listeners.
+const annotationPanelCleanups = new Map<string, () => void>();
 
 const embedPdfWasmUrl = new URL(
   'bentopdf-pdfium/editcore.wasm',
@@ -369,6 +373,8 @@ async function handleFiles(files: FileList) {
 
       docManagerPlugin.onDocumentClosed((data: { id?: string }) => {
         const docId = data?.id || '';
+        annotationPanelCleanups.get(docId)?.();
+        annotationPanelCleanups.delete(docId);
         redactionTracker?.forget(docId);
         removeFileEntry(docId);
       });
@@ -378,6 +384,11 @@ async function handleFiles(files: FileList) {
           const docId = data?.id;
           const docKey = data?.name;
           if (!docId) return;
+          annotationPanelCleanups.get(docId)?.();
+          annotationPanelCleanups.set(
+            docId,
+            autoOpenAnnotationStylePanel(registry, docId)
+          );
           const pendingEntry = fileDisplayArea.querySelector(
             `[data-pending-name="${CSS.escape(docKey)}"]`
           ) as HTMLElement;
