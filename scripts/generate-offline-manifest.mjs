@@ -6,7 +6,7 @@
 // cacheable, runtime-needed files (JS/WASM/CSS/fonts/images/locale JSON),
 // excluding source maps and pre-compressed (.br/.gz) variants and HTML (the
 // loaded shell is already runtime-cached by the SW's network-first strategy).
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -64,24 +64,40 @@ const localUrls = walk(DIST)
 
 // CDN-hosted WASM packages loaded at RUNTIME by several tools (compress,
 // PDF/A, merge/bookmarks/metadata, extract, deskew, e-book conversions).
-// They live on jsDelivr, NOT in dist, so the dist walk above misses them —
+// They live off-site, NOT in dist, so the dist walk above misses them —
 // and without precaching them those tools break the moment you go offline
 // (this is why "Compress PDF" failed offline). Keep versions in sync with
 // src/js/utils/wasm-provider.ts (CDN_DEFAULTS) + src/js/const/cdn-version.ts.
+//
+// PKC: every off-site URL below is built from the SAME VITE_* base the app
+// itself loads from, falling back to jsDelivr only when the variable is unset
+// (upstream's default). The deploy build routes all of these through the
+// first-party wasm proxy Worker, and the site CSP does not allow jsDelivr, so
+// listing jsDelivr URLs here meant the service worker could fetch none of them
+// (33 of 33 failed) — and even had it cached them, the app never requests
+// those URLs, so nothing would have matched offline.
 const JSDELIVR = 'https://cdn.jsdelivr.net/npm';
 const GS = '@bentopdf/gs-wasm@0.1.1';
 const CPDF = 'coherentpdf@2.5.5';
 const PYMUPDF = '@bentopdf/pymupdf-wasm@0.11.16';
 
+const env = process.env;
+// Join a base (directory) URL and a relative path, tolerating a missing or
+// doubled trailing slash on the base exactly as the app's own loaders do.
+const under = (base, rel) => `${base.replace(/\/+$/, '')}/${rel}`;
+const PYMUPDF_BASE = env.VITE_WASM_PYMUPDF_URL || `${JSDELIVR}/${PYMUPDF}/`;
+const GS_BASE = env.VITE_WASM_GS_URL || `${JSDELIVR}/${GS}/assets/`;
+const CPDF_BASE = env.VITE_WASM_CPDF_URL || `${JSDELIVR}/${CPDF}/dist/`;
+
 const cdnWasmUrls = [
   // Ghostscript — PDF/A conversion, Font to Outline.
-  `${JSDELIVR}/${GS}/assets/gs.js`,
-  `${JSDELIVR}/${GS}/assets/gs.wasm`,
+  under(GS_BASE, 'gs.js'),
+  under(GS_BASE, 'gs.wasm'),
   // CoherentPDF — merge, split-by-bookmarks, table of contents, metadata, JSON.
-  `${JSDELIVR}/${CPDF}/dist/coherentpdf.browser.min.js`,
+  under(CPDF_BASE, 'coherentpdf.browser.min.js'),
   // PyMuPDF (pyodide runtime + every Python wheel it can load) — compress,
   // extract images/tables, deskew, EPUB/MOBI/FB2/XPS/CBZ conversions, etc.
-  `${JSDELIVR}/${PYMUPDF}/dist/index.js`,
+  under(PYMUPDF_BASE, 'dist/index.js'),
   ...[
     'pyodide.js',
     'pyodide.asm.js',
@@ -97,7 +113,7 @@ const cdnWasmUrls = [
     'numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl',
     'opencv_python-4.11.0.86-cp313-cp313-pyodide_2025_0_wasm32.whl',
     'typing_extensions-4.12.2-py3-none-any.whl',
-  ].map((f) => `${JSDELIVR}/${PYMUPDF}/assets/${f}`),
+  ].map((f) => under(PYMUPDF_BASE, `assets/${f}`)),
 ];
 
 // Tesseract.js (OCR PDF, Compare via OCR) also loads from jsDelivr at runtime:
@@ -122,20 +138,59 @@ const TESS_CORE_VARIANTS = [
   'tesseract-core-relaxedsimd',
   'tesseract-core-relaxedsimd-lstm',
 ];
+// Same rule as above: src/js/utils/tesseract-runtime.ts hands these VITE_*
+// values to tesseract.js, which appends `/<variant>.wasm.js` to corePath and
+// `/<lang>.traineddata.gz` to langPath. With a custom langPath there is no
+// version segment (the proxy's /tesseract-lang/ route picks one), so one URL
+// covers English instead of the two versioned jsDelivr ones.
+const TESS_CORE_BASE =
+  env.VITE_TESSERACT_CORE_URL ||
+  `${JSDELIVR}/tesseract.js-core@v${tessCoreVer}`;
 const tesseractUrls = [
-  `${JSDELIVR}/tesseract.js@v${tessVer}/dist/worker.min.js`,
+  env.VITE_TESSERACT_WORKER_URL ||
+    `${JSDELIVR}/tesseract.js@v${tessVer}/dist/worker.min.js`,
   ...TESS_CORE_VARIANTS.flatMap((v) => [
-    `${JSDELIVR}/tesseract.js-core@v${tessCoreVer}/${v}.wasm.js`,
-    `${JSDELIVR}/tesseract.js-core@v${tessCoreVer}/${v}.wasm`,
+    under(TESS_CORE_BASE, `${v}.wasm.js`),
+    under(TESS_CORE_BASE, `${v}.wasm`),
   ]),
-  `${JSDELIVR}/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz`,
-  `${JSDELIVR}/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz`,
+  ...(env.VITE_TESSERACT_LANG_URL
+    ? [under(env.VITE_TESSERACT_LANG_URL, 'eng.traineddata.gz')]
+    : [
+        `${JSDELIVR}/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz`,
+        `${JSDELIVR}/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz`,
+      ]),
+];
+
+// PDF Editor fallback font. PDFium fetches it for any page whose fonts are not
+// embedded (Helvetica, Arial...); without it such pages render blank offline,
+// the same symptom as when the CSP blocked it online. Only the Latin pack
+// (~630 KB) is precached: the CJK/Arabic/Hebrew packs are 4-16 MB each and
+// still download on first use. The path is read from editor-fonts.ts so the
+// two cannot drift apart.
+const editorFontsSrc = readFileSync('src/js/config/editor-fonts.ts', 'utf8');
+const latinFont = editorFontsSrc.match(/latin:\s*'([^']+)'/)?.[1];
+if (!latinFont) {
+  throw new Error(
+    '[offline-manifest] could not find the latin pack in src/js/config/editor-fonts.ts'
+  );
+}
+const editorFontUrls = [
+  under(
+    env.VITE_EMBEDPDF_FONTS_URL || 'https://cdn.jsdelivr.net/npm/@embedpdf',
+    latinFont
+  ),
 ];
 
 // BASE (the tools index itself) is prepended so the installed PWA's start_url
 // is guaranteed cached — otherwise launching the app offline shows "page
 // unavailable" even though the tool sub-pages are cached.
-const urls = [BASE, ...localUrls, ...cdnWasmUrls, ...tesseractUrls];
+const urls = [
+  BASE,
+  ...localUrls,
+  ...cdnWasmUrls,
+  ...tesseractUrls,
+  ...editorFontUrls,
+];
 
 const manifest = { base: BASE, count: urls.length, urls };
 writeFileSync(join(DIST, 'offline-manifest.json'), JSON.stringify(manifest));

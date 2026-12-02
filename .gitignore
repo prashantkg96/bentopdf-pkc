@@ -53,3 +53,6 @@ dist-test
 test
 # VitePress build cache (regenerated; should not be tracked)
 docs/.vitepress/cache/
+
+# Local Cloudflare Worker state from `wrangler dev`
+.wrangler/
