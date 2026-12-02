@@ -1119,7 +1119,8 @@ async function performCryptoVerification(
     if (imprintMd.digest().bytes() !== timestamp.imprint) {
       return {
         status: 'failed',
-        reason: 'Document hash does not match the timestamp: PDF was modified after timestamping',
+        reason:
+          'Document hash does not match the timestamp: PDF was modified after timestamping',
       };
     }
     content = timestamp.tstInfo;

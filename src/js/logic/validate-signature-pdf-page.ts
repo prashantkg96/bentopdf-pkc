@@ -367,9 +367,7 @@ function createSignatureCard(
   let statusColor = 'text-green-400';
   let statusIcon = 'check-circle';
   const isTimestamp = result.isTimestamp === true;
-  let statusText = isTimestamp
-    ? 'Valid Timestamp'
-    : 'Valid Signature';
+  let statusText = isTimestamp ? 'Valid Timestamp' : 'Valid Signature';
 
   if (!result.isValid) {
     if (result.cryptoVerificationStatus === 'unsupported') {
