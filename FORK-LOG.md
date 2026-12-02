@@ -57,26 +57,32 @@ by title. A useful check: for each upstream code commit,
 
 ### Not taken
 
-| Upstream                                                                    | Why not                                                                                                                                                                     |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `edd959f3` CSP generator refactor, `public/_headers`, `csp-headers.test.ts` | Pins versioned jsDelivr paths. The fork's CSP does not trust jsDelivr at all and is generated from the proxy origins. The test only covers upstream's refactored generator. |
-| `edd959f3` / `58cd1a8` cors-proxy worker                                    | Not deployed here.                                                                                                                                                          |
-| `3aefd7bb` timestamp CORS fallback                                          | Only applies on upstream's own domains.                                                                                                                                     |
-| `0d430027` Hyper Compress, `1a55d8d4` license terms                         | Upstream's commercial compressor with its own bundle conditions.                                                                                                            |
-| `d69566eb` footer fix                                                       | The fork fixed its footers itself (`08cff50f`, sticky footer on every page).                                                                                                |
-| Languages (Polish, Catalan, Farsi, zh-TW...), `4edb1718`, `edd824e1`        | The fork ships English only.                                                                                                                                                |
-| Ads/Dodo checkout, sponsors, testimonials, Vercel, Docker, nginx, SEO, blog | Upstream's own site and hosting.                                                                                                                                            |
-| `5bf54f1d` LibreOffice gzip sniffing (from the earlier window)              | The fork serves the Office payload through its own proxy route.                                                                                                             |
+| Upstream                                                                    | Why not                                                                      |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `edd959f3` / `58cd1a8` cors-proxy worker                                    | Not deployed here.                                                           |
+| `3aefd7bb` timestamp CORS fallback                                          | Only applies on upstream's own domains.                                      |
+| `0d430027` Hyper Compress, `1a55d8d4` license terms                         | Upstream's commercial compressor with its own bundle conditions.             |
+| `d69566eb` footer fix                                                       | The fork fixed its footers itself (`08cff50f`, sticky footer on every page). |
+| Languages (Polish, Catalan, Farsi, zh-TW...), `4edb1718`, `edd824e1`        | The fork ships English only.                                                 |
+| Ads/Dodo checkout, sponsors, testimonials, Vercel, Docker, nginx, SEO, blog | Upstream's own site and hosting.                                             |
+| `5bf54f1d` LibreOffice gzip sniffing (from the earlier window)              | The fork serves the Office payload through its own proxy route.              |
 
-### Features offered, not yet taken
+### Features taken afterwards (branch `feat/2026-12-features`)
 
-Sorting file lists (`57f90e6c`, `0be06e55`); drag-to-reorder for multi-file
-conversions (`49ab2ef1`); favourite tools (`7eec9a0d`); LaTeX math in Markdown to
-PDF (`9c796a87`, `2a8ce12b`); FAQ modal on Multi Tool and Workflow (`d931a715`);
-editor theme matched to site colours (`3ce02c9e`); Edit PDF Text fallback fonts
-for non-Latin scripts (`5a792757`); Multi Tool's page grid replaced by the
-pdfium organizer, with PDF engine and viewer bumps (`6ac0599c`, `d4e270a0` and
-the other engine bumps).
+| Upstream                                        | What, and what differs here                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `3ce02c9e`                                      | PDF Editor theme, in the site's orange on dark purple (upstream's is indigo); follows the site's light/dark mode. `src/js/config/viewer-theme.ts`.                                                                                                                                                            |
+| `5a792757`                                      | Edit PDF Text loads Noto fallback fonts for non-Latin text.                                                                                                                                                                                                                                                   |
+| `9c796a87` `2a8ce12b`                           | LaTeX in Markdown to PDF (KaTeX), `@mdit/*` plugins, markdown-it 15, mermaid 12. The same commit's signature fix (RSA exponents below 65537, exact signer match) is its own commit. mermaid 12 loads late: the page now starts without waiting for `DOMContentLoaded`.                                        |
+| `49ab2ef1` `0be06e55` `57f90e6c` `2f1178dd`     | Drag-to-reorder and a sort menu on multi-file lists. `sortable-file-list.ts` imports Phosphor's CSS itself; these pages don't load it otherwise.                                                                                                                                                              |
+| `7eec9a0d`                                      | Favourite tools. Search keeps the fork's ranking; groups get upstream's `is-cat-<slug>` class, which the favourites code needs. `landing.css` part not applicable.                                                                                                                                            |
+| `d931a715`                                      | FAQ dialog on Multi Tool and Workflow. The fork never had these FAQs; content and `.faq-d` styles came along (site colours).                                                                                                                                                                                  |
+| `6ac0599c` `8e04279c` `d4e270a0`                | Multi Tool uses the engine's page organizer; engine and viewer at `3f6b6114b166`. No Close button (the site nav is the exit).                                                                                                                                                                                 |
+| `edd959f3` CSP generator, `csp-headers.test.ts` | `buildSecurityHeaders()` ported, keeping no default CORS proxy and the editor font origin. Docs CSP pins two inline-script hashes (`metaChunk: true` in the docs config). The test's deploy-config checks cover `security-headers-docs.conf` (from `build:deploy`'s env) and `public/_headers` (no jsDelivr). |
+
+The vendored engine/viewer tarballs are untracked: `.gitignore`'s helm-chart
+pattern `bentopdf-*.tgz` matches `vendor/` too, so a fresh clone needs them
+copied from upstream (`git show f1d685bc:vendor/...tgz`).
 
 ---
 
