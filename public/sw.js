@@ -16,7 +16,12 @@
 // v15 may hold an entry that matcher would have mis-served. Tightening the
 // matcher stops new bad matches but cannot un-cache old ones; only a version
 // bump evicts them.
-const CACHE_VERSION = 'bentopdf-pkc-v16';
+//
+// v17: the 2026-12 upstream sync. Responses that arrived through a redirect are
+// no longer cached, and findCachedFile() lost its file-name fallback entirely, so
+// it only returns an exact-URL hit. A v16 cache may hold redirected responses;
+// the bump evicts them.
+const CACHE_VERSION = 'bentopdf-pkc-v17';
 const CACHE_NAME = `${CACHE_VERSION}-static`;
 
 const trustedCdnOrigins = new Set(['https://cdn.jsdelivr.net']);
@@ -155,7 +160,7 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
   const fileName = url.pathname.split('/').pop();
 
   try {
-    const cachedResponse = await findCachedFile(fileName, request.url);
+    const cachedResponse = await findCachedFile(request.url);
     if (cachedResponse) {
       // console.log('⚡ [Cache HIT] Instant load:', fileName);
       return cachedResponse;
@@ -165,7 +170,11 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
 
     const networkResponse = await fetch(request);
 
-    if (networkResponse && networkResponse.status === 200) {
+    if (
+      networkResponse &&
+      networkResponse.status === 200 &&
+      !networkResponse.redirected
+    ) {
       const clone = networkResponse.clone();
       const buffer = await clone.arrayBuffer();
       if (buffer.byteLength > 0) {
@@ -192,8 +201,18 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
       if (localPath) {
         const localUrl = `${basePath}${localPath}${fileName}`;
         try {
+          const cachedLocal = await findCachedFile(
+            new URL(localUrl, location.origin).href
+          );
+          if (cachedLocal) {
+            return cachedLocal;
+          }
           const fallbackResponse = await fetch(localUrl);
-          if (fallbackResponse && fallbackResponse.status === 200) {
+          if (
+            fallbackResponse &&
+            fallbackResponse.status === 200 &&
+            !fallbackResponse.redirected
+          ) {
             const fbClone = fallbackResponse.clone();
             const fbBuffer = await fbClone.arrayBuffer();
             if (fbBuffer.byteLength > 0) {
@@ -221,7 +240,7 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
   }
 }
 
-async function findCachedFile(fileName, requestUrl) {
+async function findCachedFile(requestUrl) {
   const cache = await caches.open(CACHE_NAME);
 
   const exactMatch = await cache.match(requestUrl);
@@ -232,27 +251,6 @@ async function findCachedFile(fileName, requestUrl) {
       return exactMatch;
     }
     await cache.delete(requestUrl);
-  }
-
-  const requests = await cache.keys();
-  for (const req of requests) {
-    const reqUrl = new URL(req.url);
-    // Only ever fall back to a same-origin or trusted-CDN entry, and match the
-    // exact file name — a loose endsWith() would happily serve
-    // https://evil.example/x-pdf.worker.min.mjs as our worker.
-    const trustedOrigin =
-      reqUrl.origin === location.origin || trustedCdnOrigins.has(reqUrl.origin);
-    if (trustedOrigin && reqUrl.pathname.split('/').pop() === fileName) {
-      const response = await cache.match(req);
-      if (response) {
-        const clone = response.clone();
-        const buffer = await clone.arrayBuffer();
-        if (buffer.byteLength > 0) {
-          return response;
-        }
-        await cache.delete(req);
-      }
-    }
   }
   return null;
 }
@@ -279,7 +277,11 @@ async function networkFirstStrategy(request) {
   try {
     const networkResponse = await fetch(request);
 
-    if (networkResponse && networkResponse.status === 200) {
+    if (
+      networkResponse &&
+      networkResponse.status === 200 &&
+      !networkResponse.redirected
+    ) {
       const clone = networkResponse.clone();
       const buffer = await clone.arrayBuffer();
       if (buffer.byteLength > 0) {
