@@ -366,7 +366,10 @@ function createSignatureCard(
 
   let statusColor = 'text-green-400';
   let statusIcon = 'check-circle';
-  let statusText = 'Valid Signature';
+  const isTimestamp = result.isTimestamp === true;
+  let statusText = isTimestamp
+    ? 'Valid Timestamp'
+    : 'Valid Signature';
 
   if (!result.isValid) {
     if (result.cryptoVerificationStatus === 'unsupported') {
@@ -379,19 +382,19 @@ function createSignatureCard(
     ) {
       statusColor = 'text-yellow-400';
       statusIcon = 'alert-triangle';
-      statusText = 'Modified After Signing (signed part intact)';
+      statusText = isTimestamp
+        ? 'Modified After Timestamping (timestamped part intact)'
+        : 'Modified After Signing (signed part intact)';
     } else {
       statusColor = 'text-red-400';
       statusIcon = 'x-circle';
       statusText =
         result.cryptoVerified === false
-          ? 'Invalid — Cryptographic Verification Failed'
-          : 'Invalid Signature';
+          ? 'Invalid: Cryptographic Verification Failed'
+          : result.usesInsecureDigest
+            ? 'Insecure Digest (MD5 / SHA-1)'
+            : 'Invalid Signature';
     }
-  } else if (result.usesInsecureDigest) {
-    statusColor = 'text-red-400';
-    statusIcon = 'x-circle';
-    statusText = 'Insecure Digest (MD5 / SHA-1)';
   } else if (result.isExpired) {
     statusColor = 'text-yellow-400';
     statusIcon = 'alert-triangle';
@@ -399,9 +402,11 @@ function createSignatureCard(
   } else if (!result.isTrusted) {
     statusColor = 'text-yellow-400';
     statusIcon = 'alert-triangle';
-    statusText = result.isSelfSigned
-      ? 'Self-Signed — Signer Identity Not Verified'
-      : 'Signature Intact — Signer Identity Not Verified';
+    statusText = isTimestamp
+      ? 'Timestamp Intact: Timestamp Authority Not Verified'
+      : result.isSelfSigned
+        ? 'Self-Signed: Signer Identity Not Verified'
+        : 'Signature Intact: Signer Identity Not Verified';
   }
 
   const formatDate = (date: Date) => {
@@ -431,7 +436,7 @@ function createSignatureCard(
             <div class="flex items-center gap-3">
                 <i data-lucide="${statusIcon}" class="w-6 h-6 ${statusColor}"></i>
                 <div>
-                    <h3 class="font-semibold text-white">Signature ${index + 1}</h3>
+                    <h3 class="font-semibold text-white">${isTimestamp ? `Document Timestamp ${index + 1}` : `Signature ${index + 1}`}</h3>
                     <p class="text-sm ${statusColor}">${statusText}</p>
                 </div>
             </div>
@@ -449,7 +454,7 @@ function createSignatureCard(
         <div class="space-y-3 text-sm">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <p class="text-gray-400">Signed By</p>
+                    <p class="text-gray-400">${isTimestamp ? 'Timestamped By' : 'Signed By'}</p>
                     <p class="text-white font-medium">${escapeHtml(result.signerName)}</p>
                     ${result.signerOrg ? `<p class="text-gray-400 text-xs">${escapeHtml(result.signerOrg)}</p>` : ''}
                     ${result.signerEmail ? `<p class="text-gray-400 text-xs">${escapeHtml(result.signerEmail)}</p>` : ''}
@@ -465,7 +470,7 @@ function createSignatureCard(
               result.signatureDate
                 ? `
                 <div>
-                    <p class="text-gray-400">Signed On</p>
+                    <p class="text-gray-400">${isTimestamp ? 'Timestamped On' : 'Signed On'}</p>
                     <p class="text-white">${formatDate(result.signatureDate)}</p>
                 </div>
             `
@@ -510,9 +515,10 @@ function createSignatureCard(
                     Technical Details
                 </summary>
                 <div class="mt-2 p-3 bg-gray-800 rounded text-xs space-y-1">
-                    <p><span class="text-gray-400">Serial Number:</span> <span class="text-gray-300 font-mono">${escapeHtml(result.serialNumber)}</span></p>
-                    <p><span class="text-gray-400">Digest Algorithm:</span> <span class="text-gray-300">${escapeHtml(result.algorithms.digest)}</span></p>
-                    <p><span class="text-gray-400">Signature Algorithm:</span> <span class="text-gray-300">${escapeHtml(result.algorithms.signature)}</span></p>
+                    <p><span class="text-gray-400">${'Serial Number:'}</span> <span class="text-gray-300 font-mono">${escapeHtml(result.serialNumber)}</span></p>
+                    <p><span class="text-gray-400">${'Digest Algorithm:'}</span> <span class="text-gray-300">${escapeHtml(result.algorithms.digest)}</span></p>
+                    <p><span class="text-gray-400">${'Signature Algorithm:'}</span> <span class="text-gray-300">${escapeHtml(result.algorithms.signature)}</span></p>
+                    ${result.algorithms.imprint ? `<p><span class="text-gray-400">${'Timestamp Imprint Algorithm:'}</span> <span class="text-gray-300">${escapeHtml(result.algorithms.imprint)}</span></p>` : ''}
                     ${result.errorMessage ? `<p class="text-red-400">Error: ${escapeHtml(result.errorMessage)}</p>` : ''}
                     ${result.unsupportedAlgorithmReason ? `<p class="text-yellow-300">${escapeHtml(result.unsupportedAlgorithmReason)}</p>` : ''}
                 </div>
