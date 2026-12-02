@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "cloudflare/wasm-proxy-worker.js": {
-    "mtime": 1788491497.5239172,
-    "ast_hash": "3e66ae4a81654fe29cf2889cba2f2b23",
+    "mtime": 1796234496.811699,
+    "ast_hash": "1314940922b5b90a46c3139514be89f4",
     "semantic_hash": ""
   },
   "docs/.vitepress/config.mts": {
@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1788491497.9021416,
-    "ast_hash": "68799f4ad84270fe49e89af6a69f1336",
+    "mtime": 1796234501.9495742,
+    "ast_hash": "2bf16de9f56f88c76c8f2b242f28868d",
     "semantic_hash": ""
   },
   "public/coherentpdf.browser.min.js": {
@@ -230,8 +230,8 @@
     "semantic_hash": ""
   },
   "scripts/generate-security-headers.mjs": {
-    "mtime": 1788491497.9148138,
-    "ast_hash": "2bfdc5176858ffc3c76d935ed1d0e539",
+    "mtime": 1796234592.1018176,
+    "ast_hash": "b10e610af5d6fda10b59e39389baf290",
     "semantic_hash": ""
   },
   "scripts/generate-sitemap.mjs": {
@@ -2375,8 +2375,8 @@
     "semantic_hash": ""
   },
   "cloudflare/WASM-PROXY.md": {
-    "mtime": 1788491497.5219147,
-    "ast_hash": "5fc0bc33c95c3a211c822bc56f3e298e",
+    "mtime": 1796234607.7682428,
+    "ast_hash": "6edfb258a09906a3c26e591120c32d12",
     "semantic_hash": ""
   },
   "contact.html": {
@@ -3710,8 +3710,8 @@
     "semantic_hash": ""
   },
   "src/js/config/editor-fonts.ts": {
-    "mtime": 1788491497.925907,
-    "ast_hash": "151be1179e19918de22a96db5e746e8c",
+    "mtime": 1796234592.8331728,
+    "ast_hash": "0dd35f3cfc4dfa28f6cc3c879082dd26",
     "semantic_hash": ""
   },
   "src/js/editcore/app.js": {

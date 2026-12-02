@@ -156,9 +156,9 @@
     "word_count": 213
   },
   "cloudflare/WASM-PROXY.md": {
-    "size": 3622,
-    "mtime_ns": 1788491497521914700,
-    "word_count": 408
+    "size": 4418,
+    "mtime_ns": 1796234607768242900,
+    "word_count": 476
   },
   "cloudflare/cors-proxy-worker.js": {
     "size": 13748,
@@ -166,9 +166,9 @@
     "word_count": 1173
   },
   "cloudflare/wasm-proxy-worker.js": {
-    "size": 20178,
-    "mtime_ns": 1788491497523917100,
-    "word_count": 1921
+    "size": 22152,
+    "mtime_ns": 1796234496811698800,
+    "word_count": 2109
   },
   "contact.html": {
     "size": 4177,
@@ -1195,11 +1195,11 @@
     }
   },
   "package.json": {
-    "size": 7815,
-    "mtime_ns": 1788491497902141600,
-    "word_count": 494,
+    "size": 7744,
+    "mtime_ns": 1796234501949574200,
+    "word_count": 495,
     "hashes": {
-      "package.json": "99b26dad2816980847b5d9b45a89f35450b72ce7dd0fcc2ab409b610b704d3b4"
+      "package.json": "3988a2f9640641ebf1cd5ff09cd1043e48f009f8ff93983b4268a9cec2b9924e"
     }
   },
   "pdf-converter.html": {
@@ -2592,9 +2592,9 @@
     "word_count": 831
   },
   "scripts/generate-security-headers.mjs": {
-    "size": 4377,
-    "mtime_ns": 1788491497914813800,
-    "word_count": 374
+    "size": 4733,
+    "mtime_ns": 1796234592101817500,
+    "word_count": 418
   },
   "scripts/generate-sitemap.mjs": {
     "size": 4297,
@@ -5273,9 +5273,9 @@
     "word_count": 242
   },
   "src/js/config/editor-fonts.ts": {
-    "size": 1475,
-    "mtime_ns": 1788491497925906900,
-    "word_count": 107
+    "size": 1883,
+    "mtime_ns": 1796234592833172900,
+    "word_count": 173
   },
   "src/js/editcore/app.js": {
     "size": 323833,
