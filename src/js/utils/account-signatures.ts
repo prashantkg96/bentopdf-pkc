@@ -251,6 +251,32 @@ export function limitMessage(limit: number): string {
   return `You’ve reached the limit of ${limit} signatures saved to your account. Remove one to save another.`;
 }
 
+const keptLimitText = new WeakMap<Element, string>();
+
+/**
+ * Make pdf.js's "limit reached" element say the account's limit, and keep it
+ * saying so. pdf.js translates its dialogs asynchronously: when the quota
+ * arrives while that translation is still in flight (the usual case on page
+ * load), the translation lands afterwards and puts "5" back over our text.
+ */
+export function keepLimitMessage(el: Element, limit: number): void {
+  el.removeAttribute('data-l10n-id');
+  const restore = () => {
+    const text = keptLimitText.get(el);
+    if (text !== undefined && el.textContent !== text) el.textContent = text;
+  };
+  if (!keptLimitText.has(el)) {
+    const Observer = el.ownerDocument.defaultView?.MutationObserver;
+    new (Observer ?? MutationObserver)(restore).observe(el, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  }
+  keptLimitText.set(el, limitMessage(limit));
+  restore();
+}
+
 /** The status line under the viewer. */
 export function quotaNote(
   account: Account | null,

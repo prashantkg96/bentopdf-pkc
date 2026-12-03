@@ -19,7 +19,7 @@ import type { SignState, PDFViewerWindow } from '@/types';
 import {
   AccountSignatureStorage,
   fetchAccount,
-  limitMessage,
+  keepLimitMessage,
   quotaNote,
   withFallback,
   type Account,
@@ -61,9 +61,7 @@ function showSignatureNote(account: Account | null, q: QuotaState | null) {
 function showLimitInViewer(iframe: HTMLIFrameElement, q: QuotaState) {
   if (q.limit === null) return;
   const el = iframe.contentDocument?.getElementById('addSignatureSaveWarning');
-  if (!el) return;
-  el.removeAttribute('data-l10n-id');
-  el.textContent = limitMessage(q.limit);
+  if (el) keepLimitMessage(el, q.limit);
 }
 
 /**

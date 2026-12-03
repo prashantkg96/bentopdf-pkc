@@ -4,6 +4,7 @@ import {
   fetchAccount,
   quotaNote,
   limitMessage,
+  keepLimitMessage,
   withFallback,
   type SignatureStorageLike,
   type StoredSignature,
@@ -184,5 +185,30 @@ describe('saved signatures on the account', () => {
       /7 saved, no limit/
     );
     expect(limitMessage(2)).toMatch(/limit of 2 signatures/);
+  });
+
+  it('keeps the account limit in the warning when pdf.js translates late', async () => {
+    const el = document.createElement('span');
+    el.setAttribute(
+      'data-l10n-id',
+      'pdfjs-editor-add-signature-save-warning-message'
+    );
+    document.body.append(el);
+    keepLimitMessage(el, 2);
+    expect(el.hasAttribute('data-l10n-id')).toBe(false);
+    expect(el.textContent).toBe(limitMessage(2));
+
+    // pdf.js's in-flight translation lands after ours.
+    el.textContent = 'You’ve reached the limit of 5 saved signatures.';
+    await new Promise((r) => setTimeout(r, 0));
+    expect(el.textContent).toBe(limitMessage(2));
+
+    // A later quota (another limit) still wins, with a single observer.
+    keepLimitMessage(el, 3);
+    expect(el.textContent).toBe(limitMessage(3));
+    el.textContent = '5';
+    await new Promise((r) => setTimeout(r, 0));
+    expect(el.textContent).toBe(limitMessage(3));
+    el.remove();
   });
 });
