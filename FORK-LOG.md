@@ -80,9 +80,14 @@ by title. A useful check: for each upstream code commit,
 | `6ac0599c` `8e04279c` `d4e270a0`                | Multi Tool uses the engine's page organizer; engine and viewer at `3f6b6114b166`. No Close button (the site nav is the exit).                                                                                                                                                                                 |
 | `edd959f3` CSP generator, `csp-headers.test.ts` | `buildSecurityHeaders()` ported, keeping no default CORS proxy and the editor font origin. Docs CSP pins two inline-script hashes (`metaChunk: true` in the docs config). The test's deploy-config checks cover `security-headers-docs.conf` (from `build:deploy`'s env) and `public/_headers` (no jsDelivr). |
 
-The vendored engine/viewer tarballs are untracked: `.gitignore`'s helm-chart
-pattern `bentopdf-*.tgz` matches `vendor/` too, so a fresh clone needs them
-copied from upstream (`git show f1d685bc:vendor/...tgz`).
+The vendored engine/viewer tarballs were untracked until `ff33f545`:
+`.gitignore`'s helm-chart pattern `bentopdf-*.tgz` matched `vendor/` too. It is
+now `/bentopdf-*.tgz` (root only, as upstream), and the `3f6b6114b166`
+tarballs are committed, identical to upstream's.
+
+Deployed 2026-12-03 (site with auth migration `0007_pdf_signatures.sql`, then
+PDF tools). Testing before the deploy found pdf.js's late translation putting
+"limit of 5" back into the full-storage warning; fixed in `45fee091`.
 
 ---
 
