@@ -2,18 +2,18 @@
 
 ## Corpus Check
 
-- 689 files · ~1,175,262 words
+- 704 files · ~1,183,000 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
 
-- 15640 nodes · 41535 edges · 418 communities (291 shown, 127 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2865 edges (avg confidence: 0.62)
+- 15729 nodes · 41711 edges · 500 communities (294 shown, 206 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2810 edges (avg confidence: 0.61)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
 
-- Built from commit: `92c5ded9`
+- Built from commit: `a7e5fe7d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,43 +21,43 @@
 
 - pdf.worker.mjs
 - $
-- \_a
+- h
 - getStringOption
 - coherentpdf.global.d.ts
-- .push
+- warn
 - U
 - showAlert
 - coherentpdf.browser.min.js
+- e
 - forEach
-- r
 - l
 - n
-- .getBytes
+- Stream
 - pdf.mjs
-- Ot
-- .getObj
+- Pt
+- info
 - s
-- K
+- \_a
 - ConfigNamespace
 - AnnotationEditor
 - CanvasGraphics
-- PDFDocument
+- .addEventListener
 - web/viewer.mjs
 - AnnotationEditorUIManager
 - pdf-workflow-page.ts
 - pdfjs-viewer/viewer.mjs
 - dependencies
-- Comment
+- e
 - assert
 - types/index.ts
 - merge-pdf-page.ts
-- .reset
+- PDFLinkService
 - TemplateNamespace
 - DOMLocalization
 - loadPdfDocument
-- registry.ts
-- info
-- InkEditor
+- .data
+- PartialEvaluator
+- .getPDFRect
 - HighlightEditor
 - app.js
 - .toString
@@ -66,73 +66,73 @@
 - PDFViewer
 - PDFViewer
 - pdf_viewer.mjs
-- pdf-multi-tool.ts
+- rotate-custom-page.ts
 - PDFViewer
 - XFAObject
 - digital-sign-pdf.ts
 - PDFDocumentProxy
 - SignatureManager
-- .push
+- a
 - PDFPageView
 - CanvasDependencyTracker
 - DOMFilterFactory
 - bookmark-pdf.ts
 - P
 - pdf-content-tokens.ts
-- PDFScriptingManager
+- fail
 - .push
 - Binder
 - \_o
 - .add
-- email-to-pdf.test.ts
-- PDFLinkService
-- hocr-transform.ts
-- PyMuPDFInstance
-- sanitize.ts
+- email-to-pdf.ts
+- PDFThumbnailView
+- ocr.ts
+- formatBytes
+- PDFDocument
 - PDFPageView
 - devDependencies
 - unreachable
 - form-creator.ts
-- view-metadata-page.ts
+- unreachable
 - t
-- .push
+- .get
 - PDFSidebar
 - shadingsurgery.js
 - edit-pdf-page.ts
 - InkDrawOutline
 - FontInfo
 - footer.html partial (full site footer with company/legal/social links)
-- XmlObject
+- Word64
 - extract-page-model.ts
-- .window
+- StructTreeLayerBuilder
 - delete-pages-page.ts
 - PopupElement
-- warn
+- .push
 - WorkerTransport
 - FontInfo
 - CommentSidebar
 - wn
 - .remove
-- find
+- split-pdf-page.ts
 - PDFPageView
-- ShortcutsManager
-- pdf-operations.ts
+- tool-suggest.ts
+- .part
 - edit-pdf-text-page.ts
-- TextLayerBuilder
+- .window
 - DOMLocalization
-- PDFFindController
-- ge
-- StructTreeLayerBuilder
+- .push
+- Ev
+- TextLayerBuilder
 - organize-pdf-page.ts
 - PdfEngine
 - StampEditor
 - compare-render.ts
 - MarkdownEditor
 - image-effects.ts
-- PDFLinkService
+- FreeTextEditor
 - scripts
 - DOMLocalization
-- edit-metadata-page.ts
+- PyMuPDFInstance
 - tesseract-runtime.ts
 - PDFFindController
 - CalRGBCS
@@ -141,13 +141,13 @@
 - edit-pdf-text-dock.ts
 - PDFHistory
 - .toggle
-- .cancel
+- warn
 - compare-pdfs-page.ts
 - createNodeElement
 - FreeDrawOutliner
 - ghostscript-loader.ts
 - L10n
-- AnnotationLayerBuilder
+- stagePointHandlers
 - validate-signature-pdf.ts
 - BentoPDF Chart Default Values
 - PDFFindController
@@ -170,7 +170,7 @@
 - bookmark-pdf-type.ts
 - utils-types.ts
 - generate-i18n-pages.mjs
-- Range
+- CommentManager
 - AnnotationEditorLayer
 - BaseWorkflowNode
 - Tools Reference (index)
@@ -179,7 +179,7 @@
 - compare/types.ts
 - CaretBrowsingMode
 - ColorPicker
-- .resolve
+- PDFNetworkStreamFullRequestReader
 - pkc-tool-analytics.ts
 - WasmProviderManager
 - seo-audit.mjs
@@ -190,7 +190,7 @@
 - validate-signature-extraction.test.ts
 - Util
 - Util
-- flatten-hidden-fields.test.ts
+- .push
 - Self-Hosting Guide
 - CBZ to PDF
 - duplex-collate-page.ts
@@ -204,22 +204,22 @@
 - FAQ Page
 - editcore-fixtures.ts
 - xml-to-pdf.ts
-- .reportError
+- .toString
 - PDFDocumentProperties
 - ChunkedStream
 - PDFScriptingManager
-- generate-security-headers.mjs
-- performCryptoVerification
-- invert-colors-page.ts
+- csp-headers.test.ts
+- .write
+- cTt
 - loadPdfWithPasswordPrompt
 - cors-proxy-worker.js
 - font-loader.ts
 - check-translations.js
-- Ct
+- Ot
 - BasePreferences
 - Word to PDF
 - PDF to JPG
-- ocr.ts
+- getInteger
 - XhtmlNamespace
 - PyMuPDFDocument
 - internet-required.ts
@@ -232,7 +232,7 @@
 - SingleIntersector
 - sw.js
 - generate-sitemap.mjs
-- tesseract-language-availability.ts
+- SignatureEditor
 - vite.config.ts
 - Common Issue: SharedArrayBuffer Unavailable
 - Encrypt PDF
@@ -254,25 +254,25 @@
 - .reason
 - NullOptimizer
 - edit-attachments.worker.d.ts
-- flatten-annotations.test.ts
+- flatten-annotations.ts
 - release.js
 - offline-mode.ts
 - wasm-proxy-worker.js
 - AWS CloudFront Distribution
-- AnnotationStorage
+- .isEmpty
 - Licensing Page
-- xss-replay.test.ts
+- validate-signature-extraction-type.ts
 - TextAccessibilityManager
 - TextHighlighter
 - BaseExternalServices
-- flatten-annotations.ts
-- freetext-flatten.ts
+- PDFDataRangeTransport
+- BaseExternalServices
 - markdown-it-plugins.d.ts
 - BentoPDF (upstream project)
 - SIMPLE_MODE.md
 - STATIC-HOSTING.md
 - Digital Signature CORS Proxy
-- Engine
+- autoOpenAnnotationStylePanel
 - validate-signature-timestamp.test.ts
 - AppOptions
 - GrabToPan
@@ -280,24 +280,24 @@
 - add-watermark-page.ts
 - EpubToPdfNode
 - ExcelToPdfNode
-- SecondaryToolbar
+- PDFScriptingManager
 - .get
 - LibreOfficeConverter
 - PDFDictLike
 - form-creator-extraction.test.ts
-- PasswordPrompt
+- .reset
 - overrides
 - security-patterns-check.mjs
 - PDFWorkerStreamReader
 - PostScriptParser
-- ToUnicodeMap
-- removeUnreferencedObjects
+- PDFPresentationMode
+- remove-annotations-page.ts
 - build.js
 - include-docs-in-dist.js
 - handlePdfUpload
 - map-upsert-polyfill.ts
 - Duplex Collate
-- file
+- compress-static-assets.mjs
 - xml-to-pdf.test.ts
 - Text to PDF
 - JsonToPdfNode
@@ -322,7 +322,7 @@
 - internet-required.test.ts
 - Add Watermark Tool
 - ODT to PDF
-- hexToRgb
+- markdown-editor.ts
 - translations-html.test.ts
 - DownloadManager
 - PubToPdfNode
@@ -346,7 +346,7 @@
 - DownloadManager
 - ArithmeticDecoder
 - pdf-worker-polyfill.test.ts
-- validate-signature-trust.test.ts
+- validateSignature
 - ColorConverters
 - EvalState
 - gen-tool-inputs.mjs
@@ -363,26 +363,26 @@
 - sw-register.ts
 - full-width.ts
 - fileHandler.ts
-- $root
+- text-normalization.ts
 - markdown-mermaid.test.ts
 - globals.d.ts
 - Never bundle unrelated features into one patch
 - pwa-nav.ts
-- tiff-utils.ts
+- timestamp-tsa.ts
 - PowerPoint to PDF
 - @retejs/lit-plugin
 - entrypoint.sh
 - PKC PDF Tools CodeQL Config
 - audit-nav-overlap.mjs
-- PDFDocumentInternal
+- ColorConverters
 - escapeHTML
 - archiver
-- papaparse
+- StructTreeLayerBuilder
 - nav-clearance.test.ts
 - rete-area-plugin
-- @types/markdown-it
+- core.js
 - PDF Security Hub Page
-- .getOperatorList
+- WorkerTask
 - vite-plugin-handlebars.d.ts
 - Never leave any in a bug fix when library types can be narrowed
 - Keep reusable form creator types in src/js/types
@@ -402,37 +402,118 @@
 - Check shared CSS before changing overlay/compare-tool logic
 - Normalize pdf.js document-scoped font name prefixes before comparison
 - theme-palette.test.ts
-- image-input-utils.ts
+- ShortcutsManager
+- image-input-node.ts
+- wrong-file.ts
+- AnnotationLayerBuilder
+- tools.ts
 - Ui
+- tool-search.test.ts
 - cleanTitle
+- kPt
 - blob-stream
-- ChunkedStreamManager
+- CommandManager
+- BBoxReader
+- CanvasExtraState
 - @fontsource/cedarville-cursive
+- CbzToPdfNode
 - bentopdf-viewer
-- @fontsource/lato
+- DigitalSignNode
+- EmailToPdfNode
+- Fb2ToPdfNode
+- MarkdownToPdfNode
+- OdgToPdfNode
 - highlight.js
 - html2canvas
+- PagesToPdfNode
+- TextToPdfNode
+- VsdToPdfNode
 - @kenjiuno/msgreader
-- markdown-it-deflist
+- WordToPdfNode
+- XmlToPdfNode
+- BaseFilterFactory
+- OutputScale
+- PageViewport
 - ImageSocket
 - MultiPDFSocket
+- getKeyword
+- HighlightOutline
 - lucide
+- .data
+- NetworkPdfManager
+- jspdf
+- Metadata
 - mermaid
+- RenderTask
+- update-partials.js
+- .data
+- ContentObject
+- DownloadManager
+- GhostscriptDynamicInstance
 - rete
-- tailwindcss
+- .data
+- .data
+- .data
+- Rename
+- SignatureWidgetAnnotation
+- TimestampNode
+- top-bar-hover-text.test.ts
+- bentopdf-pdfium
 - @types/papaparse
+- bwip-js
+- diff
+- fast-xml-parser
+- @fontsource/dancing-script
+- @fontsource/dm-sans
+- @fontsource/kalam
+- heic2any
+- i18next
+- i18next-browser-languagedetector
+- i18next-http-backend
+- jspdf-autotable
+- katex
+- lit
+- markdown-it-table-of-contents
+- @matbee/libreoffice-converter
+- @mdit/plugin-anchor
+- @mdit/plugin-emoji
+- @mdit/plugin-footnote
+- @mdit/plugin-katex-slim
+- @mdit/plugin-mark
+- @mdit/plugin-sub
+- @mdit/plugin-sup
+- @mdit/plugin-tasklist
+- @neslinesli93/qpdf-wasm
+- node-forge
+- @pdf-lib/fontkit
+- pdfjs-dist
+- pdfkit
+- @phosphor-icons/web
+- pixelmatch
+- postal-mime
+- rete-connection-plugin
+- rete-engine
+- rete-render-utils
+- sortablejs
+- tesseract.js
+- @types/node-forge
+- utif
+- vite-plugin-static-copy
+- wasm-vips
+- xlsx
+- zgapdfsigner
 
 ## God Nodes (most connected - your core abstractions)
 
 1. `$` - 1003 edges
 2. `n()` - 265 edges
-3. `showAlert()` - 254 edges
+3. `showAlert()` - 255 edges
 4. `Nt()` - 250 edges
 5. `r()` - 235 edges
-6. `showLoader()` - 211 edges
-7. `loadPdfDocument()` - 211 edges
-8. `downloadFile()` - 208 edges
-9. `hideLoader()` - 206 edges
+6. `showLoader()` - 212 edges
+7. `loadPdfDocument()` - 208 edges
+8. `hideLoader()` - 207 edges
+9. `downloadFile()` - 207 edges
 10. `Ft()` - 203 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -493,222 +574,207 @@
 - **Tool pages sharing the shared footer partial layout** — src_partials_footer, src_pages_rotate_pdf, src_pages_sanitize_pdf, src_pages_scanner_effect, src_pages_sign_pdf, src_pages_split_pdf, src_pages_svg_to_pdf, src_pages_table_of_contents, src_pages_text_color, src_pages_tiff_to_pdf, src_pages_timestamp_pdf, src_pages_txt_to_pdf, src_pages_validate_signature_pdf, src_pages_view_metadata, src_pages_wasm_settings, src_pages_webp_to_pdf, src_pages_xml_to_pdf, src_pages_xps_to_pdf [EXTRACTED 1.00]
 - **Tool pages that cross-link to Rotate PDF as a related tool** — src_pages_rotate_pdf, src_pages_sanitize_pdf, src_pages_scanner_effect, src_pages_sign_pdf, src_pages_svg_to_pdf, src_pages_table_of_contents, src_pages_text_color, src_pages_tiff_to_pdf, src_pages_txt_to_pdf, src_pages_webp_to_pdf, src_pages_xml_to_pdf, src_pages_xps_to_pdf [INFERRED 0.85]
 
-## Communities (418 total, 127 thin omitted)
+## Communities (500 total, 206 thin omitted)
 
 ### Community 0 - "pdf.worker.mjs"
 
 Cohesion: 0.00
-Nodes (534): AbortException, $acceptWhitespace, Acrobat, Acrobat7, ADBE_JSConsole, ADBE_JSDebugger, addChildren(), $addHTML (+526 more)
+Nodes (523): AbortException, $acceptWhitespace, Acrobat, Acrobat7, ADBE_JSConsole, ADBE_JSDebugger, AddSilentPrint, AddViewerPreferences (+515 more)
 
 ### Community 1 - "$"
 
 Cohesion: 0.01
-Nodes (341): lOt(), wOt(), $, actualCellCount(), actualColumnCount(), actualRowCount(), addDeprecatedGetterSetter(), addGetter() (+333 more)
+Nodes (397): lOt(), o(), wOt(), $, Aa(), ac(), addDeprecatedGetterSetter(), addGetter() (+389 more)
 
-### Community 2 - "\_a"
+### Community 2 - "h"
 
 Cohesion: 0.03
-Nodes (13): \_a(), advancePastLine(), alignment(), \_applyStyle(), border(), font(), isEmptyRow(), isTokenComment() (+5 more)
+Nodes (21): addColumn(), cacheState(), Dh(), error(), f(), Fq(), h(), \_isInDocument() (+13 more)
 
 ### Community 3 - "getStringOption"
 
 Cohesion: 0.01
-Nodes (123): AppearanceFilter, applyAssist(), Arc, Area, ariaLabel(), Barcode, BatchOutput, Bind (+115 more)
+Nodes (113): AppearanceFilter, applyAssist(), Area, ariaLabel(), Barcode, BatchOutput, Bind, Br (+105 more)
 
 ### Community 4 - "coherentpdf.global.d.ts"
 
 Cohesion: 0.01
 Nodes (11): CoherentPdf, CpdfEncryptionMethod, CpdfFont, CpdfJustification, CpdfLabelStyle, CpdfLayout, CpdfMode, CpdfPageRange (+3 more)
 
-### Community 5 - ".push"
+### Community 5 - "warn"
 
 Cohesion: 0.02
-Nodes (62): Annotation, AnnotationFactory, ButtonWidgetAnnotation, ChoiceWidgetAnnotation, collectActions(), \_collectJS(), createDefaultAppearance(), Dict (+54 more)
+Nodes (56): getPdfFilenameFromUrl(), addCachedImageOps(), adjustMapping(), Annotation, AnnotationFactory, ButtonWidgetAnnotation, Catalog, ChoiceWidgetAnnotation (+48 more)
 
 ### Community 6 - "U"
 
-Cohesion: 0.06
-Nodes (8): addComponentsGetterSetter(), bd(), constructor(), d(), handle(), hash(), U(), z()
+Cohesion: 0.07
+Nodes (8): bd(), constructor(), d(), getWorksheet(), hash(), \_prepareArrayForTween(), removeWorksheet(), U()
 
 ### Community 7 - "showAlert"
 
 Cohesion: 0.04
-Nodes (165): RFC-2822, addBlankPages(), handleFileSelect(), pageState, resetState(), updateUI(), handleFileSelect(), mixPages() (+157 more)
+Nodes (147): RFC-2822, addBlankPages(), handleFileSelect(), pageState, resetState(), updateUI(), changeBackgroundColor(), handleFiles() (+139 more)
 
 ### Community 8 - "coherentpdf.browser.min.js"
 
 Cohesion: 0.02
-Nodes (241): \_7t(), \_9t(), a4(), a6(), a7t(), a9t(), ajt(), am() (+233 more)
+Nodes (187): \_7t(), \_9t(), a4(), a6(), a7t(), a9t(), am(), AOt() (+179 more)
 
-### Community 9 - "forEach"
+### Community 9 - "e"
 
-Cohesion: 0.03
-Nodes (51): addPostProcessor(), addRow(), addRows(), addStyleModel(), addWorksheet(), ae(), b(), Bg() (+43 more)
+Cohesion: 0.04
+Nodes (29): addStyleModel(), addWorksheet(), Bg(), close(), convertPasswordToHash(), e(), eachSheet(), end() (+21 more)
 
-### Community 10 - "r"
+### Community 10 - "forEach"
 
-Cohesion: 0.02
-Nodes (218): Aa(), ac(), Ai(), al(), Ao(), as(), Ay(), ba() (+210 more)
+Cohesion: 0.04
+Nodes (37): addPostProcessor(), ae(), b(), columns(), \_endDragAfter(), eW(), excelToDate(), \_explore() (+29 more)
 
 ### Community 11 - "l"
 
-Cohesion: 0.02
-Nodes (85): k(), tm(), Ah(), At(), aV(), be(), bH(), bv() (+77 more)
+Cohesion: 0.03
+Nodes (38): k(), At(), aV(), bH(), c(), Cd(), cX(), Dl() (+30 more)
 
 ### Community 12 - "n"
 
 Cohesion: 0.06
-Nodes (200): \_6(), a(), agt(), aLt(), ANt(), aUt(), azt(), b() (+192 more)
+Nodes (184): \_6(), agt(), aLt(), ANt(), aUt(), azt(), b7t(), bCt() (+176 more)
 
-### Community 13 - ".getBytes"
+### Community 13 - "Stream"
 
 Cohesion: 0.02
-Nodes (44): Ascii85Stream, AsciiHexStream, bytesToString(), CCITTFaxStream, CFFHeader, CipherTransform, CompositeGlyph, DecodeStream (+36 more)
+Nodes (27): addChildren(), AppearanceStreamEvaluator, arrayBuffersToBytes(), AsciiHexStream, CCITTFaxStream, ChunkedStreamManager, CmykICCBasedCS, DefaultAppearanceEvaluator (+19 more)
 
 ### Community 14 - "pdf.mjs"
 
-Cohesion: 0.01
-Nodes (117): AbortException, AnnotationActionEventType, AnnotationBorderStyleType, AnnotationEditorParamsType, AnnotationEditorType, AnnotationFieldFlag, AnnotationFlag, AnnotationMode (+109 more)
+Cohesion: 0.02
+Nodes (102): AbortException, AnnotationActionEventType, AnnotationBorderStyleType, AnnotationEditorParamsType, AnnotationEditorType, AnnotationFieldFlag, AnnotationFlag, AnnotationMode (+94 more)
 
-### Community 15 - "Ot"
+### Community 15 - "Pt"
 
 Cohesion: 0.06
-Nodes (170): $8t(), aCt(), aDt(), aEt(), aFt(), aRt(), awt(), bDt() (+162 more)
+Nodes (143): aCt(), aDt(), aEt(), aFt(), ajt(), bDt(), bEt(), bkt() (+135 more)
 
-### Community 16 - ".getObj"
+### Community 16 - "info"
 
-Cohesion: 0.04
-Nodes (28): addHex(), BinaryCMapReader, BinaryCMapStream, Cmd, expectInt(), expectString(), hexToInt(), hexToStr() (+20 more)
+Cohesion: 0.02
+Nodes (62): addHex(), Ascii85Stream, BinaryCMapReader, BinaryCMapStream, BUILT_IN_CMAPS, bytesToString(), CCITTFaxDecoder, Cmd (+54 more)
 
 ### Community 17 - "s"
 
-Cohesion: 0.03
-Nodes (16): Bz(), createCanvasElement(), createNewModel(), getAnchorRect(), getDefaultRect(), h(), horizontal(), isInternalLink() (+8 more)
+Cohesion: 0.02
+Nodes (37): advancePastToken(), advanceTo(), advanceToToken(), bi(), Bz(), checkForMalformedColumn(), conversionUnit(), createCanvasElement() (+29 more)
 
-### Community 18 - "K"
+### Community 18 - "\_a"
 
 Cohesion: 0.02
-Nodes (34): addColumn(), \_applyShadow(), cacheState(), cloneObject(), closed(), \_drag(), drawRoundedRectPath(), \_endDragAfter() (+26 more)
+Nodes (37): \_a(), addComponentsGetterSetter(), advancePastLine(), alignment(), \_applyShadow(), \_applyStyle(), border(), cloneObject() (+29 more)
 
 ### Community 20 - "AnnotationEditor"
 
 Cohesion: 0.02
-Nodes (3): AnnotationEditor, FreeTextEditor, InkAnnotationElement
+Nodes (6): AnnotationEditor, bindEvents(), ColorManager, getColorValues(), getRGB(), MathClamp()
 
 ### Community 21 - "CanvasGraphics"
 
 Cohesion: 0.03
-Nodes (19): applyBoundingBox(), CanvasGraphics, CanvasNestedDependencyTracker, copyCtxState(), drawImageAtIntegerCoords(), getCurrentTransform(), getCurrentTransformInverse(), getImageSmoothingEnabled() (+11 more)
+Nodes (18): applyBoundingBox(), CachedCanvases, CanvasGraphics, CanvasNestedDependencyTracker, copyCtxState(), drawImageAtIntegerCoords(), expandBBox(), getCurrentTransform() (+10 more)
 
-### Community 22 - "PDFDocument"
+### Community 22 - ".addEventListener"
 
-Cohesion: 0.08
-Nodes (13): clearGlobalCaches(), clearPatternCaches(), clearPrimitiveCaches(), PDFDocument, allText(), buildActionDocument(), buildLayerDocument(), buildMetadataDocument() (+5 more)
+Cohesion: 0.04
+Nodes (9): AltText, AnnotationElement, EditorAnnotationElement, GetElementsByNameSet, LoopbackPort, PopupAnnotationElement, TextWidgetAnnotationElement, WidgetAnnotationElement (+1 more)
 
 ### Community 23 - "web/viewer.mjs"
 
 Cohesion: 0.02
-Nodes (79): animationStarted, AppConstants, cache, CachedIterable, CHARACTERS_TO_NORMALIZE, CharacterType, createSanitizedElement(), createTextNodeFromTextContent() (+71 more)
-
-### Community 24 - "AnnotationEditorUIManager"
-
-Cohesion: 0.02
-Nodes (3): AnnotationEditorUIManager, CommandManager, SupportedImageMimeTypes
+Nodes (78): animationStarted, AppConstants, cache, CachedIterable, CHARACTERS_TO_NORMALIZE, CharacterType, createSanitizedElement(), createTextNodeFromTextContent() (+70 more)
 
 ### Community 25 - "pdf-workflow-page.ts"
 
-Cohesion: 0.05
-Nodes (62): addNodeToCanvas(), buildFileList(), deleteNodeById(), deleteSelectedNode(), formatLabel(), getCanvasCenter(), initializePage(), promptPdfPassword() (+54 more)
+Cohesion: 0.04
+Nodes (82): addNodeToCanvas(), buildFileList(), buildToolbox(), deleteNodeById(), deleteSelectedNode(), formatLabel(), getCanvasCenter(), initializePage() (+74 more)
 
 ### Community 26 - "pdfjs-viewer/viewer.mjs"
 
 Cohesion: 0.02
-Nodes (93): animationStarted, AppConstants, cache, CachedIterable, calculateLinkPosition(), CHARACTERS_TO_NORMALIZE, CharacterType, createLinkAnnotation() (+85 more)
+Nodes (94): animationStarted, AnnotationEditorParams, AppConstants, cache, CachedIterable, CHARACTERS_TO_NORMALIZE, CharacterType, createSanitizedElement() (+86 more)
 
 ### Community 27 - "dependencies"
 
-Cohesion: 0.02
-Nodes (101): bentopdf-pdfium, bwip-js, cropperjs, diff, fast-xml-parser, @fontsource/dancing-script, @fontsource/dm-sans, @fontsource/great-vibes (+93 more)
+Cohesion: 0.07
+Nodes (29): cropperjs, @fontsource/great-vibes, @fontsource/lato, @fontsource/merriweather, @mdit/plugin-abbr, @mdit/plugin-dl, @mdit/plugin-ins, microdiff (+21 more)
 
-### Community 28 - "Comment"
+### Community 28 - "e"
 
-Cohesion: 0.05
-Nodes (5): Comment, EditorToolbar, FloatingToolbar, stopEvent(), TouchManager
+Cohesion: 0.04
+Nodes (8): BasicColorPicker, Comment, EditorToolbar, FloatingToolbar, noContextMenu(), e(), stopEvent(), TouchManager
 
 ### Community 29 - "assert"
 
 Cohesion: 0.04
-Nodes (33): assert(), buildB(), ContextCache, convertBlackAndWhiteToRGBA(), convertRGBToRGBA(), convertToRGBA(), decodeBitmap(), decodeBitmapTemplate0() (+25 more)
+Nodes (32): assert(), ContextCache, convertBlackAndWhiteToRGBA(), convertRGBToRGBA(), convertToRGBA(), decodeBitmap(), decodeBitmapTemplate0(), decodeHalftoneRegion() (+24 more)
 
 ### Community 30 - "types/index.ts"
 
 Cohesion: 0.02
-Nodes (79): changePermissions(), handleFileSelect(), pageState, resetState(), updateUI(), encryptPdf(), handleFileSelect(), pageState (+71 more)
+Nodes (72): addCustomFieldRow(), formatDateForInput(), handleFileSelect(), pageState, populateMetadataFields(), resetState(), updateUI(), fixPageSize() (+64 more)
 
 ### Community 31 - "merge-pdf-page.ts"
 
 Cohesion: 0.03
-Nodes (105): addAttachments(), handleAttachmentSelect(), handleFileSelect(), pageState, resetState(), updateAttachmentList(), updateUI(), worker (+97 more)
+Nodes (122): addAttachments(), handleAttachmentSelect(), handleFileSelect(), pageState, resetState(), updateAttachmentList(), updateUI(), worker (+114 more)
 
-### Community 32 - ".reset"
+### Community 32 - "PDFLinkService"
 
-Cohesion: 0.07
-Nodes (5): BaseTreeViewer, PDFAttachmentViewer, PDFLayerViewer, PDFOutlineViewer, Toolbar
+Cohesion: 0.06
+Nodes (4): BaseTreeViewer, PDFLayerViewer, PDFLinkService, PDFOutlineViewer
 
 ### Community 34 - "DOMLocalization"
 
-Cohesion: 0.11
-Nodes (6): DOMLocalization, hasAttribute(), keysFromBundle(), Localization, messageFromBundle(), valueFromBundle()
+Cohesion: 0.08
+Nodes (7): AnnotationLayerBuilder, DOMLocalization, hasAttribute(), keysFromBundle(), Localization, messageFromBundle(), valueFromBundle()
 
 ### Community 35 - "loadPdfDocument"
 
-Cohesion: 0.10
-Nodes (25): convertCbrToPdf(), performCondenseCompression(), parseEmailFile(), ensurePyMuPDF(), InterleaveFile, interleavePdfs(), getLibreOfficeConverter(), LoadOptions (+17 more)
+Cohesion: 0.09
+Nodes (20): convertCbrToPdf(), performCondenseCompression(), ensurePyMuPDF(), InterleaveFile, interleavePdfs(), loadGhostscript(), loadScript(), getLibreOfficeConverter() (+12 more)
 
-### Community 36 - "registry.ts"
+### Community 37 - "PartialEvaluator"
 
-Cohesion: 0.07
-Nodes (26): buildToolbox(), CATEGORY_KEYS, SPECIAL_NODE_KEYS, toCamelCase(), translateCategory(), translateNodeDescription(), translateNodeLabel(), translateOrFallback() (+18 more)
-
-### Community 37 - "info"
-
-Cohesion: 0.04
-Nodes (49): adjustMapping(), adjustTrueTypeToUnicode(), adjustType1ToUnicode(), adjustWidths(), amendFallbackToUnicode(), applyStandardFontGlyphMap(), buildToFontChar(), CCITTFaxDecoder (+41 more)
-
-### Community 38 - "InkEditor"
-
-Cohesion: 0.07
-Nodes (3): FakeEditor, InkEditor, parseHexColorToRgbArray()
+Cohesion: 0.03
+Nodes (62): adjustTrueTypeToUnicode(), adjustType1ToUnicode(), adjustWidths(), amendFallbackToUnicode(), applyStandardFontGlyphMap(), buildToFontChar(), CFF, CFFFont (+54 more)
 
 ### Community 39 - "HighlightEditor"
 
 Cohesion: 0.03
-Nodes (10): ContourDrawOutline, DrawingEditor, DrawingOptions, DrawnSignatureOptions, FreeHighlightOutline, HighlightEditor, InkDrawingOptions, SignatureEditor (+2 more)
+Nodes (7): ContourDrawOutline, DrawingEditor, DrawingOptions, DrawnSignatureOptions, HighlightEditor, InkDrawingOptions, InkEditor
 
 ### Community 40 - "app.js"
 
 Cohesion: 0.04
-Nodes (109): adoptBlockFonts(), applyAtomicSpanStyle(), applyDocFonts(), applyDsToRun(), applyLockedGeom(), applyPlacement(), applySpanStyle(), beginNewTextBox() (+101 more)
+Nodes (100): adoptBlockFonts(), applyAtomicSpanStyle(), applyDsToRun(), applyLockedGeom(), applySpanStyle(), blockMembers(), buildAtomicSnips(), buildLockedLineExact() (+92 more)
 
 ### Community 41 - ".toString"
 
 Cohesion: 0.03
-Nodes (24): BooleanElement, computeIDs(), computeMD5(), DateElement, DateTime, Decimal, Float, getIndexes() (+16 more)
+Nodes (16): BooleanElement, DateElement, DateTime, Decimal, Float, Integer, MurmurHash3_64, RefSet (+8 more)
 
 ### Community 42 - ".add"
 
-Cohesion: 0.04
-Nodes (17): CFFCompiler, CFFDict, CFFFDSelect, CFFOffsetTracker, CFFParser, CFFStandardStrings, CFFStrings, Commands (+9 more)
+Cohesion: 0.03
+Nodes (20): CFFCompiler, CFFDict, CFFFDSelect, CFFOffsetTracker, CFFParser, CFFPrivateDict, CFFStandardStrings, CFFStrings (+12 more)
 
 ### Community 43 - "Ft"
 
 Cohesion: 0.06
-Nodes (110): \_4(), a_t(), aAt(), aIt(), akt(), aPt(), \_At(), axt() (+102 more)
+Nodes (105): \_4(), a_t(), aAt(), aIt(), akt(), aPt(), axt(), b_t() (+97 more)
 
 ### Community 44 - "PDFViewer"
 
 Cohesion: 0.04
-Nodes (12): apiPageLayoutToViewerModes(), FirefoxEventBus, getActiveOrFocusedElement(), isPortraitOrientation(), isValidAnnotationEditorMode(), isValidRotation(), isValidScrollMode(), isValidSpreadMode() (+4 more)
+Nodes (14): backtrackBeforeAllVisibleElements(), DOMRectToPDF(), FirefoxEventBus, getActiveOrFocusedElement(), getVisibleElements(), isPortraitOrientation(), isValidAnnotationEditorMode(), isValidRotation() (+6 more)
 
 ### Community 45 - "PDFViewer"
 
@@ -718,47 +784,42 @@ Nodes (9): apiPageLayoutToViewerModes(), isPortraitOrientation(), isValidAnnotat
 ### Community 46 - "pdf_viewer.mjs"
 
 Cohesion: 0.03
-Nodes (63): animationStarted, approximateFraction(), backtrackBeforeAllVisibleElements(), cache, CachedIterable, calculateLinkPosition(), CHARACTERS_TO_NORMALIZE, CharacterType (+55 more)
+Nodes (64): animationStarted, approximateFraction(), backtrackBeforeAllVisibleElements(), cache, CachedIterable, calculateLinkPosition(), CHARACTERS_TO_NORMALIZE, CharacterType (+56 more)
 
-### Community 47 - "pdf-multi-tool.ts"
+### Community 47 - "rotate-custom-page.ts"
 
-Cohesion: 0.05
-Nodes (87): Event, attachEventListeners(), duplicateOrganizeState, initializePageGridSortable(), renderDuplicateOrganizeThumbnails(), addBlankPage(), allPages, bulkDelete() (+79 more)
+Cohesion: 0.10
+Nodes (36): attachEventListeners(), duplicateOrganizeState, initializePageGridSortable(), renderDuplicateOrganizeThumbnails(), createPageWrapper(), handleFileSelect(), pageState, renderThumbnails() (+28 more)
 
 ### Community 48 - "PDFViewer"
 
 Cohesion: 0.05
-Nodes (12): apiPageLayoutToViewerModes(), isPortraitOrientation(), isValidAnnotationEditorMode(), isValidRotation(), isValidScrollMode(), isValidSpreadMode(), PDFViewer, webViewerNextPage() (+4 more)
+Nodes (9): isPortraitOrientation(), isValidAnnotationEditorMode(), isValidRotation(), isValidScrollMode(), isValidSpreadMode(), PDFViewer, watchScroll(), webViewerResize() (+1 more)
 
 ### Community 49 - "XFAObject"
 
 Cohesion: 0.03
-Nodes (17): buildAddOperation(), buildHuffmanTable(), buildMinOperation(), buildMulOperation(), buildSubOperation(), CFF, CFFFont, createDataNode() (+9 more)
+Nodes (15): buildAddOperation(), Builder, buildHuffmanTable(), buildMinOperation(), buildMulOperation(), buildSubOperation(), FontSelector, PostScriptCompiler (+7 more)
 
 ### Community 50 - "digital-sign-pdf.ts"
 
-Cohesion: 0.06
-Nodes (22): ALLOWED_TSA_HOSTS, isAllowedTsaUrl(), isValidTsaRequestUrl(), TIMESTAMP_TSA_PRESETS, TimestampTsaPreset, RFC-3161, buildCorsProxyUrl(), createCorsAwareFetch() (+14 more)
+Cohesion: 0.17
+Nodes (14): isValidTsaRequestUrl(), buildCorsProxyUrl(), createCorsAwareFetch(), generateProxySignature(), resolveProxyBase(), signPdf(), timestampPdf(), CertificateData (+6 more)
 
 ### Community 52 - "SignatureManager"
 
 Cohesion: 0.05
-Nodes (10): DOMSVGFactory, abort(), AltTextManager, CommentDialog, CommentPopup, EditDescriptionDialog, ensureOverlay(), SignatureManager (+2 more)
+Nodes (11): DOMSVGFactory, SupportedImageMimeTypes, abort(), AltTextManager, CommentDialog, CommentPopup, EditDescriptionDialog, ensureOverlay() (+3 more)
 
-### Community 53 - ".push"
+### Community 53 - "a"
 
-Cohesion: 0.06
-Nodes (11): AnnotationEditorParams, CachedAsyncIterable, CachedSyncIterable, createBundle(), dispatchEvent(), EventBus, genericl10n_GenericL10n, GenericScripting (+3 more)
+Cohesion: 0.11
+Nodes (76): a(), b(), CRt(), d(), dCt(), dEt(), dRt(), ewt() (+68 more)
 
 ### Community 54 - "PDFPageView"
 
 Cohesion: 0.05
 Nodes (8): approximateFraction(), BasePDFPageView, calcRound, floorToDivide(), PDFPageDetailView, PDFPageView, PDFThumbnailViewer, watchScroll()
-
-### Community 55 - "CanvasDependencyTracker"
-
-Cohesion: 0.06
-Nodes (3): CanvasDependencyTracker, ensureDebugMetadata(), expandBBox()
 
 ### Community 57 - "bookmark-pdf.ts"
 
@@ -767,62 +828,67 @@ Nodes (63): addTopLevelBtn, appEl, autoExtractCheckbox, backToToolsBtn, batchCol
 
 ### Community 58 - "P"
 
-Cohesion: 0.08
-Nodes (96): addImageFromFile(), adjustListLevel(), alignSelection(), applyPathStroke(), arrangeSel(), attachParaLongPress(), beginEdit(), blockPlacement() (+88 more)
+Cohesion: 0.10
+Nodes (67): addImageFromFile(), adjustListLevel(), alignSelection(), applyDocFonts(), applyPathStroke(), arrangeSel(), cascadeParagraphGrowth(), changeFormat() (+59 more)
 
 ### Community 59 - "pdf-content-tokens.ts"
 
-Cohesion: 0.10
-Nodes (32): ContentOperation, ContentToken, BACKSLASH, bytesToString(), CARRIAGE_RETURN, CLOSE_BRACKET, CLOSE_PAREN, COMPONENTS_PER_COLOR_SPACE (+24 more)
+Cohesion: 0.07
+Nodes (34): ToUnicodeMap, ContentOperation, ContentToken, BACKSLASH, bytesToString(), CARRIAGE_RETURN, charCode(), CLOSE_BRACKET (+26 more)
+
+### Community 60 - "fail"
+
+Cohesion: 0.06
+Nodes (58): captureNameChars(), captureTo(), closeTag(), fail(), getCode10(), getCode11(), getCodeNorm(), handleTextInRoot() (+50 more)
 
 ### Community 61 - ".push"
 
 Cohesion: 0.05
-Nodes (11): BaseTreeViewer, CachedAsyncIterable, CachedSyncIterable, docProperties(), EventBus, PDFAttachmentViewer, PDFLayerViewer, PDFOutlineViewer (+3 more)
+Nodes (10): CachedAsyncIterable, CachedSyncIterable, EventBus, PDFLayerViewer, PDFLinkService, PDFOutlineViewer, PDFPageViewBuffer, removeNullCharacters() (+2 more)
 
 ### Community 62 - "Binder"
 
-Cohesion: 0.04
-Nodes (15): node(), Binder, createText(), DatasetReader, encodeToXmlString(), isWhitespaceString(), MetadataParser, parseXFAPath() (+7 more)
+Cohesion: 0.03
+Nodes (27): node(), Binder, createDataNode(), createText(), DatasetReader, find(), FontFinder, fonts_getMetrics() (+19 more)
 
 ### Community 63 - "\_o"
 
-Cohesion: 0.04
-Nodes (18): add(), addCell(), addCellEx(), addEx(), addRichText(), decode(), decodeAddress(), decodeEx() (+10 more)
+Cohesion: 0.02
+Nodes (60): actualCellCount(), actualColumnCount(), actualRowCount(), add(), addCell(), addCellEx(), addEx(), addRichText() (+52 more)
 
 ### Community 64 - ".add"
 
-Cohesion: 0.02
-Nodes (23): AnnotationElement, bindEvents(), CircleAnnotationElement, ColorManager, DrawLayer, EditorAnnotationElement, FileAttachmentAnnotationElement, getColorValues() (+15 more)
-
-### Community 65 - "email-to-pdf.test.ts"
-
-Cohesion: 0.15
-Nodes (8): postal-mime, postal-mime, formatAddress(), parseEmlFile(), parseMsgFile(), MockMsgData, MockMsgReader, { mockState }
-
-### Community 66 - "PDFLinkService"
-
-Cohesion: 0.08
-Nodes (5): onPageRendered(), PDFLinkService, PDFThumbnailView, TempImageFactory, zeroCanvas()
-
-### Community 67 - "hocr-transform.ts"
-
-Cohesion: 0.18
-Nodes (21): Baseline, BBox, OcrLine, OcrPage, OcrState, OcrWord, WordTransform, calculateBoundingBox() (+13 more)
-
-### Community 68 - "PyMuPDFInstance"
-
 Cohesion: 0.04
-Nodes (69): DeskewResult, displayResults(), hideLoader(), initPage(), initPyMuPDF(), processDeskew(), selectedFiles, showAlert() (+61 more)
+Nodes (11): AnnotationElementFactory, AnnotationLayer, CircleAnnotationElement, DrawLayer, FileAttachmentAnnotationElement, LineAnnotationElement, PolylineAnnotationElement, renderRichText() (+3 more)
 
-### Community 69 - "sanitize.ts"
+### Community 65 - "email-to-pdf.ts"
+
+Cohesion: 0.10
+Nodes (19): dompurify, dompurify, formatAddress(), MsgReaderCtor, parseEmailFile(), parseEmlFile(), parseMsgFile(), processInlineImages() (+11 more)
+
+### Community 66 - "PDFThumbnailView"
 
 Cohesion: 0.15
-Nodes (32): concatBytes(), createOptionalContentVisibility(), DANGEROUS_ACTIONS, defaultSanitizeOptions, forEachDict(), getCatalogDict(), getErrorMessage(), isContentStream() (+24 more)
+Nodes (4): onPageRendered(), PDFThumbnailView, TempImageFactory, zeroCanvas()
+
+### Community 67 - "ocr.ts"
+
+Cohesion: 0.10
+Nodes (34): Baseline, BBox, OcrLine, OcrPage, OcrState, OcrWord, WordTransform, calculateBoundingBox() (+26 more)
+
+### Community 68 - "formatBytes"
+
+Cohesion: 0.05
+Nodes (95): Event, convert(), convertImageToPngBytes(), files, resetState(), updateUI(), files, resetState() (+87 more)
+
+### Community 69 - "PDFDocument"
+
+Cohesion: 0.03
+Nodes (79): PDFDocument, PDFDocumentInternal, removeUnreferencedObjects(), repairPdfBytes(), runQpdf(), deletePdfPages(), fixPageSize(), FixPageSizeOptions (+71 more)
 
 ### Community 70 - "PDFPageView"
 
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (5): BasePDFPageView, calcRound, floorToDivide(), PDFPageDetailView, PDFPageView
 
 ### Community 71 - "devDependencies"
@@ -832,83 +898,78 @@ Nodes (55): eslint, eslint-config-prettier, @eslint/js, eslint-plugin-no-unsanit
 
 ### Community 72 - "unreachable"
 
-Cohesion: 0.04
-Nodes (11): AESBaseCipher, AstNode, BaseLocalCache, BasePdfManager, BaseShading, BaseStream, ColorSpace, Pattern (+3 more)
+Cohesion: 0.05
+Nodes (10): AESBaseCipher, AstNode, BaseLocalCache, BasePdfManager, BaseShading, BaseStream, ColorSpace, PatternCS (+2 more)
 
 ### Community 73 - "form-creator.ts"
 
 Cohesion: 0.04
 Nodes (45): RFC-3986, addPageBtn, backToToolsBtn, backToToolsBtns, blankPdfBtn, canvas, confirmBlankBtn, customDimensionsInput (+37 more)
 
-### Community 74 - "view-metadata-page.ts"
+### Community 74 - "unreachable"
 
-Cohesion: 0.21
-Nodes (14): appendXmpNodes(), copyMetadataAsJson(), createListItem(), createSection(), createXmpHeaderItem(), createXmpListItem(), displayMetadata(), handleFileSelect() (+6 more)
+Cohesion: 0.04
+Nodes (11): BaseCanvasFactory, BaseCMapReaderFactory, BaseShadingPattern, BaseStandardFontDataFactory, BaseSVGFactory, FreeDrawOutline, NodeCanvasFactory, NodeWasmFactory (+3 more)
 
 ### Community 75 - "t"
 
 Cohesion: 0.07
-Nodes (65): applyTranslations(), changeLanguage(), getLanguageFromUrl(), initI18n(), languageNames, rewriteLinks(), SupportedLanguage, supportedLanguages (+57 more)
+Nodes (67): applyTranslations(), changeLanguage(), getLanguageFromUrl(), initI18n(), languageNames, rewriteLinks(), SupportedLanguage, supportedLanguages (+59 more)
 
-### Community 76 - ".push"
+### Community 76 - ".get"
 
-Cohesion: 0.06
-Nodes (22): CachedAsyncIterable, CachedSyncIterable, DATETIME(), EventBus, FluentBundle, FluentDateTime, FluentNumber, FluentType (+14 more)
+Cohesion: 0.09
+Nodes (18): AppOptions, DATETIME(), FluentDateTime, FluentNumber, FluentType, getArguments(), getDefault(), getMemoizerForLocale() (+10 more)
 
 ### Community 77 - "PDFSidebar"
 
-Cohesion: 0.06
-Nodes (7): OverlayManager, PDFCursorTools, PDFFindBar, PDFSidebar, SecondaryToolbar, toggleCheckedBtn(), toggleExpandedBtn()
+Cohesion: 0.07
+Nodes (6): OverlayManager, PasswordPrompt, PDFCursorTools, PDFFindBar, PDFSidebar, toggleExpandedBtn()
 
 ### Community 78 - "shadingsurgery.js"
 
-Cohesion: 0.10
-Nodes (45): EC_BUILD, OBJ, OBJECT_MUTATORS, scriptFallbackFamilies(), sfntCoverMemo, sfntCovers(), sfntCoversUncached(), createEngineModule() (+37 more)
+Cohesion: 0.15
+Nodes (36): openFile(), applyShadingSurgery(), classifyShadings(), dictAt(), gapIsStateOnly(), latin(), latinMemo, objStmIndex() (+28 more)
 
 ### Community 79 - "edit-pdf-page.ts"
 
-Cohesion: 0.10
-Nodes (30): CHARSET, editorFontFallback, PACK, addFileEntries(), collectAllFreeTexts(), confirmChoice(), fileEntryMap, handleFiles() (+22 more)
-
-### Community 80 - "InkDrawOutline"
-
-Cohesion: 0.06
-Nodes (5): FreeDrawOutline, InkDrawOutline, InkDrawOutliner, MathClamp(), Outline
+Cohesion: 0.07
+Nodes (51): CHARSET, editorFontFallback, PACK, siteThemePreference(), viewerTheme, addFileEntries(), annotationPanelCleanups, collectAllFreeTexts() (+43 more)
 
 ### Community 81 - "FontInfo"
 
-Cohesion: 0.04
-Nodes (9): assert(), CssFontInfo, FontInfo, parseUrlOrPath(), PDFDataRangeTransport, PDFDataTransportStream, PDFDataTransportStreamRangeReader, PDFNodeStream (+1 more)
+Cohesion: 0.06
+Nodes (6): assert(), CssFontInfo, FontInfo, parseUrlOrPath(), PDFNodeStream, SystemFontInfo
 
 ### Community 82 - "footer.html partial (full site footer with company/legal/social links)"
 
-Cohesion: 0.07
-Nodes (58): adjustViewerHeight(), backToToolsBtn, dropZone, fileListDiv, loadPdfInViewer(), onPdfSelected(), pdfInput, resetState() (+50 more)
+Cohesion: 0.08
+Nodes (49): decryptPdf(), handleFileSelect(), pageState, resetState(), updateUI(), DecryptPdfState, Add Attachments tool page, Add Blank Page tool page (+41 more)
 
-### Community 83 - "XmlObject"
+### Community 83 - "Word64"
 
-Cohesion: 0.05
-Nodes (21): ARCFourCipher, calculateMD5(), calculateSHA384(), calculateSHA512(), ch(), CipherTransformFactory, Color, getColor() (+13 more)
+Cohesion: 0.06
+Nodes (20): ARCFourCipher, calculateMD5(), calculateSHA384(), calculateSHA512(), ch(), CipherTransform, CipherTransformFactory, Color (+12 more)
 
 ### Community 84 - "extract-page-model.ts"
 
 Cohesion: 0.10
-Nodes (38): averageCharacterWidth(), buildItemWordTokens(), buildMergedWordTokens(), extractAnnotations(), extractImages(), extractPageModel(), FontNameMap, measureTextWidth() (+30 more)
+Nodes (29): averageCharacterWidth(), buildItemWordTokens(), buildMergedWordTokens(), extractAnnotations(), extractImages(), extractPageModel(), FontNameMap, measureTextWidth() (+21 more)
 
-### Community 85 - ".window"
+### Community 85 - "StructTreeLayerBuilder"
 
 Cohesion: 0.05
-Nodes (13): QuickJSSandbox(), AnnotationEditorLayerBuilder, EditorUndoBar, getXfaHtmlForPrinting(), PDFPrintService, ProgressBar, removeNullCharacters(), renderPage() (+5 more)
+Nodes (10): AnnotationEditorLayerBuilder, EditorUndoBar, getXfaHtmlForPrinting(), PDFPrintService, ProgressBar, removeNullCharacters(), renderPage(), renderProgress() (+2 more)
 
 ### Community 86 - "delete-pages-page.ts"
 
 Cohesion: 0.07
-Nodes (42): deletePages(), deleteState, handleFile(), handleFileUpload(), initializePage(), renderThumbnails(), resetState(), showOptions() (+34 more)
+Nodes (41): deletePages(), deleteState, handleFile(), handleFileUpload(), initializePage(), renderThumbnails(), resetState(), showOptions() (+33 more)
 
-### Community 88 - "warn"
+### Community 88 - ".push"
 
-Cohesion: 0.02
-Nodes (37): AppearanceStreamEvaluator, Button, Catalog, CFFPrivateDict, CFFTopDict, CmykICCBasedCS, ColorSpaceUtils, createValidAbsoluteUrl() (+29 more)
+Cohesion: 0.03
+Nodes (52): $addHTML, Border, CircleAnnotation, codePointIter(), createDefaultAppearance(), createLine(), Dict, encodeToXmlString() (+44 more)
 
 ### Community 90 - "FontInfo"
 
@@ -917,93 +978,78 @@ Nodes (3): CssFontInfo, FontInfo, SystemFontInfo
 
 ### Community 91 - "CommentSidebar"
 
-Cohesion: 0.07
-Nodes (7): PDFDateString, backtrackBeforeAllVisibleElements(), binarySearchFirstItem(), CommentManager, CommentSidebar, getVisibleElements(), TextAccessibilityManager
+Cohesion: 0.13
+Nodes (4): PDFDateString, binarySearchFirstItem(), CommentSidebar, TextAccessibilityManager
 
 ### Community 92 - "wn"
 
-Cohesion: 0.10
-Nodes (46): an(), Ar(), Bn(), Br(), cn(), Cr(), dn(), Dr() (+38 more)
+Cohesion: 0.12
+Nodes (37): an(), Bn(), Br(), cn(), dn(), Dr(), en(), Fr() (+29 more)
 
 ### Community 93 - ".remove"
 
 Cohesion: 0.08
-Nodes (5): AppOptions, download(), PDFPresentationMode, PDFSidebar, webViewerPageMode()
+Nodes (7): AppOptions, BaseTreeViewer, docProperties(), download(), PDFSidebar, webViewerNamedAction(), webViewerPageMode()
 
-### Community 94 - "find"
+### Community 94 - "split-pdf-page.ts"
 
-Cohesion: 0.06
-Nodes (17): checkStyle(), find(), FontFinder, fonts_getMetrics(), getCurrentPara(), I, layoutText(), NoWhites (+9 more)
+Cohesion: 0.07
+Nodes (36): changePermissions(), handleFileSelect(), pageState, resetState(), updateUI(), encryptPdf(), handleFileSelect(), pageState (+28 more)
 
 ### Community 95 - "PDFPageView"
 
-Cohesion: 0.09
-Nodes (5): approximateFraction(), PDFPageView, PDFThumbnailViewer, roundToDivide(), watchScroll()
-
-### Community 96 - "ShortcutsManager"
-
 Cohesion: 0.06
-Nodes (36): baseCategories, categories, ShortcutsManager, ToolEntry, everyWordStarts(), norm(), rankTools(), searchRank() (+28 more)
+Nodes (9): approximateFraction(), PDFPageView, PDFThumbnailView, PDFThumbnailViewer, roundToDivide(), webViewerPageChanging(), webViewerPageNumberChanged(), webViewerPageRender() (+1 more)
 
-### Community 97 - "pdf-operations.ts"
+### Community 96 - "tool-suggest.ts"
 
-Cohesion: 0.05
-Nodes (32): addAttachmentsToPDFInWorker(), parsePageRange(), addPageNumbers(), addTextWatermark(), DEFAULT_TILE_GAP_X, DEFAULT_TILE_GAP_Y, deletePdfPages(), FixPageSizeOptions (+24 more)
+Cohesion: 0.22
+Nodes (13): EXT_TYPE, extOf(), FileLike, fits(), isKnown(), NAMED_EXTS, REVERSE, suggestTool() (+5 more)
 
 ### Community 98 - "edit-pdf-text-page.ts"
 
-Cohesion: 0.16
-Nodes (21): attachSteppers(), buildMenu(), closeEditor(), DocDescription, EditorAppModule, fitMobileWidth(), fitPage(), formatPdfDate() (+13 more)
+Cohesion: 0.17
+Nodes (22): setupFindSheet(), attachSteppers(), buildMenu(), closeEditor(), DocDescription, EditorAppModule, fitMobileWidth(), fitPage() (+14 more)
 
-### Community 99 - "TextLayerBuilder"
+### Community 99 - ".window"
 
 Cohesion: 0.06
-Nodes (9): AnnotationEditorLayerBuilder, AnnotationLayerBuilder, clamp(), getXfaHtmlForPrinting(), PDFPrintService, ProgressBar, renderPage(), renderProgress() (+1 more)
+Nodes (11): AnnotationEditorLayerBuilder, clamp(), getXfaHtmlForPrinting(), PDFPrintService, ProgressBar, renderPage(), renderProgress(), TextLayerBuilder (+3 more)
 
 ### Community 100 - "DOMLocalization"
 
-Cohesion: 0.07
-Nodes (8): AnnotationLayerBuilder, DOMLocalization, FluentBundle, hasAttribute(), keysFromBundle(), Localization, messageFromBundle(), valueFromBundle()
+Cohesion: 0.08
+Nodes (10): createBundle(), DOMLocalization, FluentBundle, genericl10n_GenericL10n, hasAttribute(), keysFromBundle(), Localization, messageFromBundle() (+2 more)
 
-### Community 101 - "PDFFindController"
+### Community 101 - ".push"
 
-Cohesion: 0.10
-Nodes (5): Autolinker, getNormalizeWithNFKC(), getOriginalIndex(), normalize(), PDFFindController
+Cohesion: 0.04
+Nodes (12): Autolinker, CachedAsyncIterable, CachedSyncIterable, EventBus, ExternalServices, GenericScripting, getNormalizeWithNFKC(), getOriginalIndex() (+4 more)
 
-### Community 102 - "ge"
+### Community 102 - "Ev"
+
+Cohesion: 0.04
+Nodes (61): Ah(), be(), bv(), ce(), Ch(), \_copyModel(), de(), dv() (+53 more)
+
+### Community 103 - "TextLayerBuilder"
 
 Cohesion: 0.09
-Nodes (7): ge(), He(), od(), qe(), ss(), We(), B
-
-### Community 103 - "StructTreeLayerBuilder"
-
-Cohesion: 0.06
-Nodes (6): AnnotationEditorLayerBuilder, ProgressBar, removeNullCharacters(), StructTreeLayerBuilder, TextLayerBuilder, XfaLayerBuilder
+Nodes (4): AnnotationEditorLayerBuilder, ProgressBar, TextLayerBuilder, XfaLayerBuilder
 
 ### Community 104 - "organize-pdf-page.ts"
 
-Cohesion: 0.08
-Nodes (45): MsgReaderCtor, processInlineImages(), renderEmailToHtml(), applyCustomOrder(), attachEventListeners(), handleFile(), handleFileUpload(), initializePage() (+37 more)
+Cohesion: 0.11
+Nodes (35): applyCustomOrder(), attachEventListeners(), handleFile(), handleFileUpload(), initializePage(), initializeSortable(), OrganizeState, renderThumbnails() (+27 more)
 
 ### Community 107 - "compare-render.ts"
 
 Cohesion: 0.12
-Nodes (31): COMPARE_CACHE_MAX_SIZE, COMPARE_COLORS, COMPARE_GEOMETRY, COMPARE_RENDER, COMPARE_TEXT, HIGHLIGHT_OPACITY, VISUAL_DIFF, comparePageModelsAsync() (+23 more)
-
-### Community 108 - "MarkdownEditor"
-
-Cohesion: 0.09
-Nodes (14): dompurify, markdown-it, dompurify, markdown-it, MarkdownItOptions, MarkdownItRendererSelf, MarkdownItRenderRule, MarkdownItToken (+6 more)
+Nodes (30): COMPARE_CACHE_MAX_SIZE, COMPARE_COLORS, COMPARE_GEOMETRY, COMPARE_RENDER, COMPARE_TEXT, HIGHLIGHT_OPACITY, VISUAL_DIFF, createCanvas() (+22 more)
 
 ### Community 109 - "image-effects.ts"
 
-Cohesion: 0.11
-Nodes (13): AdjustColorsSettings, ScannerEffectState, ScanSettings, applyColorAdjustments(), applyGreyscale(), applyInvertColors(), applyScannerEffect(), hslToRgb() (+5 more)
-
-### Community 110 - "PDFLinkService"
-
-Cohesion: 0.05
-Nodes (8): BasePreferences, FluentDateTime, PDFLinkService, PDFThumbnailView, ViewHistory, webViewerHashchange(), webViewerPageNumberChanged(), webViewerUpdateViewarea()
+Cohesion: 0.12
+Nodes (12): AdjustColorsSettings, ScannerEffectState, ScanSettings, applyColorAdjustments(), applyGreyscale(), applyInvertColors(), applyScannerEffect(), hslToRgb() (+4 more)
 
 ### Community 111 - "scripts"
 
@@ -1012,23 +1058,23 @@ Nodes (37): scripts, build, build:all, build:brotli, build:deploy, build:docker,
 
 ### Community 112 - "DOMLocalization"
 
-Cohesion: 0.10
-Nodes (6): DOMLocalization, FluentBundle, keysFromBundle(), Localization, messageFromBundle(), valueFromBundle()
+Cohesion: 0.09
+Nodes (6): AnnotationLayerBuilder, DOMLocalization, hasAttribute(), keysFromBundle(), Localization, messageFromBundle()
 
-### Community 113 - "edit-metadata-page.ts"
+### Community 113 - "PyMuPDFInstance"
 
-Cohesion: 0.15
-Nodes (17): addCustomFieldRow(), formatDateForInput(), handleFileSelect(), pageState, populateMetadataFields(), resetState(), saveMetadata(), updateUI() (+9 more)
+Cohesion: 0.07
+Nodes (17): ensurePyMuPDF(), extractText(), files, handleFiles(), handleFileUpload(), initializePage(), resetState(), updateUI() (+9 more)
 
 ### Community 114 - "tesseract-runtime.ts"
 
-Cohesion: 0.17
-Nodes (17): buildTesseractWorkerOptions(), createConfiguredTesseractWorker(), getIncompleteTesseractOverrideKeys(), hasCompleteTesseractOverrides(), hasConfiguredTesseractOverrides(), normalizeDirectoryUrl(), normalizeFileUrl(), resolveTesseractAssetConfig() (+9 more)
+Cohesion: 0.10
+Nodes (29): tesseractLanguages, assertTesseractLanguagesAvailable(), buildUnsupportedLanguageMessage(), formatLanguageLabel(), formatTesseractLanguageList(), getUnavailableTesseractLanguages(), normalizeLanguageCodes(), resolveConfiguredTesseractAvailableLanguages() (+21 more)
 
 ### Community 115 - "PDFFindController"
 
-Cohesion: 0.11
-Nodes (6): Autolinker, getNormalizeWithNFKC(), getOriginalIndex(), match(), normalize(), PDFFindController
+Cohesion: 0.13
+Nodes (4): getNormalizeWithNFKC(), match(), normalize(), PDFFindController
 
 ### Community 116 - "CalRGBCS"
 
@@ -1037,37 +1083,37 @@ Nodes (4): CalGrayCS, CalRGBCS, DeviceCmykCS, LabCS
 
 ### Community 117 - "PDFHistory"
 
-Cohesion: 0.08
-Nodes (10): docProperties(), getCurrentHash(), getPageName(), getPageSizeInches(), isDestArraysEqual(), isDestHashesEqual(), parseQueryString(), PDFDocumentProperties (+2 more)
+Cohesion: 0.11
+Nodes (7): getCurrentHash(), isDestArraysEqual(), isDestHashesEqual(), parseQueryString(), PDFAttachmentViewer, PDFHistory, waitOnEventOrTimeout()
 
 ### Community 118 - "sign-pdf-page.ts"
 
-Cohesion: 0.21
-Nodes (14): applyAndSaveSignatures(), cleanup(), handleFile(), handleFileUpload(), initializePage(), resetState(), setupSignTool(), signState (+6 more)
+Cohesion: 0.07
+Nodes (37): flattenPdf(), handleFileSelect(), pageState, resetState(), updateUI(), accountReady, cleanup(), handleFile() (+29 more)
 
 ### Community 119 - "edit-pdf-text-dock.ts"
 
 Cohesion: 0.18
-Nodes (19): div(), mkBtn(), MORE_FIELDS, MULTI_SECTION, numInput(), OBJ_BTN_IDS, ph(), q() (+11 more)
+Nodes (17): div(), mkBtn(), MORE_FIELDS, MULTI_SECTION, numInput(), OBJ_BTN_IDS, ph(), RangeLink (+9 more)
 
 ### Community 120 - "PDFHistory"
 
-Cohesion: 0.13
-Nodes (6): getCurrentHash(), isDestArraysEqual(), isDestHashesEqual(), parseQueryString(), PDFHistory, waitOnEventOrTimeout()
+Cohesion: 0.11
+Nodes (7): getCurrentHash(), isDestArraysEqual(), isDestHashesEqual(), parseQueryString(), PDFAttachmentViewer, PDFHistory, waitOnEventOrTimeout()
 
 ### Community 121 - ".toggle"
 
 Cohesion: 0.15
 Nodes (3): ImageAltTextSettings, MLManager, NewAltTextManager
 
-### Community 122 - ".cancel"
+### Community 122 - "warn"
 
-Cohesion: 0.13
-Nodes (3): InternalRenderTask, PDFDocumentLoadingTask, PDFNetworkStream
+Cohesion: 0.07
+Nodes (7): IdManager, info(), OptionalContentConfig, OptionalContentGroup, PDFWorker, StatTimer, warn()
 
 ### Community 123 - "compare-pdfs-page.ts"
 
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (30): applyZoom(), buildReportResults(), caches, documentNames, getActivePair(), getEffectiveCategoryFilter(), getRenderContext(), getVisibleChanges() (+22 more)
 
 ### Community 124 - "createNodeElement"
@@ -1080,15 +1126,15 @@ Nodes (20): applyToSelected(), createNodeElement(), extractExistingBookmarks(), 
 Cohesion: 0.12
 Nodes (24): fetchWasmFile(), getWasmBaseUrl(), getWasmConfigInfo(), isWasmAvailable(), WasmPackage, PACKAGE_VERSIONS, addPageGroupDictionaries(), convertFileToOutlines() (+16 more)
 
-### Community 127 - "L10n"
+### Community 128 - "stagePointHandlers"
 
-Cohesion: 0.08
-Nodes (5): createBundle(), genericl10n_GenericL10n, L10n, PDFRenderingQueue, PLATFORM()
+Cohesion: 0.10
+Nodes (38): applyPlacement(), attachParaLongPress(), beginEdit(), beginNewTextBox(), blockPlacement(), clearSmartGuides(), collectSmartTargets(), currentItems() (+30 more)
 
 ### Community 129 - "validate-signature-pdf.ts"
 
-Cohesion: 0.12
-Nodes (27): asn1Children(), chainsToTrustedCert(), CryptoVerificationResult, detectSigScheme(), extractSignerInfoFields(), findLiteralStringEnd(), findSignerCertificate(), findTokenEnd() (+19 more)
+Cohesion: 0.11
+Nodes (35): asn1Children(), chainsToTrustedCert(), createMd(), CryptoVerificationResult, curveFromSpki(), decodePdfText(), detectSigScheme(), ecdsaDerToP1363() (+27 more)
 
 ### Community 130 - "BentoPDF Chart Default Values"
 
@@ -1098,7 +1144,7 @@ Nodes (30): BentoPDF Helm Chart Metadata, BentoPDF Helm Chart README, Deployment
 ### Community 131 - "PDFFindController"
 
 Cohesion: 0.07
-Nodes (8): AnnotationEditorParams, getNormalizeWithNFKC(), normalize(), PDFFindController, Toolbar, webViewerPageChanging(), webViewerPageRender(), webViewerPageRendered()
+Nodes (8): getNormalizeWithNFKC(), getOriginalIndex(), normalize(), PDFFindController, SecondaryToolbar, toggleCheckedBtn(), Toolbar, webViewerScaleChanging()
 
 ### Community 132 - "validate-signature-pdf-page.ts"
 
@@ -1107,8 +1153,8 @@ Nodes (15): createSignatureCard(), displayResults(), escapeHtml(), getElement(),
 
 ### Community 133 - "L10n"
 
-Cohesion: 0.09
-Nodes (4): createBundle(), genericl10n_GenericL10n, L10n, PDFRenderingQueue
+Cohesion: 0.08
+Nodes (5): createBundle(), FluentBundle, genericl10n_GenericL10n, L10n, PDFRenderingQueue
 
 ### Community 134 - "PDFHistory"
 
@@ -1117,28 +1163,28 @@ Nodes (6): getCurrentHash(), isDestArraysEqual(), isDestHashesEqual(), parseQuer
 
 ### Community 135 - ".parse"
 
-Cohesion: 0.04
-Nodes (36): AlternateCS, compileGlyf(), copyRgbaImage(), decodeScan(), decodeTablesSegment(), DeviceRgbaCS, findNextFileMarker(), FontRendererFactory (+28 more)
+Cohesion: 0.03
+Nodes (40): AlternateCS, compileCharString(), compileGlyf(), copyRgbaImage(), decodeScan(), DeviceRgbaCS, EvaluatorPreprocessor, findNextFileMarker() (+32 more)
 
 ### Community 136 - "add-page-labels-page.ts"
 
-Cohesion: 0.09
-Nodes (38): addPageLabels(), createLabelRule(), handleFiles(), handleFileUpload(), initializePage(), pageState, renderRules(), resetState() (+30 more)
+Cohesion: 0.11
+Nodes (32): addPageLabels(), createLabelRule(), handleFiles(), handleFileUpload(), initializePage(), pageState, renderRules(), resetState() (+24 more)
 
 ### Community 138 - "shadow"
 
-Cohesion: 0.07
-Nodes (7): ColorScheme, FontLoader, PageViewport, shadow(), string32(), util_FeatureTest, Image
+Cohesion: 0.08
+Nodes (5): FontLoader, shadow(), string32(), util_FeatureTest, Image
+
+### Community 139 - "PDFPageProxy"
+
+Cohesion: 0.05
+Nodes (7): createHeaders(), InternalRenderTask, PDFDocumentLoadingTask, PDFFetchStream, PDFNetworkStream, PDFPageProxy, XfaText
 
 ### Community 140 - "form-creator-extraction.ts"
 
 Cohesion: 0.24
 Nodes (14): applyChoiceFieldDetails(), applyTextFieldDetails(), buildBaseField(), buildRadioField(), buildStandardField(), extractExistingFields(), getPageAnnotationRefs(), getSupportedFieldType() (+6 more)
-
-### Community 141 - "PDFScriptingManager"
-
-Cohesion: 0.10
-Nodes (5): AppOptions, docProperties(), getMemoizerForLocale(), PDFScriptingManager, PDFScriptingManagerComponents
 
 ### Community 142 - "pdf.sandbox.mjs"
 
@@ -1157,13 +1203,13 @@ Nodes (3): DatasetXMLParser, XFAParser, XMLParserBase
 
 ### Community 146 - "compare.worker.ts"
 
-Cohesion: 0.14
-Nodes (20): DiffMessage, DiffResult, ErrorResult, PairMessage, PairResult, WorkerMessage, pairPages(), similarityScore() (+12 more)
+Cohesion: 0.16
+Nodes (18): DiffMessage, DiffResult, ErrorResult, PairMessage, PairResult, WorkerMessage, pairPages(), similarityScore() (+10 more)
 
 ### Community 147 - "page-dimensions-page.ts"
 
-Cohesion: 0.09
-Nodes (31): analyzeAndDisplayDimensions(), analyzedPagesData, calculateArea(), calculateAspectRatio(), exportToCSV(), getSummaryStats(), handleFileSelect(), pageState (+23 more)
+Cohesion: 0.07
+Nodes (42): analyzeAndDisplayDimensions(), analyzedPagesData, calculateArea(), calculateAspectRatio(), exportToCSV(), getSummaryStats(), handleFileSelect(), pageState (+34 more)
 
 ### Community 148 - "bookmark-pdf-type.ts"
 
@@ -1172,28 +1218,23 @@ Nodes (25): BaseModalField, BookmarkColor, BookmarkEditorState, BookmarkNode, Bo
 
 ### Community 149 - "utils-types.ts"
 
-Cohesion: 0.08
-Nodes (10): EmscriptenFSExtended, GhostscriptDynamicInstance, GlobalScopeWithGhostscript, PyMuPDFCompressOptions, PyMuPDFDeskewOptions, PyMuPDFExtractTextOptions, PyMuPDFRasterizeOptions, PyMuPDFTextToPdfOptions (+2 more)
+Cohesion: 0.09
+Nodes (10): EmscriptenFSExtended, GlobalScopeWithGhostscript, PyMuPDFCompressOptions, PyMuPDFDeskewOptions, PyMuPDFExtractTextOptions, PyMuPDFRasterizeOptions, PyMuPDFTextToPdfOptions, WindowWithCoherentPdf (+2 more)
 
 ### Community 150 - "generate-i18n-pages.mjs"
 
 Cohesion: 0.14
 Nodes (24): jsdom, jsdom, BASE_PATH, buildUrl(), \_\_dirname, DIST_DIR, ENGLISH_TOOLS, ensureManifestLink() (+16 more)
 
-### Community 151 - "Range"
+### Community 151 - "CommentManager"
 
-Cohesion: 0.13
-Nodes (4): Range, CaretBrowsingMode, scrollIntoView(), TextHighlighter
-
-### Community 152 - "AnnotationEditorLayer"
-
-Cohesion: 0.03
-Nodes (6): AltText, AnnotationEditorLayer, AnnotationElementFactory, AnnotationLayer, IdManager, setLayerDimensions()
+Cohesion: 0.06
+Nodes (8): Range, calculateLinkPosition(), CaretBrowsingMode, CommentManager, createLinkAnnotation(), scrollIntoView(), TextHighlighter, textPosition()
 
 ### Community 153 - "BaseWorkflowNode"
 
-Cohesion: 0.03
-Nodes (39): loadGhostscript(), loadScript(), fixPageSize(), AddBlankPageNode, BackgroundColorNode, BaseWorkflowNode, BookletNode, CombineSinglePageNode (+31 more)
+Cohesion: 0.05
+Nodes (60): LoadOptions, PDFDocumentInstance, addTextWatermark(), DEFAULT_TILE_GAP_X, DEFAULT_TILE_GAP_Y, ImageWatermarkOptions, PageNumberFormat, PageNumberOptions (+52 more)
 
 ### Community 154 - "Tools Reference (index)"
 
@@ -1215,20 +1256,15 @@ Nodes (14): LRUCache, CompareCaches, CompareCategoryFilterState, CompareChangeTy
 Cohesion: 0.15
 Nodes (3): CaretBrowsingMode, scrollIntoView(), TextHighlighter
 
-### Community 159 - "ColorPicker"
+### Community 160 - "PDFNetworkStreamFullRequestReader"
 
-Cohesion: 0.08
-Nodes (3): BasicColorPicker, ColorPicker, KeyboardManager
-
-### Community 160 - ".resolve"
-
-Cohesion: 0.03
-Nodes (23): BaseWasmFactory, createFetchOptions(), createResponseError(), DOMStandardFontDataFactory, DOMWasmFactory, extractFilenameFromHeader(), fetchData(), getArrayBuffer() (+15 more)
+Cohesion: 0.04
+Nodes (15): BaseWasmFactory, createFetchOptions(), createResponseError(), extractFilenameFromHeader(), getArrayBuffer(), getFilenameFromContentDispositionHeader(), getResponseOrigin(), isPdfFile() (+7 more)
 
 ### Community 161 - "pkc-tool-analytics.ts"
 
-Cohesion: 0.32
-Nodes (13): enqueue(), extOf(), flushQueue(), getSessionId(), init(), readQueue(), reportFiles(), sendOne() (+5 more)
+Cohesion: 0.18
+Nodes (14): AccountSignatureStorage, enqueue(), extOf(), flushQueue(), getSessionId(), init(), readQueue(), reportFiles() (+6 more)
 
 ### Community 162 - "WasmProviderManager"
 
@@ -1242,12 +1278,12 @@ Nodes (20): auditHtml(), auditSitemap(), BASE_PATH, \_\_dirname, DIST_DIR, expec
 
 ### Community 164 - "compare-page-models.ts"
 
-Cohesion: 0.13
-Nodes (19): annotationKey(), buildCategorySummary(), classifyChangeCategory(), diffAnnotations(), diffImages(), formatAnnotationDescription(), imagesOverlap(), isHeaderFooterZone() (+11 more)
+Cohesion: 0.18
+Nodes (17): annotationKey(), buildCategorySummary(), classifyChangeCategory(), diffAnnotations(), diffImages(), formatAnnotationDescription(), imagesOverlap(), isHeaderFooterZone() (+9 more)
 
 ### Community 165 - "streamsplice.js"
 
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (24): op(), activeSpacing(), applyPlan(), bin(), buildDrawBlock(), buildTJ(), col(), danglingCtm() (+16 more)
 
 ### Community 166 - "renderField"
@@ -1262,13 +1298,13 @@ Nodes (20): Compress PDF, Condense Algorithm (default; recompresses/subsets font
 
 ### Community 168 - "validate-signature-extraction.test.ts"
 
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (11): parsePemFiles(), countSignatures(), extractSignatures(), getSignatureKind(), validatePdfSignatures(), buildSignedPdf(), cert, certificateData (+3 more)
 
-### Community 171 - "flatten-hidden-fields.test.ts"
+### Community 171 - ".push"
 
-Cohesion: 0.19
-Nodes (10): buildFormDocument(), expectHiddenFieldsGone(), hex(), inspect(), SECRETS, PdfObject, allText(), buildDocument() (+2 more)
+Cohesion: 0.08
+Nodes (9): CachedAsyncIterable, CachedSyncIterable, createBundle(), EventBus, FluentBundle, genericl10n_GenericL10n, PDFPageViewBuffer, PLATFORM() (+1 more)
 
 ### Community 172 - "Self-Hosting Guide"
 
@@ -1282,13 +1318,13 @@ Nodes (18): CBR Format (RAR-based comic archive), CBZ Format (ZIP-based comic ar
 
 ### Community 174 - "duplex-collate-page.ts"
 
-Cohesion: 0.15
-Nodes (26): ALL_IMAGE_EXTENSIONS, convertCbzToPdf(), convertImageToPng(), detectImageFormat(), matchesSignature(), applyDefaultSplitPoint(), buildDuplexOrder(), bytesToArrayBuffer() (+18 more)
+Cohesion: 0.20
+Nodes (21): applyDefaultSplitPoint(), buildDuplexOrder(), bytesToArrayBuffer(), createPdfFromIndices(), DuplexState, getBackOrder(), getBaseFilename(), getSplitPoint() (+13 more)
 
 ### Community 175 - "editcore-harness.ts"
 
-Cohesion: 0.13
-Nodes (18): A_TEXT, B_TEXT, allText(), boxOverlapArea(), CommitResult, create(), createEngine(), EditCoreModule (+10 more)
+Cohesion: 0.08
+Nodes (21): EngineWithModule, A_TEXT, B_TEXT, allText(), boxOverlapArea(), CommitResult, create(), createEngine() (+13 more)
 
 ### Community 178 - "prepare-airgap.sh"
 
@@ -1298,7 +1334,7 @@ Nodes (15): check_prerequisites(), error(), info(), interactive_mode(), is_suppo
 ### Community 179 - "diff-text-runs.ts"
 
 Cohesion: 0.20
-Nodes (18): areEquivalentIgnoringWordBreaks(), collapseWords(), createWordChange(), detectMovedText(), detectStyleChanges(), diffTextRuns(), getCharMap(), groupAdjacentRects() (+10 more)
+Nodes (19): areEquivalentIgnoringWordBreaks(), collapseWords(), createWordChange(), detectMovedText(), detectStyleChanges(), diffTextRuns(), getCharMap(), groupAdjacentRects() (+11 more)
 
 ### Community 180 - "bates-numbering-page.ts"
 
@@ -1312,43 +1348,43 @@ Nodes (14): About Page, Contact Page, FAQ Page, No File Size/Usage Limits FAQ An
 
 ### Community 183 - "editcore-fixtures.ts"
 
-Cohesion: 0.19
-Nodes (17): freeTextAnnotationPdf(), FreeTextSpec, PARA_A, PARA_B, paragraphContent(), twoParagraphPdf(), buildPdf(), buildTextPdf() (+9 more)
+Cohesion: 0.17
+Nodes (18): AnnotModule, freeTextAnnotationPdf(), FreeTextSpec, PARA_A, PARA_B, paragraphContent(), twoParagraphPdf(), buildPdf() (+10 more)
 
 ### Community 184 - "xml-to-pdf.ts"
 
-Cohesion: 0.23
-Nodes (14): jspdf, jspdf, convertCsvToPdf(), CsvToPdfOptions, convertXmlToPdf(), extractKeyValuePairs(), extractTableData(), formatTitle() (+6 more)
+Cohesion: 0.42
+Nodes (10): convertXmlToPdf(), extractKeyValuePairs(), extractTableData(), formatTitle(), groupChildrenByTagName(), isPlainObject(), jsPDFWithAutoTable, stringifyValue() (+2 more)
 
-### Community 185 - ".reportError"
+### Community 185 - ".toString"
 
-Cohesion: 0.13
-Nodes (13): FluentNumber, getArguments(), getDefault(), match(), resolveExpression(), resolveFunctionReference(), resolveMessageReference(), resolvePattern() (+5 more)
+Cohesion: 0.07
+Nodes (18): BasePreferences, FluentDateTime, FluentNumber, getArguments(), getDefault(), match(), resolveComplexPattern(), resolveExpression() (+10 more)
 
 ### Community 186 - "PDFDocumentProperties"
 
 Cohesion: 0.26
 Nodes (3): getPageName(), getPageSizeInches(), PDFDocumentProperties
 
-### Community 189 - "generate-security-headers.mjs"
+### Community 189 - "csp-headers.test.ts"
 
-Cohesion: 0.12
-Nodes (14): connectOrigins, corsProxyOrigin, csp, DEFAULT_WASM_ORIGINS, directives, docsCsp, docsDirectives, docsOutPath (+6 more)
+Cohesion: 0.14
+Nodes (17): buildSecurityHeaders(), COMMON_HEADERS, DEFAULT_WASM_URLS, DOCS_INLINE_SCRIPT_HASHES, main(), originOf(), repoRoot, tesseractPackage (+9 more)
 
-### Community 190 - "performCryptoVerification"
+### Community 190 - ".write"
 
-Cohesion: 0.24
-Nodes (13): createMd(), curveFromSpki(), decodePdfText(), ecdsaDerToP1363(), extractSpkiDer(), getByteRangeError(), getDerObjectLength(), hexToBytes() (+5 more)
+Cohesion: 0.08
+Nodes (6): CFFHeader, CompositeGlyph, GlyfTable, Glyph, GlyphHeader, SimpleGlyph
 
-### Community 191 - "invert-colors-page.ts"
+### Community 191 - "cTt"
 
-Cohesion: 0.29
-Nodes (9): handleFiles(), handleFileUpload(), initializePage(), invertColors(), pageState, resetState(), updateFileDisplay(), InvertColorsState (+1 more)
+Cohesion: 0.20
+Nodes (31): aTt(), bTt(), cTt(), dTt(), eTt(), fTt(), gTt(), hTt() (+23 more)
 
 ### Community 192 - "loadPdfWithPasswordPrompt"
 
-Cohesion: 0.04
-Nodes (107): jszip, jszip, files, getSettings(), processAllPages(), renderPreview(), resetSettings(), resetState() (+99 more)
+Cohesion: 0.03
+Nodes (125): jszip, jszip, adjustViewerHeight(), backToToolsBtn, dropZone, fileListDiv, loadPdfInViewer(), onPdfSelected() (+117 more)
 
 ### Community 193 - "cors-proxy-worker.js"
 
@@ -1357,18 +1393,18 @@ Nodes (14): ALLOWED_ORIGINS, ALLOWED_PATH_PATTERNS, ALLOWED_TSA_HOSTS, corsHeade
 
 ### Community 194 - "font-loader.ts"
 
-Cohesion: 0.22
-Nodes (11): fontFamilyToUrl, getFontAssetFileName(), getFontUrlForFamily(), fontCache, getCachedFontFromDB(), getFontForLanguage(), normalizeFontBaseUrl(), OcrFontEnv (+3 more)
+Cohesion: 0.17
+Nodes (19): fontFamilyToUrl, getFontAssetFileName(), getFontUrlForFamily(), languageToFontFamily, setupFallbackFonts(), fallbackFontFamily(), fallbackFontLanguages(), fallbackFontLoads (+11 more)
 
 ### Community 195 - "check-translations.js"
 
 Cohesion: 0.21
 Nodes (13): args, colors, compareKeys(), **dirname, **filename, flattenObject(), getAvailableLanguages(), loadTranslation() (+5 more)
 
-### Community 196 - "Ct"
+### Community 196 - "Ot"
 
 Cohesion: 0.08
-Nodes (70): aMt(), aSt(), b6(), BMt(), c9t(), c_t(), cMt(), CSt() (+62 more)
+Nodes (74): $8t(), aMt(), aSt(), \_At(), awt(), b6(), BMt(), bOt() (+66 more)
 
 ### Community 198 - "Word to PDF"
 
@@ -1380,10 +1416,15 @@ Nodes (14): CSV to PDF, Excel to PDF, Browser-based LibreOffice Engine (preserve
 Cohesion: 0.15
 Nodes (20): PDF to BMP, BMP uncompressed bitmap format, PDF to CBZ, CBZ (Comic Book ZIP) archive format, ComicBookInfo JSON (ZIP comment) metadata format, ComicInfo.xml metadata format, metadata.opf metadata format (Calibre), PDF to Greyscale (+12 more)
 
-### Community 200 - "ocr.ts"
+### Community 200 - "getInteger"
 
-Cohesion: 0.15
-Nodes (14): languageToFontFamily, scaleBBox(), scaleOcrPageToPdfPoints(), binarizeCanvas(), OcrOptions, OcrResult, OcrWarning, performOcr() (+6 more)
+Cohesion: 0.07
+Nodes (13): Arc, Comb, DayNames, Equate, getFloat(), getInteger(), Hyphenation, IntegerObject (+5 more)
+
+### Community 201 - "XhtmlNamespace"
+
+Cohesion: 0.10
+Nodes (5): markdown-it, markdown-it, XhtmlNamespace, useMarkdownPlugins(), tableOfContents()
 
 ### Community 203 - "internet-required.ts"
 
@@ -1407,8 +1448,8 @@ Nodes (13): PDF Converter Hub Page, PDF to Greyscale Tool, PDF Converter Tool Gr
 
 ### Community 208 - "TextAccessibilityManager"
 
-Cohesion: 0.23
-Nodes (5): backtrackBeforeAllVisibleElements(), binarySearchFirstItem(), getOriginalIndex(), getVisibleElements(), TextAccessibilityManager
+Cohesion: 0.26
+Nodes (4): backtrackBeforeAllVisibleElements(), binarySearchFirstItem(), getVisibleElements(), TextAccessibilityManager
 
 ### Community 211 - "sw.js"
 
@@ -1419,11 +1460,6 @@ Nodes (7): cacheFirstStrategyWithDedup(), findCachedFile(), getBasePath(), getLo
 
 Cohesion: 0.19
 Nodes (12): BASE_PATH, buildUrl(), **dirname, DIST_DIR, EXCLUDED_PAGES, **filename, generateSitemap(), getPriority() (+4 more)
-
-### Community 213 - "tesseract-language-availability.ts"
-
-Cohesion: 0.20
-Nodes (12): tesseractLanguages, assertTesseractLanguagesAvailable(), buildUnsupportedLanguageMessage(), formatLanguageLabel(), formatTesseractLanguageList(), getUnavailableTesseractLanguages(), normalizeLanguageCodes(), resolveConfiguredTesseractAvailableLanguages() (+4 more)
 
 ### Community 214 - "vite.config.ts"
 
@@ -1452,8 +1488,8 @@ Nodes (14): BASE, cdnWasmUrls, editorFontsSrc, editorFontUrls, internetRequiredC
 
 ### Community 221 - "freetext-font-embed.ts"
 
-Cohesion: 0.20
-Nodes (17): bakeAppearance(), breakLongToken(), EmbeddedFontMetrics, embedFreeTextSystemFonts(), extractTtcFace(), fetchFontBytes(), findFreeTextDict(), fontMetrics() (+9 more)
+Cohesion: 0.11
+Nodes (30): buildRuns(), EngineLike, EngineModule, FLAT_FMT, flattenFreeTextToPageText(), FlattenInput, FPDF_ANNOT_FREETEXT, hexToRgba() (+22 more)
 
 ### Community 222 - "bentopdf-pkc Cloudflare Worker"
 
@@ -1500,15 +1536,20 @@ Nodes (11): Offline Tool Usage FAQ Answer, Homepage (index.html), Donation Ribbo
 Cohesion: 0.20
 Nodes (10): license, lint-staged, _.{js,ts,mjs,cjs}, _.{json,md,html,css}, name, private, type, version (+2 more)
 
+### Community 232 - ".reason"
+
+Cohesion: 0.06
+Nodes (7): MessageHandler, PDFDataTransportStreamReader, PDFNodeStreamFsFullReader, PDFNodeStreamFsRangeReader, MessageHandler, wrapReason(), wrapReason()
+
 ### Community 234 - "edit-attachments.worker.d.ts"
 
 Cohesion: 0.18
 Nodes (10): EditAttachmentsErrorResponse, EditAttachmentsMessage, EditAttachmentsResponse, EditAttachmentsSuccessResponse, EditAttachmentsWorkerMessage, EditAttachmentsWorkerResponse, GetAttachmentsErrorResponse, GetAttachmentsMessage (+2 more)
 
-### Community 235 - "flatten-annotations.test.ts"
+### Community 235 - "flatten-annotations.ts"
 
-Cohesion: 0.22
-Nodes (5): decodeStream(), pageContent(), resolve(), roundTrip(), savedFormMatrix()
+Cohesion: 0.12
+Nodes (15): alignAppearanceToRect(), detachAnnotations(), extractNumbers(), flattenAnnotations(), IDENTITY_MATRIX, isHiddenAnnotation(), readFormMatrix(), removeHiddenFormFields() (+7 more)
 
 ### Community 236 - "release.js"
 
@@ -1530,35 +1571,35 @@ Nodes (18): ALLOWED_EXTENSIONS, ALLOWED_ORIGINS, corsHeaders(), fetch(), getCont
 Cohesion: 0.24
 Nodes (10): AWS CloudFront Distribution, .mjs Content-Type Fix (S3), AWS S3 (Static Hosting), Terraform Automation for S3/CloudFront, Common Issue: .mjs Served as octet-stream, Gateway API (Gateway + HTTPRoute), Kubernetes Ingress (nginx-ingress), .mjs MIME Fix (K8s Ingress/Gateway) (+2 more)
 
-### Community 240 - "AnnotationStorage"
+### Community 240 - ".isEmpty"
 
-Cohesion: 0.05
-Nodes (8): AnnotationStorage, ColorConverters, getModificationDate(), makeColorComp(), MurmurHash3_64, OptionalContentConfig, OptionalContentGroup, scaleAndClamp()
+Cohesion: 0.06
+Nodes (5): AnnotationStorage, FakeEditor, getModificationDate(), MurmurHash3_64, parseHexColorToRgbArray()
 
 ### Community 241 - "Licensing Page"
 
 Cohesion: 0.24
 Nodes (10): Licensing Page, AGPL-Compliant vs Not-Compliant Use-Case Matrix, AGPL Components Not Bundled (PyMuPDF/Ghostscript/CPDF), AGPL-3.0 Compliance Requirements, Commercial License ($79 one-time), Polar Payment/Invoicing Platform, Terms and Conditions Page, Commercial License Terms (Section 10) (+2 more)
 
-### Community 242 - "xss-replay.test.ts"
-
-Cohesion: 0.24
-Nodes (5): ExtractedSignatureWithError, PdfValueSpan, ExtractedSignature, SignatureValidationResult, ValidateSignatureState
-
-### Community 246 - "flatten-annotations.ts"
+### Community 242 - "validate-signature-extraction-type.ts"
 
 Cohesion: 0.38
-Nodes (9): alignAppearanceToRect(), detachAnnotations(), extractNumbers(), flattenAnnotations(), IDENTITY_MATRIX, isHiddenAnnotation(), readFormMatrix(), removeHiddenFormFields() (+1 more)
+Nodes (5): ExtractedSignatureWithError, PdfValueSpan, ExtractedSignature, SignatureValidationResult, ValidateSignatureState
 
-### Community 247 - "freetext-flatten.ts"
+### Community 243 - "TextAccessibilityManager"
 
-Cohesion: 0.18
-Nodes (13): buildRuns(), EngineLike, EngineModule, FLAT_FMT, flattenFreeTextToPageText(), FlattenInput, FPDF_ANNOT_FREETEXT, hexToRgba() (+5 more)
+Cohesion: 0.22
+Nodes (4): Autolinker, binarySearchFirstItem(), getOriginalIndex(), TextAccessibilityManager
 
-### Community 248 - "markdown-it-plugins.d.ts"
+### Community 246 - "PDFDataRangeTransport"
 
-Cohesion: 0.20
-Nodes (9): markdown-it-abbr, markdown-it-deflist, markdown-it-emoji, markdown-it-footnote, markdown-it-ins, markdown-it-mark, markdown-it-sub, markdown-it-sup (+1 more)
+Cohesion: 0.10
+Nodes (3): PDFDataRangeTransport, PDFDataTransportStream, PDFDataTransportStreamRangeReader
+
+### Community 247 - "BaseExternalServices"
+
+Cohesion: 0.09
+Nodes (7): BaseExternalServices, PDFFindBar, toggleExpandedBtn(), webViewerAnnotationEditorStatesChanged(), webViewerReportTelemetry(), webViewerUpdateFindControlState(), webViewerUpdateFindMatchesCount()
 
 ### Community 249 - "BentoPDF (upstream project)"
 
@@ -1580,10 +1621,10 @@ Nodes (7): Simple Mode (SIMPLE_MODE=true), GitHub Pages Deployment, Netlify Stat
 Cohesion: 0.25
 Nodes (9): CORS Proxy Worker (Digital Signature), Rate Limiting via Cloudflare KV, Wrangler CLI, ALLOWED_ORIGINS Config, Cloudflare Workers CORS Proxy Option, Custom Backend Proxy Option, Digital Signature CORS Proxy, HMAC Signatures (Proxy Abuse Deterrent) (+1 more)
 
-### Community 253 - "Engine"
+### Community 253 - "autoOpenAnnotationStylePanel"
 
-Cohesion: 0.18
-Nodes (4): AnnotModule, EngineWithModule, Engine, modelOf()
+Cohesion: 0.12
+Nodes (10): AnnotationScopeLite, autoOpenAnnotationStylePanel(), isStyledTool(), PluginLite, RegistryLite, scopeFor(), ToolLite, UiScopeLite (+2 more)
 
 ### Community 254 - "validate-signature-timestamp.test.ts"
 
@@ -1598,22 +1639,27 @@ Nodes (21): 2026-09-04 — Upstream sync: 2026-06-27 → 2026-09-03 (upstream v2
 ### Community 258 - "add-watermark-page.ts"
 
 Cohesion: 0.15
-Nodes (30): applyLayoutUI(), applyWatermark(), changePage(), getCurrentConfig(), getDefaultConfig(), handleFiles(), handleFileUpload(), initializePage() (+22 more)
+Nodes (28): applyLayoutUI(), applyWatermark(), changePage(), getCurrentConfig(), getDefaultConfig(), handleFiles(), handleFileUpload(), initializePage() (+20 more)
 
-### Community 261 - "SecondaryToolbar"
+### Community 261 - "PDFScriptingManager"
 
-Cohesion: 0.03
-Nodes (22): abort(), AutomationEventBus, BaseExternalServices, dispatchEvent(), ensureOverlay(), GenericScripting, getActiveOrFocusedElement(), OverlayManager (+14 more)
+Cohesion: 0.04
+Nodes (17): abort(), AnnotationEditorParams, apiPageLayoutToViewerModes(), AutomationEventBus, dispatchEvent(), ensureOverlay(), GenericScripting, getActiveOrFocusedElement() (+9 more)
 
 ### Community 262 - ".get"
 
-Cohesion: 0.08
-Nodes (4): HighlightOutliner, LinkAnnotationElement, PDFObjects, PDFWorker
+Cohesion: 0.13
+Nodes (3): HighlightOutliner, LinkAnnotationElement, PDFObjects
 
 ### Community 265 - "form-creator-extraction.test.ts"
 
 Cohesion: 0.13
 Nodes (14): ExtractedFieldLike, ExtractExistingFieldsOptions, ExtractExistingFieldsResult, ExtractionViewportMetrics, FORM_CREATOR_FIELD_TYPES, FormCreatorFieldType, PageData, addAnnotRefToPage() (+6 more)
+
+### Community 266 - ".reset"
+
+Cohesion: 0.14
+Nodes (3): SecondaryToolbar, toggleCheckedBtn(), Toolbar
 
 ### Community 267 - "overrides"
 
@@ -1625,10 +1671,10 @@ Nodes (8): overrides, esbuild, flatted, follow-redirects, lodash-es, node-forge,
 Cohesion: 0.24
 Nodes (9): blocking, checkFile(), \_\_dirname, findings, ROOT, SCAN_DIRS, SKIP, walk() (+1 more)
 
-### Community 272 - "removeUnreferencedObjects"
+### Community 272 - "remove-annotations-page.ts"
 
-Cohesion: 0.11
-Nodes (23): downloadFile(), handleFileUpload(), hideLoader(), pageState, processRemoveAnnotations(), resetState(), showAlert(), showLoader() (+15 more)
+Cohesion: 0.36
+Nodes (10): downloadFile(), handleFileUpload(), hideLoader(), pageState, processRemoveAnnotations(), resetState(), showAlert(), showLoader() (+2 more)
 
 ### Community 273 - "build.js"
 
@@ -1655,10 +1701,10 @@ Nodes (6): mapPrototype, MapPrototypeWithUpsert, getOrInsertComputedDescriptor, 
 Cohesion: 0.17
 Nodes (14): Common Use Cases, Duplex Collate, How It Works, Options, Output Behavior, Related Tools, Tips, Organize & Duplicate (+6 more)
 
-### Community 278 - "file"
+### Community 278 - "compress-static-assets.mjs"
 
-Cohesion: 0.02
-Nodes (24): compressBrotli(), compressGzip(), compressStaticAssets(), deleteCompressedFiles(), deleteCompressedFormat(), deleteOriginalFiles(), EXTENSIONS_TO_COMPRESS, getAllFiles() (+16 more)
+Cohesion: 0.35
+Nodes (9): compressBrotli(), compressGzip(), compressStaticAssets(), deleteCompressedFiles(), deleteCompressedFormat(), deleteOriginalFiles(), EXTENSIONS_TO_COMPRESS, getAllFiles() (+1 more)
 
 ### Community 279 - "xml-to-pdf.test.ts"
 
@@ -1720,10 +1766,10 @@ Nodes (5): Add Page Labels Tool, Add Stamps Tool, Add Watermark Tool, Bates Numb
 Cohesion: 0.40
 Nodes (5): ODT to PDF, LibreOffice-based browser engine (Writer), OpenDocument Text (.odt) format, RTF to PDF, LibreOffice engine (used by RTF to PDF)
 
-### Community 303 - "hexToRgb"
+### Community 303 - "markdown-editor.ts"
 
-Cohesion: 0.09
-Nodes (31): changeBackgroundColor(), handleFiles(), handleFileUpload(), initializePage(), pageState, resetState(), updateFileDisplay(), fixPageSize() (+23 more)
+Cohesion: 0.14
+Nodes (10): MarkdownItOptions, MarkdownItRendererSelf, MarkdownItRenderRule, MarkdownItToken, WindowWithLucide, ESCAPED_MATH, escapedMath(), MarkdownEditorOptions (+2 more)
 
 ### Community 304 - "translations-html.test.ts"
 
@@ -1732,8 +1778,8 @@ Nodes (5): serializeJsonLd(), LOCALES_DIR, localeStrings(), parse(), scriptsAfte
 
 ### Community 307 - "watermark-tile.test.ts"
 
-Cohesion: 0.43
-Nodes (5): countDrawOps(), countDrawOpsPerPage(), createTestPdf(), decodeStream(), resolve()
+Cohesion: 0.33
+Nodes (7): addImageWatermark(), computeTileCenters(), countDrawOps(), countDrawOpsPerPage(), createTestPdf(), decodeStream(), resolve()
 
 ### Community 311 - "add-attachments.worker.d.ts"
 
@@ -1785,10 +1831,10 @@ Nodes (4): CPDF WebAssembly engine, Mermaid diagrams, JSON to PDF, Markdown to P
 Cohesion: 0.13
 Nodes (17): Add Attachments, Edit Attachments, Edit Metadata, Extract Attachments, Extract Images, PDF OCG Layers, Optional Content Groups (OCG) layers, PDF OCG Layers (+9 more)
 
-### Community 327 - "validate-signature-trust.test.ts"
+### Community 327 - "validateSignature"
 
-Cohesion: 0.50
-Nodes (3): check(), Identity, signContent()
+Cohesion: 0.16
+Nodes (14): extractSignerInfoFields(), findSignerCertificate(), getDigestAlgorithmName(), getSignatureAlgorithmName(), INSECURE_DIGEST_OIDS, validateSignature(), chain(), issue() (+6 more)
 
 ### Community 328 - "ColorConverters"
 
@@ -1817,8 +1863,13 @@ Nodes (3): Adjust Colors Tool, Background Color Tool, Invert Colors
 
 ### Community 350 - "fileHandler.ts"
 
-Cohesion: 0.09
-Nodes (39): calculateFitScale(), editorState, getEventCoordinates(), handleInteractionEnd(), handleInteractionMove(), handleInteractionStart(), queueRenderPage(), redrawShapes() (+31 more)
+Cohesion: 0.06
+Nodes (53): calculateFitScale(), editorState, getEventCoordinates(), handleInteractionEnd(), handleInteractionMove(), handleInteractionStart(), queueRenderPage(), redrawShapes() (+45 more)
+
+### Community 351 - "text-normalization.ts"
+
+Cohesion: 0.23
+Nodes (13): extractDocumentSignatures(), extractPageSignature(), SignatureTextItem, tokenToItem(), getWordSegmenter(), isLowQualityExtractedText(), joinNormalizedText(), normalizeCompareText() (+5 more)
 
 ### Community 354 - "Never bundle unrelated features into one patch"
 
@@ -1830,10 +1881,20 @@ Nodes (3): Never bundle unrelated features into one patch, Carefully update unif
 Cohesion: 0.83
 Nodes (3): init(), isStandalone(), trimNav()
 
+### Community 356 - "timestamp-tsa.ts"
+
+Cohesion: 0.16
+Nodes (5): ALLOWED_TSA_HOSTS, isAllowedTsaUrl(), TIMESTAMP_TSA_PRESETS, TimestampTsaPreset, RFC-3161
+
 ### Community 362 - "audit-nav-overlap.mjs"
 
 Cohesion: 0.19
 Nodes (13): args, auditTool(), DRIVE, fixtures, fx(), notes, only, pickFiles() (+5 more)
+
+### Community 363 - "ColorConverters"
+
+Cohesion: 0.18
+Nodes (3): ColorConverters, makeColorComp(), scaleAndClamp()
 
 ### Community 364 - "escapeHTML"
 
@@ -1845,30 +1906,60 @@ Nodes (6): cancelDestinationPicking(), escapeHTML(), showAlertModal(), showConfi
 Cohesion: 0.23
 Nodes (7): bandOf(), init(), pushFor(), start(), classStrings, pages, root
 
-### Community 373 - ".getOperatorList"
+### Community 369 - "core.js"
 
-Cohesion: 0.04
-Nodes (22): addCachedImageOps(), Builder, BUILT_IN_CMAPS, CMapFactory, compileType3Glyph(), createBuiltInCMap(), DummyShading, fetchBinaryData() (+14 more)
+Cohesion: 0.19
+Nodes (10): EC_BUILD, OBJ, OBJECT_MUTATORS, scriptFallbackFamilies(), sfntCoverMemo, sfntCovers(), sfntCoversUncached(), createEngineModule() (+2 more)
 
 ### Community 398 - "theme-palette.test.ts"
 
 Cohesion: 0.40
 Nodes (3): classStrings, files, root
 
-### Community 400 - "image-input-utils.ts"
+### Community 400 - "image-input-node.ts"
 
 Cohesion: 0.09
 Nodes (17): getFileExtension(), IMAGE_ACCEPT, IMAGE_EXTENSIONS, IMAGE_FORMATS_LABEL, isValidImageFile(), preprocessImageFile(), convertImagesToPdfFile(), EmbeddableImage (+9 more)
+
+### Community 401 - "wrong-file.ts"
+
+Cohesion: 0.33
+Nodes (11): closeDialog(), currentSlug(), Handoff, offer(), onChange(), onDrop(), openDb(), receive() (+3 more)
+
+### Community 403 - "tools.ts"
+
+Cohesion: 0.27
+Nodes (4): baseCategories, categories, ToolEntry, ToolCategory
+
+### Community 405 - "tool-search.test.ts"
+
+Cohesion: 0.36
+Nodes (8): everyWordStarts(), norm(), rankTools(), searchRank(), wordsOf(), search(), seen, TOOLS
 
 ### Community 406 - "cleanTitle"
 
 Cohesion: 0.67
 Nodes (3): cleanImportedTree(), cleanTitle(), parseCSV()
 
-### Community 409 - "ChunkedStreamManager"
+### Community 407 - "kPt"
 
-Cohesion: 0.09
-Nodes (7): arrayBuffersToBytes(), ChunkedStreamManager, DefaultAppearanceEvaluator, ObjectLoader, OpenJPEG(), PDFWorkerStream, PDFWorkerStreamRangeReader
+Cohesion: 0.28
+Nodes (9): kPt(), xSt(), eq(), Mq(), Nz(), rq(), tq(), uq() (+1 more)
+
+### Community 433 - "getKeyword"
+
+Cohesion: 0.29
+Nodes (3): getKeyword(), OptionObject, Submit
+
+### Community 438 - "jspdf"
+
+Cohesion: 0.40
+Nodes (4): jspdf, jspdf, convertCsvToPdf(), CsvToPdfOptions
+
+### Community 442 - "update-partials.js"
+
+Cohesion: 0.40
+Nodes (4): **dirname, **filename, htmlFiles, pagesDir
 
 ## Ambiguous Edges - Review These
 
@@ -1891,7 +1982,7 @@ Nodes (7): arrayBuffersToBytes(), ChunkedStreamManager, DefaultAppearanceEvaluat
 
 - **1521 isolated node(s):** `ALLOWED_TSA_HOSTS`, `ALLOWED_ORIGINS`, `ALLOWED_ORIGINS`, `TESSERACT_LANG_DATA_VERSIONS`, `entrypoint.sh script` (+1516 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **127 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **206 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 

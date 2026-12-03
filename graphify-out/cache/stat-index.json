@@ -3303,9 +3303,9 @@
     "word_count": 581
   },
   "src/js/logic/sign-pdf-page.ts": {
-    "size": 14281,
-    "mtime_ns": 1796244445335519000,
-    "word_count": 1307
+    "size": 14227,
+    "mtime_ns": 1796273834311350700,
+    "word_count": 1304
   },
   "src/js/logic/split-pdf-page.ts": {
     "size": 22471,
@@ -5831,9 +5831,9 @@
     "word_count": 13
   },
   "src/js/utils/account-signatures.ts": {
-    "size": 9071,
-    "mtime_ns": 1796244445404119800,
-    "word_count": 1147
+    "size": 10004,
+    "mtime_ns": 1796273833698347900,
+    "word_count": 1261
   },
   "src/js/utils/editor-annotation-panel.ts": {
     "size": 4376,
@@ -5851,9 +5851,9 @@
     "word_count": 904
   },
   "src/tests/account-signatures.test.ts": {
-    "size": 6980,
-    "mtime_ns": 1796244445451164100,
-    "word_count": 797
+    "size": 7938,
+    "mtime_ns": 1796273834783503500,
+    "word_count": 877
   },
   "src/tests/csp-headers.test.ts": {
     "size": 6629,

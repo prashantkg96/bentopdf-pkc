@@ -930,8 +930,8 @@
     "semantic_hash": "9524fe9abfcd1189635508887d562ce2"
   },
   "src/js/logic/sign-pdf-page.ts": {
-    "mtime": 1796244445.335519,
-    "ast_hash": "ec6d67966642c5323785000cdd50b20a",
+    "mtime": 1796273834.3113506,
+    "ast_hash": "89d0b88216afe0b22a050f203e5e3075",
     "semantic_hash": ""
   },
   "src/js/logic/split-pdf-page.ts": {
@@ -4985,8 +4985,8 @@
     "semantic_hash": ""
   },
   "src/js/utils/account-signatures.ts": {
-    "mtime": 1796244445.4041197,
-    "ast_hash": "7df17470fb592134762c3fa7be259661",
+    "mtime": 1796273833.6983478,
+    "ast_hash": "042c3a0c0892bfa7548ad0f99275ce07",
     "semantic_hash": ""
   },
   "src/js/utils/editor-annotation-panel.ts": {
@@ -5005,8 +5005,8 @@
     "semantic_hash": ""
   },
   "src/tests/account-signatures.test.ts": {
-    "mtime": 1796244445.451164,
-    "ast_hash": "4e5cbca74cc4e311b1b561708f63955c",
+    "mtime": 1796273834.7835035,
+    "ast_hash": "3ec167462f2c118ee1542350915b3275",
     "semantic_hash": ""
   },
   "src/tests/csp-headers.test.ts": {
