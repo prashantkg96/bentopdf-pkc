@@ -235,8 +235,8 @@
     "semantic_hash": ""
   },
   "scripts/generate-sitemap.mjs": {
-    "mtime": 1788491497.9158292,
-    "ast_hash": "693b39af740f3743f8c96aca8f095f27",
+    "mtime": 1796403273.1024466,
+    "ast_hash": "d3763e60bc9ff3ca6ce207042e3934c0",
     "semantic_hash": ""
   },
   "scripts/include-docs-in-dist.js": {
@@ -260,8 +260,8 @@
     "semantic_hash": ""
   },
   "scripts/seo-audit.mjs": {
-    "mtime": 1788491497.9208934,
-    "ast_hash": "ab0b4669f692a8709f5b6f5f8a657530",
+    "mtime": 1796403273.1405659,
+    "ast_hash": "449836651ef3bec96a18db1fc8b23c15",
     "semantic_hash": ""
   },
   "scripts/update-partials.js": {
@@ -930,8 +930,8 @@
     "semantic_hash": "9524fe9abfcd1189635508887d562ce2"
   },
   "src/js/logic/sign-pdf-page.ts": {
-    "mtime": 1796273834.3113506,
-    "ast_hash": "89d0b88216afe0b22a050f203e5e3075",
+    "mtime": 1796403273.454897,
+    "ast_hash": "a4ec1ce0b2e9a8913d96027de5b77f6b",
     "semantic_hash": ""
   },
   "src/js/logic/split-pdf-page.ts": {
@@ -2225,8 +2225,8 @@
     "semantic_hash": "c731b9325b1145230d69e1794971afae"
   },
   "vite.config.ts": {
-    "mtime": 1788491498.0238917,
-    "ast_hash": "fb6d9359125013bf684629f2f933f18e",
+    "mtime": 1796403273.746425,
+    "ast_hash": "b68ef9656d46ca4e8b298e68dab00df8",
     "semantic_hash": ""
   },
   "vitest.config.ts": {
@@ -3980,8 +3980,8 @@
     "semantic_hash": ""
   },
   "FORK-LOG.md": {
-    "mtime": 1796246824.0924742,
-    "ast_hash": "f0dfbe4f339dc6bbbd2801418c271a09",
+    "mtime": 1796410497.6372652,
+    "ast_hash": "0b8d264333641468c2471a39ccad15db",
     "semantic_hash": ""
   },
   "docs/tools/duplex-collate.md": {
@@ -4810,7 +4810,7 @@
     "semantic_hash": ""
   },
   "src/js/config/tool-inputs.json": {
-    "mtime": 1792882412.8395863,
+    "mtime": 1796402499.642663,
     "ast_hash": "5b99ac2cd21a714ed9a9fa35694bf4fb",
     "semantic_hash": ""
   },
@@ -4985,8 +4985,8 @@
     "semantic_hash": ""
   },
   "src/js/utils/account-signatures.ts": {
-    "mtime": 1796273833.6983478,
-    "ast_hash": "042c3a0c0892bfa7548ad0f99275ce07",
+    "mtime": 1796403273.527551,
+    "ast_hash": "89a448b6f58a194edf0bf95d2357430a",
     "semantic_hash": ""
   },
   "src/js/utils/editor-annotation-panel.ts": {
@@ -5005,8 +5005,8 @@
     "semantic_hash": ""
   },
   "src/tests/account-signatures.test.ts": {
-    "mtime": 1796273834.7835035,
-    "ast_hash": "3ec167462f2c118ee1542350915b3275",
+    "mtime": 1796399989.3591375,
+    "ast_hash": "d6f8b28437bdeded6ae6465446d0221a",
     "semantic_hash": ""
   },
   "src/tests/csp-headers.test.ts": {
@@ -5037,6 +5037,26 @@
   "src/tests/top-bar-hover-text.test.ts": {
     "mtime": 1796246045.1951454,
     "ast_hash": "4467a30badf2b579b3a0be101869bd97",
+    "semantic_hash": ""
+  },
+  "src/js/logic/my-signatures-page.ts": {
+    "mtime": 1796403273.374053,
+    "ast_hash": "373f003d51be78e43a062412419eb1db",
+    "semantic_hash": ""
+  },
+  "src/js/utils/signature-drawing.ts": {
+    "mtime": 1796403273.57119,
+    "ast_hash": "7fb88ef7e92a4ae0a3b0b6dae56453c1",
+    "semantic_hash": ""
+  },
+  "src/tests/my-signatures-page.test.ts": {
+    "mtime": 1796403273.6581733,
+    "ast_hash": "028a47e9de5cd7c319180a704654d496",
+    "semantic_hash": ""
+  },
+  "src/pages/my-signatures.html": {
+    "mtime": 1796403245.6293418,
+    "ast_hash": "ddee9ee678d24437fe5b56c668012542",
     "semantic_hash": ""
   }
 }
