@@ -18,18 +18,20 @@ import {
 import type { SignState, PDFViewerWindow } from '@/types';
 import {
   AccountSignatureStorage,
-  fetchAccount,
+  fetchSiteState,
   keepLimitMessage,
   quotaNote,
   withFallback,
   type Account,
   type QuotaState,
   type SignatureStorageLike,
+  type SiteState,
 } from '../utils/account-signatures.js';
 
 // Looked up once, as the page loads, so it is ready by the time a PDF is
 // picked: the viewer asks for its signature storage once, while it starts.
-const accountReady: Promise<Account | null> = fetchAccount();
+// Also says whether the site has saved signatures switched off (the dev site).
+const siteReady: Promise<SiteState> = fetchSiteState();
 
 declare global {
   interface Window {
@@ -42,11 +44,15 @@ declare global {
   }
 }
 
-function showSignatureNote(account: Account | null, q: QuotaState | null) {
+function showSignatureNote(
+  account: Account | null,
+  q: QuotaState | null,
+  signaturesOff = false
+) {
   const note = document.getElementById('saved-signatures-note');
   if (!note) return;
-  note.textContent = quotaNote(account, q);
-  if (!account) {
+  note.textContent = quotaNote(account, q, signaturesOff);
+  if (!account && !signaturesOff) {
     const link = document.createElement('a');
     const next = window.location.pathname + window.location.search;
     link.href = `/login?next=${encodeURIComponent(next)}`;
@@ -70,10 +76,12 @@ function showLimitInViewer(iframe: HTMLIFrameElement, q: QuotaState) {
  */
 function installSignatureStorage(
   account: Account | null,
-  iframe: HTMLIFrameElement
+  iframe: HTMLIFrameElement,
+  signaturesOff = false
 ) {
   window.pkcCreateSignatureStorage = (_bus, _signal, browserStorage) => {
-    if (!account) return browserStorage;
+    // Signed out, or switched off on this site (dev): pdf.js's browser storage.
+    if (!account || signaturesOff) return browserStorage;
     const onChange = (q: QuotaState) => {
       showSignatureNote(account, q);
       showLimitInViewer(iframe, q);
@@ -286,9 +294,9 @@ async function setupSignTool() {
     window.location.origin
   );
   const query = new URLSearchParams({ file: signState.blobUrl });
-  const account = await accountReady;
-  installSignatureStorage(account, iframe);
-  showSignatureNote(account, null);
+  const { account, signaturesOff } = await siteReady;
+  installSignatureStorage(account, iframe, signaturesOff);
+  showSignatureNote(account, null, signaturesOff);
   iframe.src = `${viewerUrl.toString()}?${query.toString()}`;
 
   iframe.onload = () => {

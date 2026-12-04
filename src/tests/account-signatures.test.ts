@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import {
   AccountSignatureStorage,
   fetchAccount,
+  fetchSiteState,
+  SIGNATURES_OFF_NOTE,
   quotaNote,
   limitMessage,
   keepLimitMessage,
@@ -62,6 +64,47 @@ const account = { name: 'Ada', email: 'ada@example.test', csrf: 'tok' };
 const sig = (d: string): StoredSignature => ({
   description: d,
   signatureData: DATA,
+});
+
+describe('saved signatures switched off on the site (dev)', () => {
+  const me = (body: unknown) => async () =>
+    new Response(JSON.stringify(body), { status: 200 });
+
+  it('reads pdfSignaturesOff from /api/me, signed out and signed in', async () => {
+    expect(
+      await fetchSiteState(me({ user: null, pdfSignaturesOff: true }))
+    ).toEqual({
+      account: null,
+      signaturesOff: true,
+    });
+    const inState = await fetchSiteState(
+      me({
+        user: { name: 'Ada', email: 'a@x.test' },
+        csrf: 't',
+        pdfSignaturesOff: true,
+      })
+    );
+    expect(inState.signaturesOff).toBe(true);
+    expect(inState.account?.name).toBe('Ada');
+  });
+
+  it('is on when /api/me says nothing (production), or fails', async () => {
+    expect((await fetchSiteState(me({ user: null }))).signaturesOff).toBe(
+      false
+    );
+    expect(
+      (await fetchSiteState(async () => Promise.reject(new Error('offline'))))
+        .signaturesOff
+    ).toBe(false);
+  });
+
+  it('the note says so, signed in or out, and nothing about signing in', () => {
+    expect(quotaNote(null, null, true)).toBe(SIGNATURES_OFF_NOTE);
+    expect(quotaNote(account, { used: 1, limit: 2 }, true)).toBe(
+      SIGNATURES_OFF_NOTE
+    );
+    expect(SIGNATURES_OFF_NOTE).toMatch(/turned off on the dev site/);
+  });
 });
 
 describe('saved signatures on the account', () => {

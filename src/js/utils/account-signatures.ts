@@ -41,26 +41,53 @@ type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 export const SIGNATURES_URL = '/api/pdf/signatures';
 const ME_URL = '/api/me';
 
-/** The signed-in account, or null when signed out or the lookup fails. */
-export async function fetchAccount(
+/**
+ * The line shown where saved signatures are switched off: the main site's dev
+ * Worker says so on /api/me (`pdfSignaturesOff`), and its API refuses too.
+ */
+export const SIGNATURES_OFF_NOTE =
+  'Saved signatures are turned off on the dev site. Signatures you save stay in this browser only.';
+
+export interface SiteState {
+  /** The signed-in account, or null when signed out or the lookup fails. */
+  account: Account | null;
+  /** True where the site has switched account signatures off (dev). */
+  signaturesOff: boolean;
+}
+
+/** One /api/me read: who is signed in, and whether saved signatures are on. */
+export async function fetchSiteState(
   fetchImpl: FetchLike = fetch
-): Promise<Account | null> {
+): Promise<SiteState> {
   try {
     const res = await fetchImpl(ME_URL, {
       credentials: 'same-origin',
       headers: { Accept: 'application/json' },
     });
-    if (!res.ok) return null;
+    if (!res.ok) return { account: null, signaturesOff: false };
     const me = await res.json();
-    if (!me || !me.user || typeof me.csrf !== 'string') return null;
+    const signaturesOff = !!(me && me.pdfSignaturesOff === true);
+    if (!me || !me.user || typeof me.csrf !== 'string') {
+      return { account: null, signaturesOff };
+    }
     return {
-      name: String(me.user.name || me.user.email || 'your account'),
-      email: String(me.user.email || ''),
-      csrf: me.csrf,
+      account: {
+        name: String(me.user.name || me.user.email || 'your account'),
+        email: String(me.user.email || ''),
+        csrf: me.csrf,
+      },
+      signaturesOff,
     };
   } catch {
-    return null;
+    return { account: null, signaturesOff: false };
   }
+}
+
+/** The signed-in account, or null when signed out or the lookup fails. */
+export async function fetchAccount(
+  fetchImpl: FetchLike = fetch
+): Promise<Account | null> {
+  return (await fetchSiteState(fetchImpl)).account;
 }
 
 export interface QuotaState {
@@ -280,8 +307,10 @@ export function keepLimitMessage(el: Element, limit: number): void {
 /** The status line under the viewer. */
 export function quotaNote(
   account: Account | null,
-  q: QuotaState | null
+  q: QuotaState | null,
+  signaturesOff = false
 ): string {
+  if (signaturesOff) return SIGNATURES_OFF_NOTE;
   if (!account) {
     return 'Sign in to keep up to 2 signatures on your account and use them on any device. Signed out, saved signatures stay in this browser only.';
   }
