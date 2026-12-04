@@ -53,6 +53,8 @@ opening a PDF. Plan: `docs/PLAN-2026-12-my-signatures.md` in the PKC_In repo.
   `account-signatures.test.ts`. Checked in Chromium at 360 px and 1280 px with the
   real pdf.js: a drawing, a finger drawing, typed text and a picture all stored and
   decoded by the viewer's `decompressSignature`.
+- **Deployed 2026-12-05** (`deploy.py pdf-tools`, version `ed23b76a`), with `e9a9b394`;
+  the main site's menu link and update call went to production the same hour.
 
 ---
 
