@@ -1078,6 +1078,38 @@ input[type='number']::-webkit-outer-spin-button {
   background-color: #fff;
 }
 
+/* PKC: My signatures. Signatures are dark ink on the white paper above, in
+   every theme, as pdf.js draws them; the typed one in the viewer's own script
+   faces (#addSignatureTypeInput in public/pdfjs-viewer/viewer.css). */
+.pkc-sig-ink {
+  color: #1d1d1f;
+}
+.pkc-sig-ink .pkc-signature-svg {
+  width: 100%;
+  height: 100%;
+}
+.pkc-sig-hint {
+  color: #8a8a8e;
+}
+.pkc-sig-typed {
+  font-family:
+    'Brush script', 'Apple Chancery', 'Segoe script', 'Freestyle Script',
+    'Palace Script MT', 'Brush Script MT', TK, cursive, serif;
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 400;
+  border: none;
+}
+.pkc-sig-typed::placeholder {
+  color: #8a8a8e;
+  font-family: inherit;
+}
+.sig-tab-on {
+  border-color: #818cf8;
+  color: #fff;
+  background-color: rgb(99 102 241 / 0.25);
+}
+
 /* PKC: page content shell — same width as the top-pill nav (and the main site's
    .shell on /sir/jharkhand) so tool content lines up edge-to-edge with the pill
    instead of using Tailwind's `container` (index) or bleeding full-width (tool

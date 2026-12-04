@@ -191,9 +191,34 @@ export class AccountSignatureStorage implements SignatureStorageLike {
     return res;
   }
 
+  /** The limit the server gave with the last list (null = no limit). */
+  get quota(): QuotaState {
+    return { used: this.signatures?.size ?? 0, limit: this.limit };
+  }
+
+  /** Forget the cached list, so the next read asks the server again. */
+  async reload(): Promise<Map<string, StoredSignature>> {
+    this.signatures = null;
+    return this.getAll();
+  }
+
   async create(data: StoredSignature): Promise<string | null> {
+    const r = await this.save(data);
+    return r.ok ? r.id : null;
+  }
+
+  async delete(uuid: string): Promise<boolean> {
     const map = await this.getAll();
-    if (await this.isFull()) return null;
+    if (!map.has(uuid)) return false;
+    return (await this.remove(uuid)).ok;
+  }
+
+  /** Save a new signature, saying why when it cannot be (the My signatures page). */
+  async save(data: StoredSignature): Promise<WriteResult & { id?: string }> {
+    const map = await this.getAll();
+    if (await this.isFull()) {
+      return { ok: false, error: fullMessage(this.quota) };
+    }
     const res = await this.write(SIGNATURES_URL, {
       description: data.description,
       signatureData: data.signatureData,
@@ -202,25 +227,64 @@ export class AccountSignatureStorage implements SignatureStorageLike {
       // Another tab or device filled the quota meanwhile: take the server's view.
       this.signatures = null;
       await this.getAll().catch((): void => undefined);
-      return null;
+      return { ok: false, error: fullMessage(this.quota) };
     }
     if (!res.ok) {
       console.warn('[signatures] could not save to the account:', res.status);
-      return null;
+      return { ok: false, error: await failureMessage(res) };
     }
     const saved = (await res.json())?.signature;
-    if (!saved || typeof saved.id !== 'string') return null;
+    if (!saved || typeof saved.id !== 'string') {
+      return { ok: false, error: await failureMessage(res) };
+    }
     map.set(saved.id, {
       description: String(saved.description ?? data.description),
       signatureData: data.signatureData,
     });
     this.notify();
-    return saved.id;
+    return { ok: true, id: saved.id };
   }
 
-  async delete(uuid: string): Promise<boolean> {
+  /** Rename a signature, replace its drawing, or both. */
+  async update(
+    uuid: string,
+    patch: Partial<StoredSignature>
+  ): Promise<WriteResult> {
     const map = await this.getAll();
-    if (!map.has(uuid)) return false;
+    const res = await this.write(
+      `${SIGNATURES_URL}/${encodeURIComponent(uuid)}`,
+      patch
+    );
+    if (res.status === 404) {
+      // Deleted on another device meanwhile.
+      map.delete(uuid);
+      this.notify();
+      return {
+        ok: false,
+        error: 'That signature was deleted, perhaps on another device.',
+      };
+    }
+    if (!res.ok) return { ok: false, error: await failureMessage(res) };
+    const saved = (await res.json())?.signature;
+    const before = map.get(uuid);
+    map.set(uuid, {
+      description: String(
+        saved?.description ?? patch.description ?? before?.description ?? ''
+      ),
+      signatureData: String(
+        saved?.signatureData ??
+          patch.signatureData ??
+          before?.signatureData ??
+          ''
+      ),
+    });
+    this.notify();
+    return { ok: true };
+  }
+
+  /** Delete one. Already gone (404) counts as done. */
+  async remove(uuid: string): Promise<WriteResult> {
+    const map = await this.getAll();
     const res = await this.write(
       `${SIGNATURES_URL}/${encodeURIComponent(uuid)}/delete`
     );
@@ -230,12 +294,42 @@ export class AccountSignatureStorage implements SignatureStorageLike {
         '[signatures] could not delete from the account:',
         res.status
       );
-      return false;
+      return { ok: false, error: await failureMessage(res) };
     }
     map.delete(uuid);
     this.notify();
-    return true;
+    return { ok: true };
   }
+}
+
+/** `error` is set, in words for the person, whenever `ok` is false. */
+export interface WriteResult {
+  ok: boolean;
+  error?: string;
+}
+
+function fullMessage(q: QuotaState): string {
+  return q.limit === null
+    ? 'Could not save that signature. Try again.'
+    : `You've saved ${q.used} of ${q.limit} signatures. Delete one to save another.`;
+}
+
+/** What to tell the person when a write fails: the server's words where it gave some. */
+export async function failureMessage(res: Response): Promise<string> {
+  if (res.status === 401) {
+    return 'Your sign-in has ended. Sign in again, then try once more.';
+  }
+  if (res.status === 429) {
+    return 'Too many changes at once. Wait a minute and try again.';
+  }
+  const body = await res
+    .clone()
+    .json()
+    .catch((): null => null);
+  if (body && typeof body.error === 'string' && body.error.length < 200) {
+    return body.error;
+  }
+  return 'Could not reach your account just now. Try again in a moment.';
 }
 
 /**

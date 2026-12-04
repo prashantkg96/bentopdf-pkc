@@ -14,7 +14,8 @@ const SITE_URL = (
 // sitemap URLs MUST carry that prefix to match the pages' canonical tags —
 // otherwise every entry points at a root path (e.g. /merge-pdf) that 404s.
 const BASE_PATH = (process.env.BASE_URL || '/').replace(/\/+$/, ''); // '' or '/toolkits/pdf-tools'
-const EXCLUDED_PAGES = new Set(['404', 'wasm-settings']);
+// PKC: my-signatures is an account page (noindex), like wasm-settings.
+const EXCLUDED_PAGES = new Set(['404', 'wasm-settings', 'my-signatures']);
 
 const languages = fs.readdirSync(LOCALES_DIR).filter((file) => {
   return fs.statSync(path.join(LOCALES_DIR, file)).isDirectory();

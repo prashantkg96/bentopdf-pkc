@@ -60,6 +60,14 @@ function showSignatureNote(
     link.textContent = 'Sign in';
     note.append(' ', link);
   }
+  if (account && !signaturesOff) {
+    // PKC: rename, replace or delete them without opening a PDF.
+    const link = document.createElement('a');
+    link.href = 'my-signatures';
+    link.className = 'text-indigo-400 hover:text-indigo-300 underline ml-1';
+    link.textContent = 'Manage saved signatures';
+    note.append(' ', link);
+  }
   note.classList.remove('hidden');
 }
 

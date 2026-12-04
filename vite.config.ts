@@ -601,6 +601,8 @@ export default defineConfig(() => {
           'edit-pdf-text': resolve(__dirname, 'src/pages/edit-pdf-text.html'),
           'jpg-to-pdf': resolve(__dirname, 'src/pages/jpg-to-pdf.html'),
           'sign-pdf': resolve(__dirname, 'src/pages/sign-pdf.html'),
+          // PKC: saved signatures on the account, from the profile menu.
+          'my-signatures': resolve(__dirname, 'src/pages/my-signatures.html'),
           'crop-pdf': resolve(__dirname, 'src/pages/crop-pdf.html'),
           'extract-pages': resolve(__dirname, 'src/pages/extract-pages.html'),
           'delete-pages': resolve(__dirname, 'src/pages/delete-pages.html'),

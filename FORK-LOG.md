@@ -29,6 +29,33 @@ git log --format='%h %ad %s' --date=short <last-synced-sha>..upstream/main \
 
 ---
 
+## 2026-12-04 — My signatures (PKC only, nothing from upstream)
+
+A page at `/toolkits/pdf-tools/my-signatures`, reached from the main site's profile
+menu, to add, rename, replace and delete the signatures saved to the account, without
+opening a PDF. Plan: `docs/PLAN-2026-12-my-signatures.md` in the PKC_In repo.
+
+- `src/pages/my-signatures.html`, `src/js/logic/my-signatures-page.ts`: the page.
+  Draw, type or upload a picture, as in Sign PDF's dialog. `noindex`: an account page.
+- `src/js/utils/signature-drawing.ts`: makes signatures with pdf.js's own
+  `SignatureExtractor`, loaded at run time from **`public/pdfjs-viewer/pdf.mjs`**
+  (the viewer's 5.4.296), not npm `pdfjs-dist` (5.5.207). The two encode
+  identically, but 5.5.207's base64 needs `Uint8Array.toBase64`, which older
+  browsers lack. **When the viewer's pdf.js is upgraded, re-check
+  `SignatureExtractor` there**: its compressed format is what the account stores.
+- `account-signatures.ts`: `save`, `update` and `remove` say why a write failed;
+  `update` uses the main site's `POST /api/pdf/signatures/<id>` (rename and/or
+  replace, not counted against the limit). `fetchSiteState` reads `/api/me`'s
+  `pdfSignaturesOff`: on the main site's dev Worker saved signatures are off, and
+  Sign PDF keeps them in the browser with a line saying so.
+- Sign PDF links "Manage saved signatures" for a signed-in visitor.
+- Tests: `src/tests/my-signatures-page.test.ts` (the page against a stand-in API),
+  `account-signatures.test.ts`. Checked in Chromium at 360 px and 1280 px with the
+  real pdf.js: a drawing, a finger drawing, typed text and a picture all stored and
+  decoded by the viewer's `decompressSignature`.
+
+---
+
 ## 2026-12-03 — Upstream sync: 2026-09-03 → 2026-11-19 (upstream v2.8.12, `f1d685bc`)
 
 Branch: `upstream-sync-2026-12`, commits "Upstream sync 3a" to "3f". **Next survey
