@@ -32,6 +32,34 @@ export const DOCS_INLINE_SCRIPT_HASHES = [
   'sha256-La1r0VSk0Po4KFI0duEKhmPu+u0I416JW3oONqtdf4M=',
 ];
 
+// PKC: SHA-256 of every EXECUTABLE inline <script> that survives the build into
+// dist/ (classic inline scripts in src/pages/*.html, and the passthrough pdf.js
+// viewer HTML under public/). Listing them lets script-src drop 'unsafe-inline',
+// which on a site that handles bank statements is CSP's main XSS backstop. Inline
+// <script type="module"> under src/pages is bundled by Vite into /assets/*.js
+// ('self'), so it needs no hash; <script type="application/ld+json"> is a data
+// block script-src does not govern. Regenerate after touching any inline script
+// or upgrading the bundled viewers: `node scripts/pkc/list-inline-script-hashes.mjs`
+// (run a build first; it scans dist/ and flags any hash missing from this list).
+// src/tests/csp-headers.test.ts fails if a committed inline script is not listed.
+export const APP_INLINE_SCRIPT_HASHES = [
+  // Before-paint theme/glass boot — every tool and content page.
+  'sha256-n2A13V5ky/z4I3uDe+1krrzy9wu9/0sSpYs8utsPcQE=',
+  // Home page (simple-index.html, shipped as index.html): its own
+  // before-paint theme/glass boot, which differs from the shared one above.
+  'sha256-zOaDjLt9C6A+wnNCReb799zyZj7cN8kWqgu4Gi1XmIU=',
+  // Home page (simple-index.html -> index.html): the top-pills CSS/JS loader.
+  'sha256-D+3lsrkXR4TpuxDAkhPbK2HsPTeefCNHFg1fkFAOfPs=',
+  // pdf-multi-tool: the top-pill nav loader guard.
+  'sha256-oDVo5flmexIzgQTK/HopiMG6IClQDWL03Xlzo5C6llQ=',
+  // Bundled pdf.js annotation viewer (public/pdfjs-annotation-viewer/web/viewer.html).
+  'sha256-Jim9P2dhhTCvyOxzr9DcPNayxTW9ZYr1t4ngKQVh1LI=',
+  // Bundled pdf.js form viewer (public/pdfjs-viewer/form-viewer.html, type=module).
+  'sha256-+/Xb3W79Si74FiijrMX4xRz6eRuxeIp9MYrfC3OxDjo=',
+  // Bundled pdf.js sign viewer (public/pdfjs-viewer/sign-viewer.html, type=module).
+  'sha256-tt5AKD508rKwlkfB8XLmxXddAVrJA0aexFGviLaOXJo=',
+];
+
 // jsDelivr serves every npm package and GitHub repo, so allowing its origin
 // allows anyone's script. Allow only the version-pinned directory instead.
 function toScriptSource(url) {
@@ -136,7 +164,7 @@ export function buildSecurityHeaders(env = process.env) {
 
   const directives = [
     `default-src 'self'`,
-    `script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: ${scriptSources.join(' ')}`.trim(),
+    `script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: ${APP_INLINE_SCRIPT_HASHES.map((hash) => `'${hash}'`).join(' ')} ${scriptSources.join(' ')}`.trim(),
     `worker-src 'self' blob:`,
     `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
     `img-src 'self' data: blob: https:`,

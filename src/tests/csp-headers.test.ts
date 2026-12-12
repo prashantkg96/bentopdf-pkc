@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
+import { createHash } from 'node:crypto';
 import {
   buildSecurityHeaders,
   DOCS_INLINE_SCRIPT_HASHES,
+  APP_INLINE_SCRIPT_HASHES,
 } from '../../scripts/generate-security-headers.mjs';
 import { WasmProvider } from '../js/utils/wasm-provider';
 
@@ -171,5 +173,133 @@ describe('deployment configs match the generator', () => {
     }
     // The H2 audit point: no public CDN that serves anyone's code.
     expect(policy).not.toContain('cdn.jsdelivr.net');
+  });
+});
+
+// PKC: script-src drops 'unsafe-inline' and lists the hash of every executable
+// inline script instead (APP_INLINE_SCRIPT_HASHES). These tests fail if the
+// deployed header or the generator still allows inline, or if a committed page
+// grows an inline script whose hash nobody added — which would be blocked at
+// runtime once 'unsafe-inline' is gone.
+const JS_SCRIPT_TYPES = new Set([
+  '',
+  'text/javascript',
+  'application/javascript',
+  'module',
+]);
+
+function execInlineHashes(
+  html: string,
+  { bundleModules }: { bundleModules: boolean }
+): string[] {
+  const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  const out: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html))) {
+    const attrs = m[1];
+    const body = m[2];
+    if (/\bsrc\s*=/i.test(attrs)) continue; // external: covered by 'self'/origins
+    const type = (attrs.match(/type\s*=\s*"([^"]*)"/i)?.[1] ?? '')
+      .trim()
+      .toLowerCase();
+    if (!JS_SCRIPT_TYPES.has(type)) continue; // e.g. application/ld+json data block
+    if (bundleModules && type === 'module') continue; // Vite bundles these into /assets
+    out.push(
+      'sha256-' + createHash('sha256').update(body, 'utf8').digest('base64')
+    );
+  }
+  return out;
+}
+
+function htmlFilesUnder(dir: string): string[] {
+  const abs = path.join(ROOT, dir);
+  if (!fs.existsSync(abs)) return [];
+  return (fs.readdirSync(abs, { recursive: true }) as string[])
+    .filter((f) => typeof f === 'string' && f.endsWith('.html'))
+    .map((f) => path.join(dir, f));
+}
+
+// Top-level *.html (privacy.html, about.html, the tool landing pages, …) are
+// Vite inputs too: classic inline scripts survive into dist, module scripts are
+// bundled into /assets. Non-recursive, so dist/ and node_modules/ are not swept.
+function rootHtmlFiles(): string[] {
+  return fs
+    .readdirSync(ROOT, { withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.endsWith('.html'))
+    .map((e) => e.name);
+}
+
+describe('app inline-script hashes (script-src without unsafe-inline)', () => {
+  const headersScriptSrc = (() => {
+    const policy = read('public/_headers')
+      .split('\n')
+      .find((line) => line.trim().startsWith('Content-Security-Policy:'))!
+      .replace(/^\s*Content-Security-Policy:\s*/, '');
+    return directive(policy, 'script-src');
+  })();
+  const generatedScriptSrc = directive(defaults.csp, 'script-src');
+
+  it('public/_headers script-src drops unsafe-inline and lists every app hash', () => {
+    expect(headersScriptSrc).not.toContain("'unsafe-inline'");
+    for (const hash of APP_INLINE_SCRIPT_HASHES) {
+      expect(headersScriptSrc, hash).toContain(`'${hash}'`);
+    }
+  });
+
+  it('the generated app CSP agrees: no unsafe-inline, every app hash', () => {
+    expect(generatedScriptSrc).not.toContain("'unsafe-inline'");
+    for (const hash of APP_INLINE_SCRIPT_HASHES) {
+      expect(generatedScriptSrc, hash).toContain(`'${hash}'`);
+    }
+  });
+
+  it('every committed inline script that ships is covered by a listed hash', () => {
+    const known = new Set(APP_INLINE_SCRIPT_HASHES);
+    const seen = new Set<string>();
+    // src/pages/*.html: classic inline scripts survive into dist; a
+    // <script type="module"> there is bundled by Vite into /assets (= 'self').
+    for (const file of htmlFilesUnder('src/pages')) {
+      for (const hash of execInlineHashes(read(file), {
+        bundleModules: true,
+      })) {
+        seen.add(hash);
+        expect(
+          known.has(hash),
+          `${file}: inline script ${hash} is not in APP_INLINE_SCRIPT_HASHES`
+        ).toBe(true);
+      }
+    }
+    // public/*.html is served verbatim, so its module scripts stay inline too.
+    for (const file of htmlFilesUnder('public')) {
+      for (const hash of execInlineHashes(read(file), {
+        bundleModules: false,
+      })) {
+        seen.add(hash);
+        expect(
+          known.has(hash),
+          `${file}: inline script ${hash} is not in APP_INLINE_SCRIPT_HASHES`
+        ).toBe(true);
+      }
+    }
+    // Top-level pages (privacy.html, about.html, the tool pages, …) carry the
+    // shared theme-boot classic script; Vite keeps it inline in dist.
+    for (const file of rootHtmlFiles()) {
+      for (const hash of execInlineHashes(read(file), {
+        bundleModules: true,
+      })) {
+        seen.add(hash);
+        expect(
+          known.has(hash),
+          `${file}: inline script ${hash} is not in APP_INLINE_SCRIPT_HASHES`
+        ).toBe(true);
+      }
+    }
+    // No stale entries: every listed hash is used by some committed file.
+    for (const hash of APP_INLINE_SCRIPT_HASHES) {
+      expect(
+        seen.has(hash),
+        `${hash} is listed but no committed inline script uses it`
+      ).toBe(true);
+    }
   });
 });
