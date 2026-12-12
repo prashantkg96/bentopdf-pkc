@@ -9,7 +9,7 @@ Nothing here is merged; it is staged for Prashant's review in a draft PR.
 A review "council" of three read-only sub-agents swept the repo in parallel
 (security + dependencies + file-handling; UI/UX; PDF/crypto correctness). Their
 findings were cross-checked against the actual source before anything was written
-here or changed. The repo is a mature, well-tested fork (1055 tests, CodeQL,
+here or changed. The repo is a mature, well-tested fork (1174 tests, CodeQL,
 eslint-security, npm-audit gates, a CSP generator), so most of the value is in a
 small number of real issues, not a long list.
 
@@ -45,19 +45,24 @@ Scope was **bentopdf-pkc only**. The website OSINT section (Prashant's clarifica
 
 file already contains; no network, nothing that tracks or de-anonymises a person)
 
-3. **Deep Metadata** (`deep-metadata`) — a forensic superset of View Metadata:
-   PDF version, linearized flag, object/revision counts, the trailer `/ID` pair,
-   encryption dictionary decoded (algorithm + permission bits in plain words),
-   JavaScript / OpenAction / additional-action presence, embedded files, digital
-   signatures, AcroForm/XFA, and the producer/creator software fingerprint.
-   Pure analyzer: `src/js/utils/pdf-forensics.ts`.
+3. **Deep Metadata** (`deep-metadata`) — a forensic superset of View Metadata, read
+   from the raw bytes (not pdf.js): PDF version, linearized flag, whether the file is
+   encrypted, saved-revision and incremental-update counts, the trailer `/ID` pair
+   with a "changed since creation" check, structure counts (indirect objects, streams,
+   cross-reference streams, object streams), AcroForm/XFA and signature byte-ranges,
+   and a presence check for active content (JavaScript, OpenAction/`/AA`, Launch and
+   URI actions, embedded files). It surfaces a severity-ranked "Notable findings" list
+   (e.g. "Modified after creation", "Contains JavaScript", "Launch action") above the
+   detail. Pure analyzer: `src/js/utils/pdf-forensics.ts`. (A few counts are heuristic
+   byte-marker scans — the point is to flag "look here", not to be a full parser; the
+   code and the UI say so.)
 
 4. **Recover Revisions** (`recover-revisions`) — PDFs saved with incremental updates
    retain every earlier revision's bytes before each `%%EOF`. This counts the
    revisions and lets the user download any earlier one (truncate-at-EOF). This is
    the classic reason a "redacted" PDF leaks: the original text is still in an earlier
-   revision. Also flags when later revisions changed the page tree. Pure analyzer:
-   `src/js/utils/pdf-revisions.ts`.
+   revision. (Deep Metadata's "Modified after creation" flag points here.) Pure
+   analyzer: `src/js/utils/pdf-revisions.ts`.
 
 5. **Image EXIF & GPS** (`image-exif`) — drop a JPEG/TIFF/PNG and see its EXIF,
    including camera, timestamps and GPS coordinates (with a plain, click-only map
@@ -211,6 +216,13 @@ add a host allowlist, make rate-limiting mandatory.
 
 ## Handoff / resume notes
 
+- **Validated this session (2026-12-12):** `tsc --noEmit` clean, full `npm run test`
+  green (1174 passed, 2 skipped — includes the 3 new analyzer test files and the
+  updated `qpdf-permissions` test), and a full `npm run build` (vite + i18n + sitemap
+  - security-headers + offline-manifest + **SEO audit, 136 HTML files passed**) with
+    the three new pages present. The one install caveat: the pinned `xlsx` dep is served
+    from `cdn.sheetjs.com`, which this environment blocks; `npm ci` must run where that
+    host is reachable (it is unrelated to these changes).
 - Build the suite with both builds (developer + Play): `npm run test` (and
   typecheck via `tsc`). The three new pages copy the `view-metadata.html` template
   so they satisfy the page-scanning tests (theme-palette, nav-clearance,
