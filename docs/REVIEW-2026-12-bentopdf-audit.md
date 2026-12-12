@@ -1,0 +1,227 @@
+# PKC PDF Tools — security / UI / PDF review + forensics features (2026-12-12)
+
+Branch: `claude/bentopdf-review-k31j2q`. This is both the **recommendations report**
+and the **handoff/plan note** so another model can resume if this session stops.
+Nothing here is merged; it is staged for Prashant's review in a draft PR.
+
+## How this was produced
+
+A review "council" of three read-only sub-agents swept the repo in parallel
+(security + dependencies + file-handling; UI/UX; PDF/crypto correctness). Their
+findings were cross-checked against the actual source before anything was written
+here or changed. The repo is a mature, well-tested fork (1055 tests, CodeQL,
+eslint-security, npm-audit gates, a CSP generator), so most of the value is in a
+small number of real issues, not a long list.
+
+Scope was **bentopdf-pkc only**. The website OSINT section (Prashant's clarification,
+2026-12-12) lives in the `pkc_in` repo and is a different thread's job.
+
+---
+
+## PART A — What was BUILT on this branch (for review, not merged)
+
+### Safe fixes
+
+1. **Change Permissions — qpdf flag mapping corrected.**
+   - `--modify=none` (a coarse qpdf shorthand that turns OFF annotate/form/assemble/
+     modify-other all at once) was emitted whenever "Allow Modifying" was unchecked,
+     _before_ the granular flags. Result: unchecking "Allow Modifying" silently
+     disabled Annotating / Filling Forms / Document Assembly even when those boxes
+     were left checked. Fixed: "Allow Modifying" now maps to `--modify-other=n` only,
+     so each checkbox controls its own permission bit.
+   - "Allow Copying Text" and "Allow Page Extraction" both mapped to the same qpdf
+     `--extract` bit (the PDF spec has no separate page-extraction permission). The
+     two could contradict each other. Fixed: merged into one control,
+     "Allow Copying & Extraction"; the dead duplicate checkbox was removed.
+   - The permission-flag building is now a pure, unit-tested function:
+     `src/js/utils/qpdf-permissions.ts` (`buildPermissionFlags`), tested in
+     `src/tests/qpdf-permissions.test.ts`.
+
+2. **Decrypt PDF — no raw engine error leaked to the user.** The generic failure
+   alert interpolated the raw WASM engine error string; it now shows a friendly
+   message and keeps the detail in the console. (`decrypt-pdf-page.ts`.)
+
+### Forensics features (all strictly client-side, read-only — they only read what a
+
+file already contains; no network, nothing that tracks or de-anonymises a person)
+
+3. **Deep Metadata** (`deep-metadata`) — a forensic superset of View Metadata:
+   PDF version, linearized flag, object/revision counts, the trailer `/ID` pair,
+   encryption dictionary decoded (algorithm + permission bits in plain words),
+   JavaScript / OpenAction / additional-action presence, embedded files, digital
+   signatures, AcroForm/XFA, and the producer/creator software fingerprint.
+   Pure analyzer: `src/js/utils/pdf-forensics.ts`.
+
+4. **Recover Revisions** (`recover-revisions`) — PDFs saved with incremental updates
+   retain every earlier revision's bytes before each `%%EOF`. This counts the
+   revisions and lets the user download any earlier one (truncate-at-EOF). This is
+   the classic reason a "redacted" PDF leaks: the original text is still in an earlier
+   revision. Also flags when later revisions changed the page tree. Pure analyzer:
+   `src/js/utils/pdf-revisions.ts`.
+
+5. **Image EXIF & GPS** (`image-exif`) — drop a JPEG/TIFF/PNG and see its EXIF,
+   including camera, timestamps and GPS coordinates (with a plain, click-only map
+   link — no automatic network call). Useful before publishing an image. Pure
+   parser: `src/js/utils/image-exif.ts`.
+
+Each tool: page in `src/pages/<slug>.html`, logic in `src/js/logic/<slug>-page.ts`,
+a vite rollup input, a `config/tools.ts` entry under a new "Inspect & Forensics"
+category, and a unit test for its pure analyzer.
+
+---
+
+## PART B — Recommendations for Prashant to decide on (NOT changed)
+
+Priorities: **P1 = do before/around the Play-store + compliance push; P2 = soon;
+P3 = polish.**
+
+### P1 — security / compliance
+
+- **CSP: the deployed policy is weaker than the one the repo thinks it ships.**
+  `public/_headers:11` ships `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'
+'unsafe-eval' …`, but the generator `scripts/generate-security-headers.mjs:139`
+  deliberately OMITS `'unsafe-inline'` (it relies on hashes). On a site that handles
+  bank statements, `'unsafe-inline'` removes CSP's main XSS backstop. Fix path:
+  generate `public/_headers` from `buildSecurityHeaders()` instead of hand-maintaining
+  it, so the inline theme-boot scripts are covered by hashes rather than
+  `'unsafe-inline'`. **Not auto-fixed here** because blindly deleting `'unsafe-inline'`
+  would break the inline theme-boot `<script>` on every page unless the hashes are
+  wired in first — needs a short, tested change + a visual check. Also confirm whether
+  `'unsafe-eval'` is truly needed or whether `'wasm-unsafe-eval'` alone suffices.
+
+- **Privacy policy vs. actual telemetry (DPDP/GDPR disclosure gap).**
+  `privacy.html:123-158` says analytics is only "Simple Analytics", "anonymous",
+  "cannot be tied back to an individual user", and "we do not use tracking cookies."
+  In reality `src/js/utils/pkc-tool-analytics.ts` writes a **persistent `_sid` UUID**
+  to `localStorage` and POSTs `tool_open`/`tool_use` events (tool slug, file count,
+  extensions, size bucket) to `/api/track`; and the CSP loads Cloudflare Insights.
+  A persistent per-browser id that links every event is pseudonymous personal data.
+  (This matches the project's own DPDP-consent deferred item, 13 May 2027.) Decide:
+  make `_sid` non-persistent/non-identifying, or add consent — and rewrite
+  `privacy.html` §3 to name `/api/track`, the `_sid`, and Cloudflare Insights.
+
+- **Undisclosed server-side signature storage.** Saved signatures (hand-drawn =
+  personal data) upload to `/api/pdf/signatures` when signed in
+  (`src/js/utils/account-signatures.ts`), but `privacy.html:100-118` says data
+  "never leaves" and they are "technically incapable" of collecting personal data.
+  Disclose it with a retention/deletion path; confirm the server (in `pkc_in`)
+  enforces authZ + CSRF.
+
+- **PyMuPDF unlock fallback may not actually strip encryption.**
+  `src/js/utils/pdf-decrypt.ts:92-118` authenticates then calls `document.save()`
+  with NO args. Stock MuPDF `save()` defaults to `PDF_ENCRYPT_KEEP` — it re-emits the
+  file still encrypted. Unless the CDN wrapper overrides the default, the PyMuPDF
+  fallback produces a file that still needs the password. The cpdf path (tried first)
+  is correct, so this only bites when cpdf is unavailable, but it should be confirmed
+  and a test added that asserts the output opens with no password. **Not auto-fixed**
+  because the wrapper's `save()` signature can't be verified from this repo (loaded
+  from CDN at runtime).
+
+### P1 — PDF correctness (the bank-statement request)
+
+- **"Decrypt a password-locked PDF WITHOUT the password" — out of scope, and why.**
+  See the crypto explainer (Part C). A general password _cracker_ is not being built:
+  for modern AES-128/256 PDFs it is cryptographically infeasible without the password,
+  and as a shipped public tool it would simply be a password cracker. The two
+  legitimate paths cover every honest case and **already exist**: unlock-with-password
+  (Decrypt PDF — the bank-statement case, since Prashant knows the password) and
+  permission/owner-lock removal (Change Permissions `--decrypt`). The right engineering
+  action was to harden those, done above.
+
+### P2 — UI/UX consistency
+
+- **No in-app theme toggle.** Tool pages read the theme from a shared `localStorage`
+  key but nothing in the app writes it (`src/js/config/viewer-theme.ts:90` reads only).
+  A visitor landing on a tool page is stuck on whatever the main site last set and
+  never sees the light theme. Add a theme toggle to the shared `navbar` partial.
+- **Two icon libraries** (Lucide on ~129 pages, Phosphor on 7, `tools.html` loads
+  both). Standardize on Lucide; drop Phosphor for a smaller bundle and one look.
+- **Overlapping security-tool copy** — Decrypt vs Change Permissions vs Remove
+  Restrictions all say "remove password/restrictions," which is exactly the
+  bank-statement confusion. Give each a single non-overlapping one-liner and add a
+  short "Which tool do I need?" helper on `pdf-security.html`.
+- **Password fields** on the 6 password pages have no show/hide toggle and no
+  `autocomplete` attribute.
+- **Stuck-loader risk**: 5 logic files open the full-screen loader without a
+  `finally` to hide it (`form-filler-page.ts`, `deskew-pdf-page.ts`, `bookmark-pdf.ts`,
+  `font-to-outline-page.ts`, `flatten-pdf-page.ts`).
+- **Loader vs alert backdrop mismatch**: loader uses `bg-black/75` (not theme-remapped,
+  stays pure black in light mode), alert uses `bg-gray-900/90` (remapped). Pick one.
+
+### P3 — tidy-ups
+
+- Copy-pasted How-It-Works / Related-Tools / FAQ / modal blocks across 100+ pages →
+  extract into partials (one fix propagates). This is the root of the
+  "Merge **Pdf**" capitalization, duplicate `data-i18n`, and backdrop issues.
+- Related-tools lists are non-contextual and keyword-stuffed.
+- Icon-only buttons lack `aria-label` (broad screen-reader gap).
+- Dead CSS: `.pkc-tool-intro/.pkc-tool-header/...` defined, used by 0 pages.
+
+### Dependencies (npm audit)
+
+0 critical. 1 high (vite, dev/build only, no fix yet), 7 moderate, 7 low — the
+client-shipped ones (i18next deepExtend DoS, i18next-http-backend) are not
+exploitable as configured. Patch on the next maintenance pass; nothing urgent.
+`.trivyignore` suppresses only the justified Docker-root finding.
+
+### Cloudflare cert CORS proxy (only if ever deployed)
+
+`cloudflare/cors-proxy-worker.js` certificate fetches are path-matched but NOT
+host-allowlisted → open-relay/SSRF if deployed; the HMAC gate is a client-visible
+secret (no protection); rate-limiting is skipped with no KV. **Not wired into the
+current deploy** (its origin isn't in `connect-src`), but harden before deploying:
+add a host allowlist, make rate-limiting mandatory.
+
+### Verified GOOD (do not "fix")
+
+- User PDF **content never leaves the browser** (every fetch/XHR traced; only opt-in
+  signature images and the usage telemetry above leave, by design).
+- Encrypt is hardcoded AES-256 (no weak/RC4 option).
+- cpdf unlock path genuinely strips encryption.
+- Change Permissions `--decrypt` correctly removes owner/permission-only locks.
+- Zip-slip fix in Extract Attachments holds; PDF metadata rendered via `textContent`
+  (no XSS); markdown/email HTML go through DOMPurify.
+- No committed secrets; AGPL source offer present (keep the repo public + in sync).
+
+---
+
+## PART C — Crypto explainer: "decrypt without the password"
+
+- **Two different passwords.** A PDF **user/open** password gates _opening_: the
+  content-encryption key is derived from it (plus the file's salts/`/O`/`/U`/`/P`).
+  Without it the content stays ciphertext. An **owner/permission** password is
+  different — the file opens freely and the owner password only restricts _actions_
+  (print/copy/modify), which are advisory flags a viewer enforces, not cryptography.
+- **Bypassing a user password is infeasible for modern PDFs.** For AES-128 (R4) and
+  AES-256 (R6) the key is derived by hashing the password with salts; the key is not
+  stored, only verification material. "Removing" the user password means deriving the
+  key, which means having the password. The one historical exception is legacy 40-bit
+  RC4, whose key space is directly brute-forceable — a dead format not to rely on.
+- **Why some online services appear to "work":** (1) the file was only
+  owner/permission-locked, so they strip that (legitimate, already supported here);
+  (2) it is legacy 40-bit RC4 and they brute-force it; (3) the user actually supplied
+  the password, or it is a weak/known pattern. Indian bank-statement PDFs do carry a
+  real user/open password, but it is low-entropy by construction (often a documented
+  formula like initials + DOB, or PAN + DOB), which is why pattern guessing sometimes
+  finds it. That is still recovering the password, not breaking the crypto.
+- **Conclusion.** Prashant knows his statement's password, so the honest tool is
+  **Decrypt PDF** (unlock-with-password) — hardened above. No cracker ships.
+
+---
+
+## Handoff / resume notes
+
+- Build the suite with both builds (developer + Play): `npm run test` (and
+  typecheck via `tsc`). The three new pages copy the `view-metadata.html` template
+  so they satisfy the page-scanning tests (theme-palette, nav-clearance,
+  navigation-base-url) and the SEO audit (canonical tags). New tool slugs match
+  their page filenames for `tool-suggest.test.ts`.
+- Do NOT add the new tools to `singlePdfLoadTools` / `simpleTools` / `multiFileTools`
+  in `config/pdf-tools.ts` — those arrays have snapshot-count tests and the new pages
+  manage their own file loading.
+- **Graphify:** could not be refreshed in this environment — the `graphify` CLI is
+  not on PATH and is run via a "graphify skill" not available here. Run
+  `graphify update .` wherever the graph is normally built; the graph under
+  `graphify-out/` is otherwise stale for this branch's code.
+- Nothing here is deployed. Deploy for this repo is gated ("push to prod"); the
+  device-check conventions in the fork still apply to any permission/crypto change.

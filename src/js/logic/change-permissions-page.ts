@@ -7,6 +7,7 @@ import {
 } from '../utils/helpers.js';
 import { icons, createIcons } from 'lucide';
 import { ChangePermissionsState, QpdfInstanceExtended } from '@/types';
+import { buildPermissionFlags } from '../utils/qpdf-permissions.js';
 
 const pageState: ChangePermissionsState = {
   file: null,
@@ -172,19 +173,21 @@ async function changePermissions() {
       const allowDocumentAssembly = (
         document.getElementById('allow-document-assembly') as HTMLInputElement
       )?.checked;
-      const allowPageExtraction = (
-        document.getElementById('allow-page-extraction') as HTMLInputElement
-      )?.checked;
 
       if (finalOwnerPassword) {
-        if (!allowModifying) args.push('--modify=none');
-        if (!allowCopying) args.push('--extract=n');
-        if (!allowPrinting) args.push('--print=none');
-        if (!allowAnnotating) args.push('--annotate=n');
-        if (!allowDocumentAssembly) args.push('--assemble=n');
-        if (!allowFillingForms) args.push('--form=n');
-        if (!allowPageExtraction) args.push('--extract=n');
-        if (!allowModifying) args.push('--modify-other=n');
+        // Each checkbox maps to exactly one qpdf permission bit. We avoid the
+        // coarse `--modify=none` shorthand, which used to override the granular
+        // "Allow …" boxes. See src/js/utils/qpdf-permissions.ts.
+        args.push(
+          ...buildPermissionFlags({
+            printing: !!allowPrinting,
+            copying: !!allowCopying,
+            modifying: !!allowModifying,
+            annotating: !!allowAnnotating,
+            fillingForms: !!allowFillingForms,
+            documentAssembly: !!allowDocumentAssembly,
+          })
+        );
       } else if (finalUserPassword) {
         args.push('--allow-insecure');
       }

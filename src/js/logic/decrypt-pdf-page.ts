@@ -209,9 +209,11 @@ async function decryptPdf() {
         'Unable to decrypt the PDF with the provided password.'
       );
     } else {
+      // Don't surface the raw WASM engine error to the user; it's logged above
+      // via console.error for debugging.
       showAlert(
         'Decryption Failed',
-        `An error occurred: ${errorMessage || 'The password you entered is wrong or the file is corrupted.'}`
+        'The password you entered is wrong, or the file is corrupted or not a supported PDF.'
       );
     }
   } finally {
