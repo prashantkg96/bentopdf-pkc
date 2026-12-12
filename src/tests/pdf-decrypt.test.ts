@@ -101,11 +101,20 @@ describe('pdf decrypt', () => {
       save: vi.fn().mockReturnValue(new Uint8Array([7, 8, 9])),
       close: vi.fn(),
     };
+    const verificationDocument = {
+      needsPass: false,
+      isEncrypted: false,
+      authenticate: vi.fn(),
+      save: vi.fn(),
+      close: vi.fn(),
+    };
+    const open = vi
+      .fn()
+      .mockResolvedValueOnce(pymupdfDocument)
+      .mockResolvedValueOnce(verificationDocument);
 
     mockGetCpdf.mockResolvedValue(cpdf);
-    mockLoadPyMuPDF.mockResolvedValue({
-      open: vi.fn().mockResolvedValue(pymupdfDocument),
-    });
+    mockLoadPyMuPDF.mockResolvedValue({ open });
 
     const result = await pdfDecryptModule.decryptPdfBytes(
       new Uint8Array([9]),
@@ -123,7 +132,56 @@ describe('pdf decrypt', () => {
       '[PDF Decrypt] Decryption succeeded with PyMuPDF'
     );
     expect(pymupdfDocument.authenticate).toHaveBeenCalledWith('1234');
+    // The output must be re-opened with no password to confirm it decrypted.
+    expect(open).toHaveBeenCalledTimes(2);
     expect(pymupdfDocument.close).toHaveBeenCalledTimes(1);
+    expect(verificationDocument.close).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects when PyMuPDF authenticates but the output is still encrypted', async () => {
+    const cpdf = {
+      setSlow: vi.fn(),
+      fromMemory: vi.fn().mockImplementation(() => {
+        throw new Error('cpdf failed');
+      }),
+      isEncrypted: vi.fn(),
+      decryptPdf: vi.fn(),
+      decryptPdfOwner: vi.fn(),
+      toMemory: vi.fn(),
+      deletePdf: vi.fn(),
+    };
+    const pymupdfDocument = {
+      needsPass: true,
+      isEncrypted: true,
+      authenticate: vi.fn().mockReturnValue(true),
+      save: vi.fn().mockReturnValue(new Uint8Array([7, 8, 9])),
+      close: vi.fn(),
+    };
+    // save() re-emitted the file but kept the encryption: re-opening it still
+    // needs a password, so the fallback must refuse to pass it off as decrypted.
+    const verificationDocument = {
+      needsPass: true,
+      isEncrypted: true,
+      authenticate: vi.fn(),
+      save: vi.fn(),
+      close: vi.fn(),
+    };
+    const open = vi
+      .fn()
+      .mockResolvedValueOnce(pymupdfDocument)
+      .mockResolvedValueOnce(verificationDocument);
+
+    mockGetCpdf.mockResolvedValue(cpdf);
+    mockLoadPyMuPDF.mockResolvedValue({ open });
+
+    await expect(
+      pdfDecryptModule.decryptPdfBytes(new Uint8Array([9]), '1234')
+    ).rejects.toThrow(
+      'CoherentPDF: cpdf failed\nPyMuPDF: PyMuPDF authenticated the password but could not produce a decrypted file (the output is still encrypted).'
+    );
+    expect(open).toHaveBeenCalledTimes(2);
+    expect(pymupdfDocument.close).toHaveBeenCalledTimes(1);
+    expect(verificationDocument.close).toHaveBeenCalledTimes(1);
   });
 
   it('normalizes raw CoherentPDF error strings before fallback logging', async () => {

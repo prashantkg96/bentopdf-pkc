@@ -98,6 +98,7 @@ async function decryptWithPyMuPDF(
     new Blob([new Uint8Array(inputBytes)], { type: 'application/pdf' })
   );
 
+  let outputBytes: Uint8Array;
   try {
     if (document.needsPass || document.isEncrypted) {
       const authenticated = document.authenticate(password);
@@ -106,15 +107,34 @@ async function decryptWithPyMuPDF(
       }
     }
 
-    const outputBytes = document.save();
+    outputBytes = document.save();
     if (!(outputBytes instanceof Uint8Array) || outputBytes.length === 0) {
       throw new Error('PyMuPDF produced an empty decrypted file.');
     }
-
-    return copyBytes(outputBytes);
   } finally {
     document.close();
   }
+
+  // Authenticating only unlocks the in-memory document; it does not, by itself,
+  // strip the encryption from what save() writes. PyMuPDF's save defaults to
+  // PDF_ENCRYPT_KEEP, which re-emits the original encryption dictionary, so the
+  // "unlocked" bytes can still require the password to open. Never hand back a
+  // file that looks decrypted but is not: re-open the output with no password
+  // and confirm it is genuinely unencrypted before returning it.
+  const verification = await pymupdf.open(
+    new Blob([new Uint8Array(outputBytes)], { type: 'application/pdf' })
+  );
+  try {
+    if (verification.needsPass || verification.isEncrypted) {
+      throw new Error(
+        'PyMuPDF authenticated the password but could not produce a decrypted file (the output is still encrypted).'
+      );
+    }
+  } finally {
+    verification.close();
+  }
+
+  return copyBytes(outputBytes);
 }
 
 export async function decryptPdfBytes(
