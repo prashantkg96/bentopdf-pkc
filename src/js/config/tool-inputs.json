@@ -108,6 +108,9 @@
     "change-permissions": "application/pdf",
     "digital-sign-pdf": "application/pdf",
     "validate-signature-pdf": "application/pdf",
-    "timestamp-pdf": "application/pdf"
+    "timestamp-pdf": "application/pdf",
+    "deep-metadata": "application/pdf",
+    "recover-revisions": "application/pdf",
+    "image-exif": "image/jpeg,image/tiff,image/png,.jpg,.jpeg,.tif,.tiff,.png"
   }
 }

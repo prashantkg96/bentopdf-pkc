@@ -649,6 +649,12 @@ export default defineConfig(() => {
           ),
           'view-metadata': resolve(__dirname, 'src/pages/view-metadata.html'),
           'edit-metadata': resolve(__dirname, 'src/pages/edit-metadata.html'),
+          'deep-metadata': resolve(__dirname, 'src/pages/deep-metadata.html'),
+          'recover-revisions': resolve(
+            __dirname,
+            'src/pages/recover-revisions.html'
+          ),
+          'image-exif': resolve(__dirname, 'src/pages/image-exif.html'),
           'pdf-to-zip': resolve(__dirname, 'src/pages/pdf-to-zip.html'),
           'duplex-collate': resolve(__dirname, 'src/pages/duplex-collate.html'),
           'alternate-merge': resolve(

@@ -835,6 +835,31 @@ const baseCategories = [
       },
     ],
   },
+  {
+    name: 'Inspect & Forensics',
+    tools: [
+      {
+        href: import.meta.env.BASE_URL + 'deep-metadata.html',
+        name: 'Deep Metadata',
+        icon: 'ph-magnifying-glass',
+        subtitle:
+          "A forensic look at a PDF's structure, revisions and active content.",
+      },
+      {
+        href: import.meta.env.BASE_URL + 'recover-revisions.html',
+        name: 'Recover PDF Revisions',
+        icon: 'ph-clock-counter-clockwise',
+        subtitle:
+          'Find and download earlier versions still hidden inside a PDF.',
+      },
+      {
+        href: import.meta.env.BASE_URL + 'image-exif.html',
+        name: 'Image EXIF & GPS',
+        icon: 'ph-map-pin',
+        subtitle: 'See the camera, date and GPS location stored in a photo.',
+      },
+    ],
+  },
 ];
 
 const getToolIdFromHref = (href: string): string => {

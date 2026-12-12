@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var t = localStorage.getItem('theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          t === 'light' ? 'light' : 'dark'
+        );
+        var g = localStorage.getItem('glass');
+        if (g === 'on' || (g !== 'off' && (navigator.deviceMemory || 8) > 2)) {
+          document.documentElement.setAttribute('data-glass', 'on');
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="title" content="Recover PDF Revisions - Free | PKC PDF Tools" />
+    <meta
+      name="description"
+      content="Find earlier saved versions still hidden inside a PDF and download them. Reveals content left behind by incremental saves and poor redaction. Runs in your browser."
+    />
+    <meta
+      name="keywords"
+      content="pdf revisions, pdf incremental update, recover pdf, pdf redaction"
+    />
+    <meta name="author" content="PKC PDF Tools" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <link
+      rel="canonical"
+      href="https://prashantkumarchandra.in/toolkits/pdf-tools/recover-revisions"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://prashantkumarchandra.in/toolkits/pdf-tools/recover-revisions"
+    />
+    <meta
+      property="og:title"
+      content="Recover PDF Revisions - Free | PKC PDF Tools"
+    />
+    <meta
+      property="og:description"
+      content="Find earlier saved versions still hidden inside a PDF and download them."
+    />
+    <meta property="og:site_name" content="PKC PDF Tools" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:url"
+      content="https://prashantkumarchandra.in/toolkits/pdf-tools/recover-revisions"
+    />
+    <meta name="twitter:title" content="Recover PDF Revisions" />
+    <meta
+      name="twitter:description"
+      content="Find earlier saved versions still hidden inside a PDF and download them."
+    />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Recover Revisions" />
+
+    <title>Recover PDF Revisions - PKC PDF Tools</title>
+
+    <link href="/src/css/styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  </head>
+
+  <body class="antialiased bg-gray-900">
+    {{> navbar }}
+    <main class="pkc-shell">
+      <div
+        id="uploader"
+        class="min-h-screen flex flex-col items-center justify-start py-12 p-4 bg-gray-900"
+      >
+        <div
+          id="tool-uploader"
+          class="bg-gray-800 rounded-xl shadow-xl px-4 py-8 md:p-8 max-w-3xl w-full text-gray-200 border border-gray-700"
+        >
+          <button
+            id="back-to-tools"
+            class="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 mb-6 font-semibold"
+          >
+            <i data-lucide="arrow-left" class="cursor-pointer"></i>
+            <span class="cursor-pointer" data-i18n="tools.backToTools">
+              Back to Tools
+            </span>
+          </button>
+
+          <h1 class="text-2xl font-bold text-white mb-2">
+            Recover PDF Revisions
+          </h1>
+          <p class="text-gray-400 mb-6">
+            PDFs are often saved by appending changes, which leaves every
+            earlier version inside the file. This finds those saved revisions
+            and lets you download each one as it was. It reads only what the
+            file already contains, in your browser.
+          </p>
+
+          <div
+            id="drop-zone"
+            class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+          >
+            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+              <i
+                data-lucide="upload-cloud"
+                class="w-10 h-10 mb-3 text-gray-400"
+              ></i>
+              <p class="mb-2 text-sm text-gray-400">
+                <span class="font-semibold" data-i18n="upload.clickToSelect"
+                  >Click to select a file</span
+                >
+                <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
+              </p>
+              <p
+                class="text-xs text-gray-500"
+                data-i18n="upload.hints.singlePdf"
+              >
+                A single PDF file
+              </p>
+              <p
+                class="text-xs text-gray-500"
+                data-i18n="upload.filesNeverLeave"
+              >
+                Your files never leave your device.
+              </p>
+            </div>
+            <input
+              id="file-input"
+              type="file"
+              class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
+              accept="application/pdf"
+            />
+          </div>
+
+          <div id="file-display-area" class="mt-4 space-y-2"></div>
+
+          <div id="tool-options" class="hidden mt-6">
+            <h2 class="text-lg font-semibold text-white mb-4">
+              Saved revisions
+            </h2>
+            <div id="revisions-display" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="loader-modal"
+        class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+      >
+        <div
+          class="bg-gray-800 p-8 rounded-lg flex flex-col items-center gap-4 border border-gray-700 shadow-xl"
+        >
+          <div class="solid-spinner"></div>
+          <p
+            id="loader-text"
+            class="text-white text-lg font-medium"
+            data-i18n="loader.processing"
+          >
+            Processing...
+          </p>
+        </div>
+      </div>
+
+      <div
+        id="alert-modal"
+        class="fixed inset-0 bg-gray-900 bg-opacity-90 flex items-center justify-center z-50 hidden"
+      >
+        <div
+          class="bg-gray-800 rounded-lg shadow-xl p-6 max-w-sm w-full border border-gray-700"
+        >
+          <h3 id="alert-title" class="text-xl font-bold text-white mb-2">
+            Alert
+          </h3>
+          <p id="alert-message" class="text-gray-300 mb-6"></p>
+          <button
+            id="alert-ok"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+
+      <section class="max-w-4xl mx-auto px-4 py-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-6 text-center">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-4">
+          <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
+            <summary
+              class="cursor-pointer font-semibold text-white flex items-center justify-between"
+            >
+              Why does a PDF have more than one version inside it?
+              <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </summary>
+            <p class="mt-3 text-gray-400">
+              Many editors save changes by appending them rather than rewriting
+              the file. Each save ends with an end-of-file marker, and the bytes
+              of every earlier version stay in place before it.
+            </p>
+          </details>
+          <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
+            <summary
+              class="cursor-pointer font-semibold text-white flex items-center justify-between"
+            >
+              Can this undo a redaction?
+              <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </summary>
+            <p class="mt-3 text-gray-400">
+              If someone "redacted" a PDF by drawing boxes over text and saving,
+              the original text often survives in an earlier revision. This lets
+              you see that, so you can check your own documents before sharing
+              them.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    {{> footer }}
+    <script type="module" src="/src/js/utils/lucide-init.ts"></script>
+    <script type="module" src="/src/js/utils/full-width.ts"></script>
+    <script type="module" src="/src/js/utils/simple-mode-footer.ts"></script>
+    <script
+      type="module"
+      src="/src/js/logic/recover-revisions-page.ts"
+    ></script>
+    <script type="module" src="/src/js/mobileMenu.ts"></script>
+    <script type="module" src="/src/js/main.ts"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Recover PDF Revisions - PKC PDF Tools",
+        "applicationCategory": "PDF Tool",
+        "operatingSystem": "Any - Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://prashantkumarchandra.in/toolkits/pdf-tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Recover PDF Revisions",
+            "item": "https://prashantkumarchandra.in/toolkits/pdf-tools/recover-revisions"
+          }
+        ]
+      }
+    </script>
+  </body>
+</html>
