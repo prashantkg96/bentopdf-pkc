@@ -74,9 +74,7 @@
         <h1 class="text-4xl md:text-5xl font-bold text-center text-white mb-4">
           Privacy Policy
         </h1>
-        <p class="text-center text-gray-500">
-          Last Updated: September 14, 2025
-        </p>
+        <p class="text-center text-gray-500">Last Updated: December 12, 2026</p>
 
         <div class="legal-content mt-12">
           <h2>1. Our Commitment to Privacy</h2>
@@ -95,14 +93,24 @@
             Unlike other online PDF services, PKC PDF Tools does not upload your
             files to a server for processing. The tools you use are powered by
             JavaScript and WebAssembly libraries that run directly on your
-            device. This means your data never leaves your computer, providing
-            you with the highest level of privacy and security.
+            device. This means the documents you open, and everything inside
+            them, never leave your computer.
+          </p>
+          <p>
+            There are only two narrow exceptions, both of which send data to our
+            own servers and both described in full below: anonymous usage
+            analytics (Section 3), which never include a file's name or
+            contents; and,
+            <strong
+              >only if you are signed in and choose to save a signature</strong
+            >
+            in the Sign PDF tool, the signatures you save (Section 3.1).
           </p>
 
           <h2>2. Information We Do Not Collect</h2>
           <p>
-            Because of our client-side architecture, we are technically
-            incapable of collecting the following information:
+            Because the tools run entirely in your browser, we never receive and
+            are technically incapable of collecting the following:
           </p>
           <ul>
             <li>
@@ -110,52 +118,76 @@
               our tools.
             </li>
             <li>Any personal data contained within your documents.</li>
-            <li>Filenames of your documents.</li>
+            <li>The filenames of your documents.</li>
             <li>
-              Any derived information or metadata from your files, beyond what
-              is necessary for the tool to function during your active session
-              (and this is immediately discarded).
+              Any content derived from your files — their text, images, or any
+              other data inside them. The only thing we record about a file is
+              the coarse, non-identifying usage count described in Section 3
+              (how many files, their file type, and a size range), and that is
+              worked out in your browser.
             </li>
           </ul>
 
-          <h2>3. Information We May Collect (Non-Personal Data)</h2>
+          <h2>3. Usage Data We Collect</h2>
           <p>
-            To improve our website and services, we may collect anonymous,
-            non-personally identifiable information. This type of data helps us
-            understand how users interact with our site, which tools are most
-            popular, and how we can improve the user experience. This includes:
+            To understand which tools are useful and to find and fix problems,
+            we collect a small amount of usage data. It is designed to stay well
+            clear of your documents: it <strong>never</strong> includes a file's
+            name or any of its contents. Here is exactly what is collected and
+            how.
           </p>
           <ul>
             <li>
-              <strong>Usage Analytics:</strong> Anonymized data such as which
-              tools are used, how often they are used, and which features are
-              accessed. This is aggregated and cannot be tied back to an
-              individual user or document.
+              <strong>Tool-usage events (first-party).</strong> When you open a
+              tool, and when you run one on your files, a short event is sent to
+              our own server on this same website (the
+              <code>/api/track</code> endpoint — not a third party). Each event
+              records the tool's name (for example <code>merge-pdf</code>) and,
+              when you process files, the number of files, their file extensions
+              (for example <code>pdf</code> or <code>jpg</code>) and a rough
+              size range (for example <code>1-10MB</code>). It never includes
+              the file's name or any of its contents.
             </li>
             <li>
-              <strong>Performance Data:</strong> Anonymized error reports or
-              performance metrics to help us identify and fix bugs. This data
-              contains no personal information or file content.
+              <strong>A per-browser identifier.</strong> So that we can tell
+              repeat activity from the same browser apart from new visitors, we
+              store a random identifier in your browser's
+              <code>localStorage</code> (the key <code>_sid</code>). It is not a
+              cookie and is not shared with other websites, but it is
+              persistent, so under data-protection law such as the GDPR and
+              India's DPDP Act we treat the usage events above as
+              <strong>pseudonymous</strong> rather than fully anonymous. You can
+              reset it at any time by clearing this site's browser storage. If
+              an event cannot be sent because you are offline, it is held in
+              your browser (the key <code>_pkc_track_queue</code>) and sent the
+              next time you are online.
+            </li>
+            <li>
+              <strong>Visitor analytics (Cloudflare).</strong> Our host,
+              Cloudflare, provides privacy-focused web analytics through a small
+              script loaded from <code>static.cloudflareinsights.com</code>. It
+              measures page visits and performance and does not use cookies.
             </li>
           </ul>
           <p>
-            We use privacy-respecting analytics platforms for this purpose.
-            Specifically, we use
-            <a
-              href="https://simpleanalytics.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-indigo-400 hover:underline"
-              >Simple Analytics</a
-            >
-            to track anonymous visit counts. This means we can see how many
-            users visit our site, but
-            <strong
-              >we never collect personal information or identify individual
-              users</strong
-            >. Simple Analytics is fully GDPR-compliant and respects user
-            privacy. We do not use tracking cookies for advertising or
-            cross-site profiling.
+            We do not use advertising cookies or cross-site tracking, and we do
+            not sell or share this data. If you would prefer we collect less,
+            see your options under "Your choices" in Section 8.
+          </p>
+
+          <h3>3.1 Saved Signatures (only if you sign in)</h3>
+          <p>
+            The Sign PDF tool lets you save signatures so you do not have to
+            draw them again. A signature you draw is personal to you. If you are
+            <strong>signed in</strong> to the PKC account on the main site and
+            choose to save a signature, that signature is sent to and stored on
+            our server (the <code>/api/pdf/signatures</code> endpoint on this
+            same website) so it is available on your other devices. You can
+            delete each saved signature from within the Sign PDF tool, and the
+            number you can keep is limited. If you are
+            <strong>not signed in</strong>, saved signatures stay only in this
+            browser and are never sent anywhere. Saving a signature is always
+            your choice; nothing is stored unless you tick "Save signature".
           </p>
 
           <h2>4. Third-Party Libraries</h2>
@@ -193,7 +225,33 @@
             review this Privacy Policy periodically for any changes.
           </p>
 
-          <h2>8. Contact Us</h2>
+          <h2>8. Your Choices</h2>
+          <p>
+            The usage data in Section 3 is sent quietly in the background and is
+            never needed for a tool to work, so you can limit it without losing
+            any functionality:
+          </p>
+          <ul>
+            <li>
+              <strong>Reset the per-browser identifier.</strong> Clearing this
+              site's browser storage removes the <code>_sid</code> identifier
+              and any queued events; a fresh one is created only if you keep
+              using the tools.
+            </li>
+            <li>
+              <strong>Block the analytics.</strong> A content blocker or your
+              browser's settings can block the <code>/api/track</code> request
+              and the Cloudflare analytics script; no tool depends on either.
+            </li>
+            <li>
+              <strong>Keep signatures in this browser only.</strong> Leave "Save
+              signature" unticked, or stay signed out, and no signature is sent
+              to our server. You can delete any saved signature from the Sign
+              PDF tool.
+            </li>
+          </ul>
+
+          <h2>9. Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact
             us through
