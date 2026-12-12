@@ -10,9 +10,15 @@ import {
 import { WasmProvider } from '../js/utils/wasm-provider';
 
 const ROOT = path.resolve(__dirname, '../..');
-// PKC: Windows checkouts here are CRLF; compare content, not line endings.
+// PKC: for policy-string parsing, compare content, not line endings.
 const read = (file: string) =>
   fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
+// For the inline-script hash checks, read the EXACT on-disk bytes: a SHA-256 in
+// the CSP is over the served bytes, so line endings must NOT be normalised here,
+// or a file that drifts to CRLF (which the CSP would then block) slips through.
+// .gitattributes pins *.html to LF so this stays stable across platforms.
+const readRaw = (file: string) =>
+  fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 const defaults = buildSecurityHeaders({});
 
@@ -259,7 +265,7 @@ describe('app inline-script hashes (script-src without unsafe-inline)', () => {
     // src/pages/*.html: classic inline scripts survive into dist; a
     // <script type="module"> there is bundled by Vite into /assets (= 'self').
     for (const file of htmlFilesUnder('src/pages')) {
-      for (const hash of execInlineHashes(read(file), {
+      for (const hash of execInlineHashes(readRaw(file), {
         bundleModules: true,
       })) {
         seen.add(hash);
@@ -271,7 +277,7 @@ describe('app inline-script hashes (script-src without unsafe-inline)', () => {
     }
     // public/*.html is served verbatim, so its module scripts stay inline too.
     for (const file of htmlFilesUnder('public')) {
-      for (const hash of execInlineHashes(read(file), {
+      for (const hash of execInlineHashes(readRaw(file), {
         bundleModules: false,
       })) {
         seen.add(hash);
@@ -284,7 +290,7 @@ describe('app inline-script hashes (script-src without unsafe-inline)', () => {
     // Top-level pages (privacy.html, about.html, the tool pages, …) carry the
     // shared theme-boot classic script; Vite keeps it inline in dist.
     for (const file of rootHtmlFiles()) {
-      for (const hash of execInlineHashes(read(file), {
+      for (const hash of execInlineHashes(readRaw(file), {
         bundleModules: true,
       })) {
         seen.add(hash);

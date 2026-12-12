@@ -127,7 +127,7 @@ async function decryptWithPyMuPDF(
   try {
     if (verification.needsPass || verification.isEncrypted) {
       throw new Error(
-        'PyMuPDF authenticated the password but could not produce a decrypted file (the output is still encrypted).'
+        'PyMuPDF accepted the password but could not remove the encryption from this file (the output is still encrypted).'
       );
     }
   } finally {

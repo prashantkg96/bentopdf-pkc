@@ -1,0 +1,8 @@
+# The Content-Security-Policy in public/_headers pins SHA-256 hashes of the
+# inline <script> blocks that ship in our HTML (see scripts/generate-security-
+# headers.mjs -> APP_INLINE_SCRIPT_HASHES). A SHA-256 is computed over exact
+# bytes, so a page's line endings must be identical everywhere it is built or
+# served. Force LF on checkout for all HTML so a CRLF working copy (e.g. Git's
+# autocrlf on Windows) cannot change the bytes of a verbatim-served page — the
+# public/ pdf.js viewers — and get its required inline script blocked by the CSP.
+*.html text eol=lf

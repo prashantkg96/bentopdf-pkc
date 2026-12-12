@@ -104,6 +104,13 @@ category, and a unit test for its pure analyzer.
    item). Also, while normalizing hashes, the three new forensics pages' theme-boot
    `<script>` blocks were made byte-identical to the shared one (they had carried
    comment-only variants that hashed differently); logic was already identical.
+   A `.gitattributes` pins `*.html` to `eol=lf` so the hashed bytes stay stable
+   across platforms — without it, a Windows checkout (Git autocrlf) rewrites the
+   verbatim-served pdf.js viewer pages to CRLF, their bytes no longer match the
+   LF-computed hash, and the CSP blocks the viewer's required inline script. The
+   `csp-headers` test now hashes the exact on-disk bytes (it no longer normalises
+   line endings) so a future CRLF drift is caught in CI, and
+   `list-inline-script-hashes.mjs` catches it against a real build.
 
 7. **Privacy policy rewritten to match the actual telemetry.** `privacy.html` now
    describes what the app really does: §3 "Usage Data We Collect" names the
@@ -131,7 +138,15 @@ category, and a unit test for its pure analyzer.
    and now it fails loudly instead of silently. Tests in `src/tests/pdf-decrypt.test.ts`
    assert the fallback re-opens its output (happy path) and rejects when the re-opened
    output is still encrypted. The no-password-cracker boundary is unchanged: nothing
-   here opens a file whose password is not supplied.
+   here opens a file whose password is not supplied. The user-facing message on
+   the Decrypt page was also reworded: when a fallback engine accepts the password
+   but cannot strip the encryption, it no longer says the password was wrong — it
+   says the password was accepted but the file could not be fully decrypted in the
+   browser. **Known upstream limitation (not patched here):** in the PyMuPDF
+   fallback path a password containing a double-quote (`"`) or backslash (`\`) can
+   be mishandled by the CDN wrapper; this is a bug in the library, not in this
+   repo, so it is noted rather than worked around. cpdf (the default engine) is
+   unaffected.
 
 ---
 
@@ -306,8 +321,9 @@ add a host allowlist, make rate-limiting mandatory.
     The one install caveat: the pinned `xlsx` dep is served from `cdn.sheetjs.com`, which
     this environment blocks; `npm ci` must run where that host is reachable (it is
     unrelated to these changes).
-- Build the suite with both builds (developer + Play): `npm run test` (and
-  typecheck via `tsc`). The three new pages copy the `view-metadata.html` template
+- Run the suite with `npm run test` and typecheck via `tsc`. (There is no
+  developer/Play build split in this repo — that distinction belongs to the
+  GymYogi app, not here.) The three new pages copy the `view-metadata.html` template
   so they satisfy the page-scanning tests (theme-palette, nav-clearance,
   navigation-base-url) and the SEO audit (canonical tags). New tool slugs match
   their page filenames for `tool-suggest.test.ts`.

@@ -198,10 +198,20 @@ async function decryptPdf() {
     console.error('Error during PDF decryption:', error);
 
     const errorMessage = error instanceof Error ? error.message : '';
-    if (errorMessage === 'INVALID_PASSWORD') {
+    if (
+      errorMessage === 'INVALID_PASSWORD' ||
+      errorMessage.includes('Invalid PDF password')
+    ) {
       showAlert(
         'Incorrect Password',
         'The password you entered is incorrect. Please try again.'
+      );
+    } else if (errorMessage.includes('could not remove the encryption')) {
+      // The password WAS accepted; a fallback engine just could not strip the
+      // encryption. Do not blame the password — say what actually happened.
+      showAlert(
+        'Decryption Failed',
+        "The password was accepted, but this PDF couldn't be fully decrypted in your browser. Please try again, and if it keeps failing, try a different browser."
       );
     } else if (errorMessage.includes('password')) {
       showAlert(
@@ -213,7 +223,7 @@ async function decryptPdf() {
       // via console.error for debugging.
       showAlert(
         'Decryption Failed',
-        'The password you entered is wrong, or the file is corrupted or not a supported PDF.'
+        'The password may be wrong, or the file may be corrupted or not a supported PDF.'
       );
     }
   } finally {

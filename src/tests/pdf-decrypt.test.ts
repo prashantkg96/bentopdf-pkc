@@ -177,7 +177,7 @@ describe('pdf decrypt', () => {
     await expect(
       pdfDecryptModule.decryptPdfBytes(new Uint8Array([9]), '1234')
     ).rejects.toThrow(
-      'CoherentPDF: cpdf failed\nPyMuPDF: PyMuPDF authenticated the password but could not produce a decrypted file (the output is still encrypted).'
+      'CoherentPDF: cpdf failed\nPyMuPDF: PyMuPDF accepted the password but could not remove the encryption from this file (the output is still encrypted).'
     );
     expect(open).toHaveBeenCalledTimes(2);
     expect(pymupdfDocument.close).toHaveBeenCalledTimes(1);
