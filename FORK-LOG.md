@@ -29,6 +29,60 @@ git log --format='%h %ad %s' --date=short <last-synced-sha>..upstream/main \
 
 ---
 
+## 2026-12-12 — Security & UI review: forensics tools and safety fixes (PKC only, nothing from upstream)
+
+A review of the fork for safety, correctness and compliance. Three new
+client-side forensic tools, two correctness fixes, and three pre-launch safety
+fixes. Everything stays in the browser; no new network calls. Full write-up:
+`docs/REVIEW-2026-12-bentopdf-audit.md`. Branch `claude/bentopdf-review-k31j2q`.
+
+New tools (`feat(forensics)`):
+
+- `src/pages/deep-metadata.html` + logic: a read-only forensic view of a PDF's
+  structure — version, saved revisions, file identifiers, and active content
+  (JavaScript, launch actions, embedded files).
+- `src/pages/recover-revisions.html` + logic: lists a PDF's incremental-save
+  revisions and lets each earlier state be saved out, which can surface content
+  that a later "redaction" only drew over.
+- `src/pages/image-exif.html` + logic: EXIF/GPS viewer for images, including the
+  camera, timestamps and any embedded location.
+
+Correctness fixes (`fix(pdf)`):
+
+- Change Permissions was overriding the granular permission checkboxes with a
+  blanket qpdf mapping; corrected so the chosen permissions are honoured.
+- Decrypt leaked the raw engine error on a wrong password; it now shows a plain
+  message and no longer asserts the password was wrong when it may be right.
+
+Pre-launch safety fixes (the report's three P1 items):
+
+- **Privacy page** rewritten to describe the telemetry the app actually collects
+  (the `/api/track` events, the resettable `_sid`, Cloudflare Web Analytics).
+  Prashant's decision: keep the analytics as built, disclose accurately.
+- **CSP** dropped `script-src 'unsafe-inline'` and now hashes every inline script
+  the pages own, so the deployed policy matches the repo's intent. A
+  `.gitattributes` forces LF on `*.html` so the hashes survive CRLF checkout, and
+  `scripts/pkc/list-inline-script-hashes.mjs` guards against drift.
+- **Unlock fallback**: the PyMuPDF path now re-opens its own output and fails if
+  it is still encrypted, so an "unlocked" file is genuinely decrypted. (cpdf
+  stays the primary engine.) The `"`/`\` password limitation in the fallback is
+  noted, not patched; cpdf is unaffected.
+
+UI fix:
+
+- The three forensics pages capped their card narrower than the page, so it
+  pinned left and stopped short of the right edge. Dropped the cap so the card
+  and its results fill the shell width like the other tools.
+
+Boundary held: no no-password opener was built — only the existing
+with-password decrypt was hardened.
+
+**Deploy state:** the review commits through `294e029d` are live in prod
+(version `517e31e2`, 12 Dec). The UI-width fix `8a6f69b` is newer and not yet
+deployed; Prashant redeploys prod himself.
+
+---
+
 ## 2026-12-04 — My signatures (PKC only, nothing from upstream)
 
 A page at `/toolkits/pdf-tools/my-signatures`, reached from the main site's profile
