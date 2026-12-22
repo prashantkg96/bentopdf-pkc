@@ -613,3 +613,7 @@ on the device; the shared-link texts (og, twitter) say the same. The translated 
 too: `generate-i18n-pages.mjs` translates only the first description it finds. Eight pages that had
 only the generated kind got a real one. Wrong words fixed: the CBZ, FB2 and MOBI pages described
 themselves as XPS converters, and Pages to PDF's title said WordPerfect.
+
+The titles had the same fault: `main.ts` (simple mode) replaced every tool page's own `<title>` with
+"PKC PDF Tools - PDF Tools" once the page loaded, and Google reads the loaded page. Each page now
+keeps its own title, and the home page has a real one.
