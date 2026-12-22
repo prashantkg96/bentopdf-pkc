@@ -126,6 +126,13 @@ function auditHtml(file) {
     }
     if (file.rel !== '404.html') {
       const expected = expectedCanonicalForFile(file.rel);
+      // PKC: the home page answers at its address with a slash and redirects without one.
+      if (file.rel === 'index.html' && !actual.endsWith('/')) {
+        fail(
+          'canonical',
+          `${file.rel}: canonical "${actual}" must end in a slash`
+        );
+      }
       if (actual.replace(/\/+$/, '') !== expected.replace(/\/+$/, '')) {
         fail(
           'canonical',

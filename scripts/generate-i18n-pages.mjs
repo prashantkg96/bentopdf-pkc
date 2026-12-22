@@ -95,6 +95,10 @@ function buildUrl(langPrefix, pagePath) {
   if (BASE_PATH && BASE_PATH !== '') parts.push(BASE_PATH.replace(/^\//, ''));
   if (langPrefix) parts.push(langPrefix);
   if (pagePath) parts.push(pagePath.replace(/^\//, ''));
+  // PKC: the home page's own address ends in a slash; without it the site answers with a
+  // redirect, and a canonical that redirects names a page search engines will not index.
+  if (!langPrefix && !pagePath)
+    return `${parts.join('/').replace(/\/+$/, '')}/`;
   return parts.filter(Boolean).join('/').replace(/\/+$/, '') || SITE_URL;
 }
 
