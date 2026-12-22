@@ -616,4 +616,7 @@ themselves as XPS converters, and Pages to PDF's title said WordPerfect.
 
 The titles had the same fault: `main.ts` (simple mode) replaced every tool page's own `<title>` with
 "PKC PDF Tools - PDF Tools" once the page loaded, and Google reads the loaded page. Each page now
-keeps its own title, and the home page has a real one.
+keeps its own title. The home page's title and description now say what sets it apart: private, and
+working offline (tested with the connection cut: after pressing Offline mode, the home page and the
+tools open and merge a file). The 11 tool titles that say "online" keep it, because that is what people
+search for. `src/tests/page-titles.test.ts` keeps it that way.
