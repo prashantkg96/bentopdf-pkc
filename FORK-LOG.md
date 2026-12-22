@@ -603,3 +603,13 @@ go through the same remap inside out:
 `src/tests/theme-palette.test.ts` keeps it that way: no light-palette panel or
 text classes in any tool page or script, and `bg-white` only on paper, toggle
 knobs and resize handles. It fails on the old code.
+
+## 2026-12-22: one description per page, for search results
+
+Bing Webmaster Tools listed short descriptions here. The cause was two `<meta name="description">`
+on 96 tool pages: a generated one ("★ Heic To Pdf online free - Heic to pdf PDFs easily ★") first,
+then the real one. Each page keeps the real one, which says what the tool does and that files stay
+on the device; the shared-link texts (og, twitter) say the same. The translated pages were affected
+too: `generate-i18n-pages.mjs` translates only the first description it finds. Eight pages that had
+only the generated kind got a real one. Wrong words fixed: the CBZ, FB2 and MOBI pages described
+themselves as XPS converters, and Pages to PDF's title said WordPerfect.
