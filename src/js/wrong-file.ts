@@ -68,6 +68,9 @@ function openDb(): Promise<IDBDatabase> {
 }
 
 async function stash(handoff: Handoff): Promise<void> {
+  // The flag goes up first, so a page closed halfway never leaves files that
+  // nothing will look for; and again after, in case another tab took it down.
+  localStorage.setItem(FLAG, handoff.to);
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -100,13 +103,16 @@ async function take(): Promise<Handoff | null> {
 }
 
 async function receive(): Promise<void> {
+  let handoff: Handoff | null;
   try {
     if (!localStorage.getItem(FLAG)) return;
+    handoff = await take();
+    // Only now: a page closed before the files are gone leaves the flag up, and
+    // the next page deletes them.
     localStorage.removeItem(FLAG);
   } catch {
     return;
   }
-  const handoff: Handoff | null = await take().catch((): null => null);
   if (!handoff || handoff.to !== currentSlug()) return;
   if (Date.now() - handoff.at > MAX_AGE_MS) return;
 
