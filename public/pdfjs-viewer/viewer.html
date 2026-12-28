@@ -33,7 +33,9 @@ See https://github.com/adobe-type-tools/cmap-resources
 
     <link rel="stylesheet" href="viewer.css">
 
-  <script src="viewer.mjs" type="module"></script>
+  <!-- PKC: give this file a new name whenever it changes. sw.js keeps a copy by name and
+       would go on serving the old one to people who have been here before. -->
+  <script src="viewer-pkc.mjs" type="module"></script>
   </head>
 
   <body tabindex="0">

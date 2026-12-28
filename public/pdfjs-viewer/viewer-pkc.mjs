@@ -15397,7 +15397,9 @@ class SignatureManager {
     this.#uiManager.removeEditListeners();
     const isStorageFull = this.#isStorageFull = await this.#signatureStorage.isFull();
     this.#saveContainer.classList.toggle("fullStorage", isStorageFull);
-    this.#saveCheckbox.checked = !isStorageFull;
+    // PKC: starts unticked every time, so a signature is kept (on the account, or
+    // in this browser) only when the person asks. pdf.js itself starts it ticked.
+    this.#saveCheckbox.checked = false;
     await this.#overlayManager.open(this.#dialog);
     const tabType = this.#tabButtons.get("type");
     tabType.focus();

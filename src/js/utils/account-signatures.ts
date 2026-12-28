@@ -11,9 +11,9 @@
 // browser-only storage exactly as before.
 //
 // The viewer asks for its storage through window.parent.pkcCreateSignatureStorage
-// (a one-line hook in public/pdfjs-viewer/viewer.mjs), and pdf.js's own UI does
+// (a one-line hook in public/pdfjs-viewer/viewer-pkc.mjs), and pdf.js's own UI does
 // the rest: the "Save signature" checkbox decides whether a new signature is
-// stored, each saved signature has a delete button, and the checkbox is
+// stored (PKC: it starts unticked), each saved signature has a delete button, and the checkbox is
 // disabled with a warning once the limit is reached.
 
 export interface StoredSignature {

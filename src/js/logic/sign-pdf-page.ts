@@ -35,7 +35,7 @@ const siteReady: Promise<SiteState> = fetchSiteState();
 
 declare global {
   interface Window {
-    /** Called by public/pdfjs-viewer/viewer.mjs (PKC hook) for its storage. */
+    /** Called by public/pdfjs-viewer/viewer-pkc.mjs (PKC hook) for its storage. */
     pkcCreateSignatureStorage?: (
       eventBus: unknown,
       signal: unknown,
