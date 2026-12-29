@@ -132,6 +132,51 @@ describe('validatePdfSignatures extraction and coverage', () => {
     expect(extractSignatures(pdfBytes)[0].name).toBe('Real Signer');
   });
 
+  it.each([
+    ["D:20261229150000+05'30'", '2026-12-29T09:30:00.000Z'],
+    ["D:20261229150000+05'30", '2026-12-29T09:30:00.000Z'],
+    ['D:20261229150000+0530', '2026-12-29T09:30:00.000Z'],
+    ["D:20261229040000-05'00'", '2026-12-29T09:00:00.000Z'],
+    ['D:20261229150000-05', '2026-12-29T20:00:00.000Z'],
+    ['D:20261229150000Z', '2026-12-29T15:00:00.000Z'],
+    ["D:20261229150000Z00'00'", '2026-12-29T15:00:00.000Z'],
+    // No zone: the reader's own
+    ['D:20261229150000', new Date(2026, 11, 29, 15).toISOString()],
+  ])('reads the signing time %s', async (date, expected) => {
+    const [result] = await validatePdfSignatures(
+      buildSignedPdf({
+        head: `${SIG_HEAD}${RANGE_PLACEHOLDER} /Contents `,
+        gap: (hex) => `<${hex}>`,
+        tail: SIG_TAIL.replace('D:20260101120000Z', date),
+      })
+    );
+
+    expect(result.signatureDate?.toISOString()).toBe(expected);
+  });
+
+  it('does not show an impossible signing time', () => {
+    const [signature] = extractSignatures(
+      buildSignedPdf({
+        head: `${SIG_HEAD}${RANGE_PLACEHOLDER} /Contents `,
+        gap: (hex) => `<${hex}>`,
+        tail: SIG_TAIL.replace('D:20260101120000Z', 'D:20261329150000Z'),
+      })
+    );
+
+    expect(signature.signingTime).toBeUndefined();
+  });
+
+  it('gives a signature made just now the time it was made', async () => {
+    const before = Date.now();
+    const [result] = await validatePdfSignatures(
+      await signPdf(samplePdf, certificateData)
+    );
+
+    expect(Math.abs(result.signatureDate!.getTime() - before)).toBeLessThan(
+      60_000
+    );
+  });
+
   it('validates a signature whose /Contents placeholder is tens of kilobytes', async () => {
     // Signers routinely reserve 4-40 KB for the CMS blob (issue #831).
     const pdfBytes = buildSignedPdf({

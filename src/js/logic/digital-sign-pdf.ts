@@ -1,7 +1,6 @@
 import { PdfSigner, type SignOption } from 'zgapdfsigner';
 import forge from 'node-forge';
 import { CertificateData, SignPdfOptions } from '@/types';
-import { isValidTsaRequestUrl } from '../config/timestamp-tsa.js';
 
 export function parsePfxFile(
   pfxBytes: ArrayBuffer,
@@ -341,59 +340,6 @@ export async function signPdf(
   try {
     const signedPdfBytes = await signer.sign(pdfBytes);
     return new Uint8Array(signedPdfBytes);
-  } finally {
-    restore();
-  }
-}
-
-export async function timestampPdf(
-  pdfBytes: Uint8Array,
-  tsaUrl: string
-): Promise<Uint8Array> {
-  if (!isValidTsaRequestUrl(tsaUrl)) {
-    throw new Error(
-      `Invalid TSA URL. The timestamp authority must be a valid http:// or https:// URL.`
-    );
-  }
-
-  const pageIsHttps =
-    typeof window !== 'undefined' && window.location?.protocol === 'https:';
-  const tsaIsHttp = /^http:\/\//i.test(tsaUrl);
-
-  if (pageIsHttps && tsaIsHttp && !CORS_PROXY_URL) {
-    throw new Error(
-      `This TSA endpoint uses HTTP (${tsaUrl}). The browser blocks insecure ` +
-        `requests from this HTTPS page. Either choose a TSA with an HTTPS ` +
-        `endpoint or configure VITE_CORS_PROXY_URL at build time so the ` +
-        `request can be relayed through your proxy.`
-    );
-  }
-
-  let effectiveUrl = tsaUrl;
-
-  if (CORS_PROXY_URL) {
-    effectiveUrl = await buildCorsProxyUrl(tsaUrl);
-
-    if (CORS_PROXY_SECRET) {
-      console.log(
-        `[Timestamp] Routing signed TSA request through proxy: ${tsaUrl}`
-      );
-    } else {
-      console.log(`[Timestamp] Routing TSA request through proxy: ${tsaUrl}`);
-    }
-  }
-
-  const signOptions: SignOption = {
-    signdate: { url: effectiveUrl },
-  };
-
-  const signer = new PdfSigner(signOptions);
-
-  const { restore } = createCorsAwareFetch();
-
-  try {
-    const timestampedPdfBytes = await signer.sign(pdfBytes);
-    return new Uint8Array(timestampedPdfBytes);
   } finally {
     restore();
   }

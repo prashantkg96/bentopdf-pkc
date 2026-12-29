@@ -93,6 +93,21 @@ function getSignatureKind(
   return name('SubFilter') === '/ETSI.RFC3161' ? 'timestamp' : 'signature';
 }
 
+/**
+ * A PDF date, D:YYYYMMDDHHmmSS and then Z, +05'30' or nothing (PDF 32000-1,
+ * 7.9.4). Without a zone the time is taken as the reader's own.
+ */
+function pdfDateToIso(date: string | undefined): string | undefined {
+  const match = date?.match(
+    /^D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:(Z)|([+-])([01]\d|2[0-3])(?:'?([0-5]\d))?)?/
+  );
+  if (!match) return undefined;
+  const [, year, month, day, hour, minute, second, utc, sign, zoneHour] = match;
+  const zone = utc ?? (sign ? `${sign}${zoneHour}:${match[10] ?? '00'}` : '');
+  const iso = `${year}-${month}-${day}T${hour}:${minute}:${second}${zone}`;
+  return Number.isNaN(Date.parse(iso)) ? undefined : iso;
+}
+
 function readSignatureDictionary(
   pdfString: string,
   pdfBytes: Uint8Array,
@@ -104,9 +119,6 @@ function readSignatureDictionary(
   // A PDF processor should ignore these on ETSI.RFC3161 dictionaries (ISO
   // 32000-2, Table 255)
   const signerText = (key: string) => (isTimestamp ? undefined : text(key));
-  const timeMatch = text('M')?.match(
-    /^D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/
-  );
   const signature: ExtractedSignatureWithError = {
     index,
     contents: new Uint8Array(0),
@@ -115,9 +127,7 @@ function readSignatureDictionary(
     location: signerText('Location'),
     contactInfo: signerText('ContactInfo'),
     name: signerText('Name'),
-    signingTime: timeMatch
-      ? `${timeMatch[1]}-${timeMatch[2]}-${timeMatch[3]}T${timeMatch[4]}:${timeMatch[5]}:${timeMatch[6]}`
-      : undefined,
+    signingTime: pdfDateToIso(text('M')),
     isTimestamp,
   };
 
@@ -367,9 +377,7 @@ export async function validateSignature(
       result.cryptoVerificationStatus = 'failed';
       return result;
     }
-    const p7 = forge.pkcs7.messageFromAsn1(
-      asn1
-    ) as forge.pkcs7.PkcsSignedData & {
+    const p7 = parseSignedData(asn1) as forge.pkcs7.PkcsSignedData & {
       rawCapture?: {
         digestAlgorithm?: string;
         authenticatedAttributes?: forge.asn1.Asn1[];
@@ -531,6 +539,58 @@ export async function validateSignature(
   }
 
   return result;
+}
+
+/**
+ * node-forge throws on any certificate whose key is not RSA, though only the
+ * raw key is needed to verify those (see verifyViaWebCrypto). So it is given a
+ * stand-in RSA key to parse, and the real one is put back afterwards. The
+ * parsed certificate keeps no key at all: nothing may verify against the
+ * stand-in.
+ */
+function parseSignedData(contentInfo: forge.asn1.Asn1) {
+  const signedData = asn1Children(asn1Children(contentInfo)?.[1])?.[0];
+  const certificates = asn1Children(signedData)?.find(
+    (child) =>
+      child.tagClass === forge.asn1.Class.CONTEXT_SPECIFIC && child.type === 0
+  );
+  const swapped = new Map<number, () => void>();
+
+  asn1Children(certificates)?.forEach((certificate, index) => {
+    const tbs = asn1Children(asn1Children(certificate)?.[0]);
+    if (!tbs) return;
+    const keyIndex = spkiIndex(tbs);
+    const spki = tbs[keyIndex];
+    const oidNode = asn1Children(asn1Children(spki)?.[0])?.[0];
+    if (
+      oidNode?.type !== forge.asn1.Type.OID ||
+      forge.asn1.derToOid(oidNode.value as string) ===
+        forge.pki.oids.rsaEncryption
+    ) {
+      return;
+    }
+    tbs[keyIndex] = forge.pki.publicKeyToAsn1(
+      forge.pki.setRsaPublicKey(MIN_RSA_EXPONENT, MIN_RSA_EXPONENT)
+    );
+    swapped.set(index, () => (tbs[keyIndex] = spki));
+  });
+
+  try {
+    const p7 = forge.pkcs7.messageFromAsn1(
+      contentInfo
+    ) as forge.pkcs7.PkcsSignedData;
+    for (const index of swapped.keys()) {
+      p7.certificates[index].publicKey = null as never;
+    }
+    return p7;
+  } finally {
+    for (const restore of swapped.values()) restore();
+  }
+}
+
+/** Where the key sits in a TBSCertificate, whose version field is optional. */
+function spkiIndex(tbs: forge.asn1.Asn1[]): number {
+  return tbs[0]?.tagClass === forge.asn1.Class.CONTEXT_SPECIFIC ? 6 : 5;
 }
 
 function findSignerCertificate(
@@ -913,14 +973,7 @@ function extractSpkiDer(
     if (!Array.isArray(certAsn1.value) || !certAsn1.value[0]) return null;
     const tbs = certAsn1.value[0];
     if (!Array.isArray(tbs.value)) return null;
-    let startIdx = 0;
-    if (
-      tbs.value[0] &&
-      tbs.value[0].tagClass === forge.asn1.Class.CONTEXT_SPECIFIC
-    ) {
-      startIdx = 1;
-    }
-    const spkiAsn1 = tbs.value[startIdx + 5];
+    const spkiAsn1 = tbs.value[spkiIndex(tbs.value)];
     if (!spkiAsn1) return null;
     return latin1ToUint8(forge.asn1.toDer(spkiAsn1).getBytes());
   } catch {

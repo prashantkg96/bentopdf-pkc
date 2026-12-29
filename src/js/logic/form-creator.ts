@@ -1290,7 +1290,7 @@ function showProperties(field: FormField): void {
             <span id="dateFormatExample" class="text-sm text-white font-medium ml-2"></span>
         </div>
         <div class="bg-blue-900/30 border border-blue-700/50 rounded p-2 mt-2">
-            <p class="text-xs text-blue-200">
+            <p class="text-xs text-blue-300">
                 <i data-lucide="info" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
                 <span><strong>Browser Note:</strong> Firefox and Chrome may show their native date picker format during selection. The correct format will apply when you finish entering the date.</span>
             </p>

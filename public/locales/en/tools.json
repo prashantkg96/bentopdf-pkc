@@ -1124,11 +1124,9 @@
   "timestampPdf": {
     "name": "Timestamp PDF",
     "pageTitle": "Timestamp PDF Online Free - RFC 3161 Document Timestamp | PKC PDF Tools",
-    "subtitle": "Add an RFC 3161 document timestamp to your PDF using a trusted Time Stamp Authority (TSA) server. Proves your document existed at a specific point in time. No certificate required.",
-    "tsaSectionTitle": "Timestamp Server (TSA)",
-    "selectTsa": "Select a TSA server",
+    "subtitle": "Add an RFC 3161 document timestamp to your PDF from FreeTSA, a free outside service. It shows that your document existed at a specific point in time. A fingerprint of the PDF is sent, never the PDF. No certificate required.",
     "applyTimestamp": "Apply Timestamp",
-    "successMessage": "PDF timestamped successfully! The timestamp can be verified in any PDF reader."
+    "successMessage": "Timestamp added. A PDF reader such as Adobe Acrobat may call its signer unknown, because it doesn't know FreeTSA. That doesn't mean the file has changed."
   },
   "emailToPdf": {
     "name": "Email to PDF",
@@ -1262,7 +1260,7 @@
       "removeBlankPagesAllBlank": "All pages are blank",
       "svgFailedToConvert": "Failed to convert SVG",
       "svgFailedToLoad": "Failed to load SVG",
-      "timestampFailed": "Failed to timestamp using TSA {{tsa}}: {{message}}",
+      "timestampFailed": "No timestamp added: {{message}}",
       "noOutputNodes": "No output nodes found. Add a Download node to complete your workflow.",
       "circularDependency": "Circular dependency detected in workflow. Please remove any loops between nodes.",
       "encryptOrdering": "The Encrypt node feeds into \"{{target}}\", which may fail on encrypted data. Move Encrypt to just before the output node.",
