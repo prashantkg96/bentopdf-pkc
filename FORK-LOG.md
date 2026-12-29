@@ -719,7 +719,7 @@ Badges on a solid dark fill keep their pale text, and so do surfaces that stay d
 - `.pkc-on-dark` is new, for a surface that is black in every theme: the page preview, the OCR log and the page numbers
   on thumbnails had dark brown text on black in light mode, because `white` is remapped there.
 - Compare PDFs' list of changes is a dark panel at 60%, which over cream is mid grey under pale text. In light mode it
-  is now solid.
+  is now solid. The FAQ list on PDF Multi Tool and PDF Workflow had the same fault and the same fix.
 
 `src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both; the second runs the theme's
 rules against every class list in the app.

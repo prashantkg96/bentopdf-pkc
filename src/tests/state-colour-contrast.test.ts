@@ -119,6 +119,7 @@ describe('state colours in light mode', () => {
     const inside = (outer: string, classes: string) =>
       lightColour(`<div class="${outer}">${span(classes)}</div>`);
     expect(inside('pkc-on-dark', 'text-red-400')).toBeUndefined();
+    expect(inside('pkc-on-dark', 'text-yellow-400')).toBeUndefined();
     expect(inside('faq-d', 'text-indigo-300')).toBeUndefined();
     expect(
       lightColour('<button disabled data-target class="text-red-400"></button>')
