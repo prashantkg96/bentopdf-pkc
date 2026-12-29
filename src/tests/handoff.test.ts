@@ -10,11 +10,16 @@ const pdf = () => new File(['x'], 'bank.pdf', { type: 'application/pdf' });
 
 /** One-record IndexedDB: `finish: false` is a page closed before it finished. */
 function fakeDb(record: unknown, { finish = true } = {}) {
-  const box = { record, flagWhenDeleted: null as string | null };
+  const box = {
+    record,
+    flagWhenDeleted: null as string | null,
+    deleteAsked: false,
+  };
   const later = (f: () => void) => setTimeout(f, 0);
   const store = {
     get: () => ({ result: box.record }),
     delete: () => {
+      box.deleteAsked = true;
       if (!finish) return;
       box.flagWhenDeleted = localStorage.getItem(FLAG);
       box.record = undefined;
@@ -38,13 +43,13 @@ function fakeDb(record: unknown, { finish = true } = {}) {
   return box;
 }
 
+const flag = () => localStorage.getItem(FLAG);
 const settle = () => new Promise((r) => setTimeout(r, 30));
 
 async function openPage(slug: string) {
   window.history.replaceState({}, '', `/${slug}.html`);
   vi.resetModules();
   await import('@/js/wrong-file');
-  await settle();
 }
 
 beforeEach(() => {
@@ -59,26 +64,28 @@ describe('files passed between tools', () => {
   it('are deleted by the next page, whichever it is, and then the flag', async () => {
     const box = fakeDb(waiting());
     await openPage('split-pdf');
+    await vi.waitFor(() => expect(flag()).toBeNull());
     expect(box.record).toBeUndefined();
     expect(box.flagWhenDeleted).toBe('merge-pdf');
-    expect(localStorage.getItem(FLAG)).toBeNull();
   });
 
   it('are still looked for when the page was closed while picking them up', async () => {
     const closed = fakeDb(waiting(), { finish: false });
     await openPage('merge-pdf');
+    await vi.waitFor(() => expect(closed.deleteAsked).toBe(true));
+    await settle();
     expect(closed.record).toBeDefined();
-    expect(localStorage.getItem(FLAG)).toBe('merge-pdf');
+    expect(flag()).toBe('merge-pdf');
 
     const next = fakeDb(closed.record);
     await openPage('split-pdf');
+    await vi.waitFor(() => expect(flag()).toBeNull());
     expect(next.record).toBeUndefined();
-    expect(localStorage.getItem(FLAG)).toBeNull();
   });
 
   it('a flag with no files behind it is taken down', async () => {
     fakeDb(undefined);
     await openPage('merge-pdf');
-    expect(localStorage.getItem(FLAG)).toBeNull();
+    await vi.waitFor(() => expect(flag()).toBeNull());
   });
 });

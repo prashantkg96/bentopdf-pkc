@@ -15,7 +15,11 @@ const viewer = resolve(process.cwd(), 'public/pdfjs-viewer');
 const page = readFileSync(resolve(viewer, 'viewer.html'), 'utf8');
 // Whichever file the viewer's page really loads.
 const script = page.match(/<script src="(viewer[^"]*\.mjs)"/)?.[1] ?? '';
-const code = readFileSync(resolve(viewer, script), 'utf8');
+// A checkout on Windows ends its lines with \r\n; classSource() looks for \n.
+const code = readFileSync(resolve(viewer, script), 'utf8').replaceAll(
+  '\r\n',
+  '\n'
+);
 
 /** One top-level class out of the viewer's bundle. */
 function classSource(name: string): string {
