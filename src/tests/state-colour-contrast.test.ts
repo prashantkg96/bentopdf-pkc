@@ -103,7 +103,7 @@ describe('state colours in light mode', () => {
             classes:
               readFileSync(join(root, file), 'utf8').match(
                 /(?<![\w:-])bg-(green|yellow|amber|red)-\d+\/\d+/g
-              ) ?? [],
+              ) ?? ([] as string[]),
           }))
         )
         .flatMap(({ classes }) =>
