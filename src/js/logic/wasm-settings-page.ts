@@ -1,7 +1,8 @@
 import { createIcons, icons } from 'lucide';
 import { showAlert, showLoader, hideLoader } from '../ui.js';
 import {
-  HostNotAllowedError,
+  AddressNotAllowedError,
+  InvalidAddressError,
   WasmProvider,
   type WasmPackage,
 } from '../utils/wasm-provider.js';
@@ -158,17 +159,21 @@ async function initializePage() {
   }
 
   function describeError(e: unknown): string {
-    if (e instanceof HostNotAllowedError) {
-      return t('tools:wasmSettings.hostNotAllowed', {
-        host: e.host,
+    if (e instanceof AddressNotAllowedError) {
+      return t('tools:wasmSettings.addressNotAllowed', {
+        address: e.origin,
         allowed: e.allowed.join(', '),
       });
+    }
+    if (e instanceof InvalidAddressError) {
+      return t('tools:wasmSettings.invalidAddress');
     }
     return e instanceof Error ? e.message : t('common.unknownError');
   }
 
-  async function testConnection(packageName: WasmPackage, url: string) {
-    if (!url.trim()) {
+  async function testConnection(packageName: WasmPackage, typed: string) {
+    const url = typed.trim();
+    if (!url) {
       showAlert(
         t('tools:wasmSettings.emptyUrlTitle'),
         t('tools:wasmSettings.emptyUrlMessage')
@@ -177,7 +182,7 @@ async function initializePage() {
     }
 
     try {
-      WasmProvider.assertUsable(url.trim());
+      WasmProvider.assertUsable(url);
     } catch (e: unknown) {
       showAlert(
         t('tools:wasmSettings.connectionFailedTitle'),
@@ -200,7 +205,8 @@ async function initializePage() {
         'success'
       );
     } else {
-      updateStatus(packageName, false);
+      // The saved address, if any, is still the one in use.
+      updateStatus(packageName, WasmProvider.isConfigured(packageName));
       showAlert(
         t('tools:wasmSettings.connectionFailedTitle'),
         result.error || t('tools:wasmSettings.connectionFailedMessage')
@@ -263,7 +269,7 @@ async function initializePage() {
       hideLoader();
       showAlert(
         t('tools:wasmSettings.errorTitle'),
-        e instanceof HostNotAllowedError
+        e instanceof AddressNotAllowedError || e instanceof InvalidAddressError
           ? describeError(e)
           : t('tools:wasmSettings.failedSave', { message: describeError(e) })
       );
@@ -276,14 +282,9 @@ async function initializePage() {
     clearPyMuPDFCache();
     clearGhostscriptCache();
 
-    const defaults = WasmProvider.getAllProviders();
-    pymupdfUrl.value = defaults.pymupdf || '';
-    ghostscriptUrl.value = defaults.ghostscript || '';
-    cpdfUrl.value = defaults.cpdf || '';
-
-    updateStatus('pymupdf', WasmProvider.isConfigured('pymupdf'));
-    updateStatus('ghostscript', WasmProvider.isConfigured('ghostscript'));
-    updateStatus('cpdf', WasmProvider.isConfigured('cpdf'));
+    // PKC: leaves the boxes empty. Upstream filled in the built-in addresses,
+    // which the next Save then kept as overrides.
+    loadConfiguration();
 
     const hasDefaults =
       WasmProvider.hasEnvDefault('pymupdf') ||

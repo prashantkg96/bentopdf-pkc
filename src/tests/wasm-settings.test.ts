@@ -98,7 +98,7 @@ describe('Advanced Features Settings', () => {
     box('cpdf').value = 'https://files.example.com/cpdf/';
     press('save-btn');
     expect(alerts).toHaveLength(1);
-    expect(alerts[0]).toContain('Nothing was saved');
+    expect(alerts[0]).toContain("isn't saved");
     expect(alerts[0]).toContain('files.example.com');
     expect(localStorage.getItem(KEY)).toBeNull();
     expect(label('cpdf')).toBe('Pre-configured');
@@ -145,9 +145,85 @@ describe('Advanced Features Settings', () => {
     expect(WasmProvider.getUrl('cpdf')).toBe(`${PROXY}/cpdf/`);
   });
 
-  it('allows only hosts that the security header allows', () => {
+  it.each([
+    'http://HOST/pymupdf/',
+    'https://HOST:8443/pymupdf/',
+    'https://me:pw@HOST/pymupdf/',
+    'https://HOST/pymupdf/?a=1',
+    'https://HOST/pymupdf/#a',
+    'javascript://HOST/%0aalert(1)',
+    'data://HOST/x',
+    'HOST/pymupdf/',
+  ])('refuses %s, typed or planted', async (shape) => {
+    const url = shape.replace('HOST', new URL(PROXY).host);
+    await openPage();
+    box('pymupdf').value = url;
+    press('save-btn');
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0]).toMatch(/^Error: .*saved/);
+    expect(localStorage.getItem(KEY)).toBeNull();
+
+    localStorage.setItem(KEY, JSON.stringify({ pymupdf: url }));
+    await openPage();
+    const { WasmProvider } = await import('../js/utils/wasm-provider');
+    expect(WasmProvider.getUrl('pymupdf')).toBe(`${PROXY}/pymupdf/`);
+  });
+
+  it('does not say "Saved" when the browser keeps nothing', async () => {
+    await openPage();
+    const full = vi
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new Error('storage is full');
+      });
+    box('cpdf').value = `${PROXY}/cpdf/next/`;
+    press('save-btn');
+    full.mockRestore();
+    expect(alerts).toEqual([
+      'Error: Failed to save configuration: storage is full',
+    ]);
+    expect(label('cpdf')).toBe('Pre-configured');
+  });
+
+  it('keeps the label of a saved address when a test of it fails', async () => {
+    localStorage.setItem(KEY, JSON.stringify({ cpdf: `${PROXY}/cpdf/next/` }));
+    vi.stubGlobal(
+      'fetch',
+      async () =>
+        new Response('<html>', { headers: { 'content-type': 'text/html' } })
+    );
+    await openPage();
+    press('cpdf-test');
+    await vi.waitFor(() => expect(alerts).toHaveLength(1));
+    expect(alerts[0]).toContain('Connection Failed');
+    expect(label('cpdf')).toBe('Custom Override');
+  });
+
+  it('goes back to the built-in modules on Reset, and Save then keeps them', async () => {
+    localStorage.setItem(KEY, JSON.stringify({ cpdf: `${PROXY}/cpdf/next/` }));
+    await openPage();
+    press('clear-btn');
+    expect(box('cpdf').value).toBe('');
+    press('save-btn');
+    for (const name of ['pymupdf', 'ghostscript', 'cpdf']) {
+      expect(label(name)).toBe('Pre-configured');
+    }
+    expect(localStorage.getItem(KEY)).toBeNull();
+  });
+
+  it('allows only servers that the security header allows', async () => {
     const policy = readFileSync(resolve('public/_headers'), 'utf8');
-    expect(policy).toMatch(new RegExp(`script-src [^;]*${PROXY}[ ;]`));
-    expect(policy).not.toContain('jsdelivr');
+    await openPage();
+    box('cpdf').value = 'https://files.example.com/cpdf/';
+    press('save-btn');
+    const allowed = alerts[0]
+      .match(/own servers: (.*?)\. Leave/)![1]
+      .split(', ');
+    expect(allowed).toContain(PROXY);
+    for (const origin of allowed) {
+      if (origin === location.origin) continue; // 'self'
+      expect(policy).toMatch(new RegExp(`script-src [^;]*${origin}[ ;]`));
+      expect(policy).toMatch(new RegExp(`connect-src [^;]*${origin}[ ;]`));
+    }
   });
 });

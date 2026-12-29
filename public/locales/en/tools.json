@@ -1271,7 +1271,7 @@
   },
   "wasmSettings": {
     "title": "Advanced Features Settings",
-    "description": "Configure external processing modules to enable advanced PDF features. These modules are optional and licensed separately.",
+    "description": "The processing modules behind the advanced PDF tools. They are ready to use, and licensed separately.",
     "status": {
       "testing": "Testing...",
       "customOverride": "Custom Override",
@@ -1294,7 +1294,8 @@
     "savingConfiguration": "Saving configuration...",
     "savedTitle": "Saved",
     "savedMessage": "Configuration saved successfully!",
-    "hostNotAllowed": "Nothing was saved. This site only runs modules from its own servers ({{allowed}}), so an address on {{host}} can't be used here. Leave the box empty to use the built-in module.",
+    "addressNotAllowed": "An address on {{address}} can't be used here, so it isn't saved. This site only runs modules from its own servers: {{allowed}}. Leave the box empty to use the built-in module.",
+    "invalidAddress": "That isn't an address this page can use, so nothing was saved. It should start with https:// and end with the folder's name, with no ? or # in it.",
     "errorTitle": "Error",
     "failedSave": "Failed to save configuration: {{message}}",
     "emptyUrlTitle": "Empty URL",
