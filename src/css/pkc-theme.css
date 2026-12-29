@@ -317,6 +317,50 @@
   color: #162456;
 }
 
+/* The same for the other pale colours that stand for a state (done, careful,
+   wrong) or a group: made for dark panels, and between 1:1 and 2.6:1 on the cream
+   ones. Left alone: a badge on a solid dark fill of its own colour, where the
+   pale text is right, and a disabled button, which has its own grey. */
+[data-theme='light']
+  :is(.text-green-200, .text-green-300, .text-green-400, .text-green-500):not(
+    .bg-green-900
+  ) {
+  color: #0d542b;
+}
+[data-theme='light']
+  :is(
+    .text-yellow-200,
+    .text-yellow-300,
+    .text-yellow-400,
+    .text-yellow-500,
+    .text-amber-200,
+    .text-amber-300,
+    .text-amber-400
+  ):not(.bg-yellow-900) {
+  color: #633409;
+}
+[data-theme='light']
+  :is(.text-red-200, .text-red-400, .text-red-500):not(.bg-red-900, :disabled) {
+  color: #82181a;
+}
+[data-theme='light'] .text-indigo-200 {
+  color: #1e1a4d;
+}
+/* indigo-300 is the pale orange accent here. Not the home page's big heading pill,
+   which is large enough to read and part of its look. */
+[data-theme='light'] .text-indigo-300:not(.text-2xl) {
+  color: #a84400;
+}
+[data-theme='light'] :is(.text-purple-400, .text-violet-300) {
+  color: #4d179a;
+}
+[data-theme='light'] .text-rose-300 {
+  color: #a50036;
+}
+[data-theme='light'] .text-teal-300 {
+  color: #005f5a;
+}
+
 @layer base {
   /* Dark (default): leave the backdrop transparent so `color-scheme: dark` paints
      the browser's dark canvas (~#121212), identical to the homepage — not the

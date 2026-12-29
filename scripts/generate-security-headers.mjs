@@ -166,10 +166,12 @@ export function buildSecurityHeaders(env = process.env) {
     `default-src 'self'`,
     `script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: ${APP_INLINE_SCRIPT_HASHES.map((hash) => `'${hash}'`).join(' ')} ${scriptSources.join(' ')}`.trim(),
     `worker-src 'self' blob:`,
-    `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
+    `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: blob: https:`,
-    `font-src 'self' data: https://fonts.gstatic.com ${fontOrigins.join(' ')}`.trim(),
-    `connect-src 'self' blob:${githubApiSource} https://fonts.gstatic.com ${connectOrigins.join(' ')}`.trim(),
+    // PKC: no Google Fonts, here or in public/_headers. The app's typefaces are its
+    // own or the main site's, so nothing it draws should reach Google.
+    `font-src 'self' data: ${fontOrigins.join(' ')}`.trim(),
+    `connect-src 'self' blob:${githubApiSource} ${connectOrigins.join(' ')}`.trim(),
     `object-src 'none'`,
     `base-uri 'self'`,
     `frame-src 'self' blob:`,

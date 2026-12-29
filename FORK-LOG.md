@@ -696,3 +696,27 @@ keeps its own title. The home page's title and description now say what sets it 
 working offline (tested with the connection cut: after pressing Offline mode, the home page and the
 tools open and merge a file). The 11 tool titles that say "online" keep it, because that is what people
 search for. `src/tests/page-titles.test.ts` keeps it that way.
+
+## 2026-12-29: no Google font, and pale colours readable in light mode
+
+Draft, at Prashant's word ("Fix both"). Not merged or deployed yet.
+
+**The font.** The home page (`simple-index.html`) loaded Manrope and Space Grotesk from Google, so every visitor's
+browser contacted Google, while the main site's privacy page says "Google Fonts is not used". It now links the main
+site's own `/assets/shared/fonts.css`, from the same origin as the favicon and the nav, so it works offline too (`sw.js`
+already keeps `/assets/`). `vite-ignore` tells Vite the file isn't in this repo. No other page here asked for it. The
+security header (`public/_headers`, and the generator that mirrors it) no longer allows Google's two font hosts, which
+also stops the vendored viewer: its stylesheet has an `@import` of Open Sans from Google. It sits after other rules, so
+browsers should ignore it already. The tool pages never loaded Manrope; they keep the system font, as before.
+
+**The colours.** Advanced Features Settings' green box had pale green text on grey-green in light mode, about 1:1, and
+its status labels the same. The cause is the blue notes' of earlier today, in every other hue: text made for dark
+panels, on cream. `pkc-theme.css` now darkens the pale greens, yellows, ambers, reds, purples and the workflow's group
+colours in light mode only, so the same faults go on some 100 pages at once (red bins, warnings, "valid" lines, the
+shortcuts note). Badges on a solid dark fill keep their pale text. Duplex Collate's odd-page warning takes the same
+lighter tint as the other warnings, in both modes.
+
+`src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both.
+
+**Left alone.** OCR, Edit PDF Text and text boxes in other scripts fetch Noto fonts from `rawcdn.githack.com` (not
+Google) the first time they are needed.
