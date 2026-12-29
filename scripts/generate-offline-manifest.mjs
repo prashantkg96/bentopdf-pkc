@@ -6,7 +6,13 @@
 // cacheable, runtime-needed files (JS/WASM/CSS/fonts/images/locale JSON),
 // excluding source maps and pre-compressed (.br/.gz) variants and HTML (the
 // loaded shell is already runtime-cached by the SW's network-first strategy).
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -15,6 +21,10 @@ const require = createRequire(import.meta.url);
 const DIST = 'dist';
 const BASE = (process.env.BASE_URL || '/').replace(/\/?$/, '/'); // trailing slash
 
+// .otf is left out on purpose: only the four CJK fonts in fonts/noto use it, at
+// 16 MB each. They are kept on the device after their first use instead
+// (src/js/utils/font-loader.ts). The other scripts' fonts, 4 MB in all, are in.
+//
 // Includes .html — PKC PDF Tools tools are separate pages (merge-pdf.html, …), so
 // they must be cached for offline navigation to work, not just their assets.
 const CACHEABLE =
@@ -47,6 +57,20 @@ function walk(dir, out = []) {
     else out.push(full);
   }
   return out;
+}
+
+// The app's own fonts for other scripts (scripts/fetch-script-fonts.mjs) must
+// have reached dist: without them OCR falls back to a font that has no Hindi.
+if (!process.env.VITE_OCR_FONT_BASE_URL?.trim()) {
+  const missing = Object.keys(require('./script-fonts.sha256.json')).filter(
+    (file) => !existsSync(join(DIST, 'fonts/noto', file))
+  );
+  if (missing.length > 0) {
+    throw new Error(
+      `[offline-manifest] fonts missing from dist: ${missing.join(', ')}. ` +
+        'Run `npm run fonts:fetch`, then build again.'
+    );
+  }
 }
 
 const skippedOfflineChunks = [];

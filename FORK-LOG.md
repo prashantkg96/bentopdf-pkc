@@ -696,3 +696,88 @@ keeps its own title. The home page's title and description now say what sets it 
 working offline (tested with the connection cut: after pressing Offline mode, the home page and the
 tools open and merge a file). The 11 tool titles that say "online" keep it, because that is what people
 search for. `src/tests/page-titles.test.ts` keeps it that way.
+
+## 2026-12-29: no Google font, and pale colours readable in light mode
+
+Draft, at Prashant's word ("Fix both"). Not merged or deployed yet.
+
+**The font.** The home page (`simple-index.html`) loaded Manrope and Space Grotesk from Google, so every visitor's
+browser contacted Google, while the main site's privacy page says "Google Fonts is not used". It now links the main
+site's own `/assets/shared/fonts.css`, from the same origin as the favicon and the nav. `vite-ignore` tells Vite the
+file isn't in this repo. `sw.js` keeps it for offline use from the second visit, like the nav; the Offline mode button's
+own list doesn't hold it, so a first visit cut off at once shows the system font. No other page here asked Google for a
+font. The security header (`public/_headers`, and the generator that mirrors it) no longer allows Google's two font
+hosts, which also covers the vendored viewer: its stylesheet has an `@import` of Open Sans from Google, which browsers
+ignore because it sits after other rules. The tool pages never loaded Manrope; they keep the system font, as before.
+
+**The colours.** Advanced Features Settings' green box had pale green text on grey-green in light mode, about 1:1, and
+its status labels the same. The cause is that of the blue notes earlier today, in every other hue: text made for dark
+panels, on cream. `pkc-theme.css` now darkens the pale greens, yellows, ambers, reds and purples in light mode only,
+wherever they are: warnings, "valid" lines, red bins, the shortcuts note, the workflow's group names, link hovers.
+Badges on a solid dark fill keep their pale text, and so do surfaces that stay dark.
+
+- `.pkc-on-dark` is new, for a surface that is black in every theme: the page preview, the OCR log and the page numbers
+  on thumbnails had dark brown text on black in light mode, because `white` is remapped there.
+- Compare PDFs' list of changes is a dark panel at 60%, which over cream is mid grey under pale text. In light mode it
+  is now solid. The FAQ list on PDF Multi Tool and PDF Workflow had the same fault and the same fix.
+
+**After the laptop's look** (all 136 pages in light mode, none worse than live, 173 texts fixed), these too:
+
+- Dialogs over a black backdrop came out grey in light glass mode, because their panel is see-through white. They are
+  solid there now, in the plain light theme's colours.
+- Buttons in a strong colour (Bookmark's Delete All and others) keep white text in light mode where dark brown was hard to
+  read, at rest or under the mouse. The red bin turns a brighter red under the mouse, not near black.
+- In both modes: buttons that turn grey under the mouse (Test in Advanced Features Settings and others) lost their label,
+  since that grey is the muted text colour here; and the chosen option in Fix Page Size and Posterize had muted text on
+  orange, near black now.
+
+`src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both; the second runs the theme's
+rules against every class list in the app.
+
+## 2026-12-29: the fonts for other scripts come from this site
+
+Draft, at Prashant's word ("Serve fonts from my site"). Not merged or deployed yet.
+
+OCR on every run, Edit PDF Text each time it opened, and text boxes with letters outside Western European fetched a Noto
+font from `rawcdn.githack.com` the first time that browser needed it, so an outside host that neither privacy page named
+saw the visitor's address. The site now serves the same 27 files itself, from `fonts/noto/`.
+
+- **Where they come from.** The build takes them once from the same two pinned commits of Google's `noto-fonts` and
+  `noto-cjk` on GitHub (`scripts/fetch-script-fonts.mjs`), and stops unless each matches its SHA-256 in
+  `scripts/script-fonts.sha256.json`. They are 67 MB, so they are not in git; a first build on a machine downloads them.
+  The largest is 16 MB, under Cloudflare's 25 MB limit for a file.
+- **Licence.** SIL Open Font License 1.1. The files are unchanged, and both licence texts ship beside them.
+- **For visitors** nothing else changes: a browser fetches only the fonts a file or a language needs (Edit PDF Text always
+  takes the Latin one), once, and keeps them as before. Offline mode now includes all but the four Chinese, Japanese and Korean fonts (4 MB more);
+  those are 16 MB each and still need one use online first.
+- **The service worker** (`sw.js`) used to drop a kept file when one of the same name came from elsewhere. PDF Editor's own
+  fallback fonts share three names with these, so it now does that for LibreOffice files only, which it was written for.
+- **The security header** no longer allows any outside host for fonts.
+
+`VITE_OCR_FONT_BASE_URL` still points a self-hosted copy elsewhere. `src/tests/script-fonts.test.ts` keeps all this.
+
+## 2026-12-29: Advanced Features Settings tells the truth
+
+Draft, at Prashant's word ("Fix those too"). Not merged or deployed yet.
+
+- **An address of your own was "saved", then gone.** Upstream trusts a typed host until the page is left and drops it at the
+  next load, on purpose: a stored address could have been planted, and code is loaded from it. Every tool is a page of its
+  own, so such an address was never used at all. It can't be on this site: the security header loads engines only from here
+  and from our own `bentopdf-wasm-proxy`. Remembering it would have broken the tools instead. So Save and Test now refuse
+  anything else, say why, and save nothing. An address on those two servers is kept and used. The whole origin is compared
+  now, not the host name alone: `http://`, another port, a password or a query passed before.
+- **jsDelivr** was trusted too, and the page recommended its addresses for copying, though the header blocks it: one saved from
+  there stayed and broke the tools that use it. It is refused now, a kept one is dropped, and the page offers the built-in
+  address. The box at the top no longer says that any source will do. Without `VITE_WASM_*` set, jsDelivr still is the default.
+- **"Not Configured" on modules that are ready.** The page's script set the right label, and the translation pass that runs
+  after it wrote the first one back.
+
+- Also: "Saved" is no longer said when the browser kept nothing, a failed Test no longer hides that a saved address is in use,
+  a "not found" page no longer passes the Test, and Reset leaves the boxes empty, so that Save doesn't keep the defaults.
+
+`src/tests/wasm-settings.test.ts` runs the page's own HTML and script; the translation pass after it is imitated.
+
+**Checked on the laptop, 2026-12-29,** at `f6502666`, in Chrome, with the build served under the site's real name on that
+machine only: OCR in English, Hindi and Japanese, Edit PDF Text, a Hindi text box in Edit PDF, all of it again offline
+(OCR excepted), these settings, and the colours. Nothing went to GitHack or Google, and no text on the 136 pages reads
+worse than live. One test looked for Unix line endings and failed on Windows; mended.

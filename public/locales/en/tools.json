@@ -1271,7 +1271,7 @@
   },
   "wasmSettings": {
     "title": "Advanced Features Settings",
-    "description": "Configure external processing modules to enable advanced PDF features. These modules are optional and licensed separately.",
+    "description": "The processing modules behind the advanced PDF tools. They are ready to use, and licensed separately.",
     "status": {
       "testing": "Testing...",
       "customOverride": "Custom Override",
@@ -1279,12 +1279,12 @@
       "notConfigured": "Not Configured"
     },
     "preconfiguredTitle": "Pre-configured and ready to use.",
-    "preconfiguredDescription": "Advanced processing modules are loaded automatically from CDN. You can override the URLs below if you need to use a custom source (e.g., for air-gapped or self-hosted deployments).",
+    "preconfiguredDescription": "The modules load by themselves, from this site's own servers, so there is nothing to set up. The boxes below only take an address on those servers.",
     "usingDefault": "Using default: {{url}}",
     "pymupdfSubtitle": "Document Processing Engine",
     "pymupdfFeatures": "Enables: PDF to Text, Markdown, SVG, DOCX, Excel • Extract Images/Tables • Format Conversion",
     "testButton": "Test",
-    "recommendedLabel": "Recommended:",
+    "recommendedLabel": "Built in:",
     "copyTitle": "Copy to clipboard",
     "ghostscriptSubtitle": "PDF/A Conversion Engine",
     "ghostscriptFeatures": "Enables: PDF/A-1b, PDF/A-2b, PDF/A-3b Conversion • Font to Outline",
@@ -1294,6 +1294,8 @@
     "savingConfiguration": "Saving configuration...",
     "savedTitle": "Saved",
     "savedMessage": "Configuration saved successfully!",
+    "addressNotAllowed": "An address on {{address}} can't be used here, so it isn't saved. This site only runs modules from its own servers: {{allowed}}. Leave the box empty to use the built-in module.",
+    "invalidAddress": "That isn't an address this page can use, so nothing was saved. It should start with https:// and end with the folder's name, with no ? or # in it.",
     "errorTitle": "Error",
     "failedSave": "Failed to save configuration: {{message}}",
     "emptyUrlTitle": "Empty URL",

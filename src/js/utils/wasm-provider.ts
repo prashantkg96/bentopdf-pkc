@@ -30,44 +30,63 @@ const ENV_DEFAULTS: Record<WasmPackage, string> = {
   cpdf: envOrDefault(import.meta.env.VITE_WASM_CPDF_URL, CDN_DEFAULTS.cpdf),
 };
 
-function hostnameOf(url: string): string | null {
+/**
+ * The origin of an address engines can be loaded from, or null. PKC: upstream
+ * compared host names only, so http://, another port, a password or a query on a
+ * trusted host passed, was "saved", and broke the tool.
+ */
+function originOf(url: string): string | null {
   try {
-    return new URL(url).hostname;
+    const u = new URL(url);
+    if (!['http:', 'https:'].includes(u.protocol)) return null;
+    if (u.username || u.password || /[?#]/.test(url)) return null;
+    return u.origin;
   } catch {
     return null;
   }
 }
 
-function collectBuiltinTrustedHosts(): Set<string> {
-  const hosts = new Set<string>();
-  if (typeof location !== 'undefined' && location.hostname) {
-    hosts.add(location.hostname);
-  }
-  for (const url of Object.values(CDN_DEFAULTS)) {
-    const h = hostnameOf(url);
-    if (h) hosts.add(h);
-  }
+function collectBuiltinTrustedOrigins(): Set<string> {
+  const origins = new Set<string>();
+  const own =
+    typeof location === 'undefined' ? null : originOf(location.origin);
+  if (own) origins.add(own);
+  // PKC: only the origins this build loads from, which are jsDelivr's when no
+  // VITE_WASM_* is set. Upstream adds jsDelivr always; here the security header
+  // blocks it, so an address there was kept and then broke every tool using it.
   for (const url of Object.values(ENV_DEFAULTS)) {
-    const h = hostnameOf(url);
-    if (h) hosts.add(h);
+    const origin = originOf(url);
+    if (origin) origins.add(origin);
   }
-  return hosts;
+  return origins;
 }
 
-const BUILTIN_TRUSTED_HOSTS = collectBuiltinTrustedHosts();
+const BUILTIN_TRUSTED_ORIGINS = collectBuiltinTrustedOrigins();
+
+/** Not a plain web address: no https://, or a password, query or # in it. */
+export class InvalidAddressError extends Error {}
+
+/** An address this site can't load code from (public/_headers). */
+export class AddressNotAllowedError extends Error {
+  constructor(
+    readonly origin: string,
+    readonly allowed: string[]
+  ) {
+    super(`${origin} is not one of: ${allowed.join(', ')}`);
+  }
+}
 
 class WasmProviderManager {
   private config: WasmProviderConfig;
   private validationCache: Map<WasmPackage, boolean> = new Map();
-  private trustedHosts: Set<string> = new Set<string>(BUILTIN_TRUSTED_HOSTS);
 
   constructor() {
     this.config = this.loadConfig();
   }
 
   private isTrustedUrl(url: string): boolean {
-    const host = hostnameOf(url);
-    return !!host && this.trustedHosts.has(host);
+    const origin = originOf(url);
+    return !!origin && BUILTIN_TRUSTED_ORIGINS.has(origin);
   }
 
   private loadConfig(): WasmProviderConfig {
@@ -114,12 +133,10 @@ class WasmProviderManager {
     return ENV_DEFAULTS[packageName];
   }
 
-  private saveConfig(): void {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.config));
-    } catch (e) {
-      console.error('[WasmProvider] Failed to save config to localStorage:', e);
-    }
+  /** PKC: throws when the browser won't keep it, so the page can't say "Saved". */
+  private saveConfig(config: WasmProviderConfig): void {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    this.config = config;
   }
 
   getUrl(packageName: WasmPackage): string | undefined {
@@ -133,22 +150,39 @@ class WasmProviderManager {
     return this.getEnvDefault(packageName);
   }
 
+  /**
+   * PKC: throws for an address that can't be used here. Upstream trusted any host
+   * until the page was left, said "saved", and dropped the address at the next
+   * load, since a stored address could have been planted. The security header
+   * refuses such hosts anyway, so say so instead of saving.
+   */
+  assertUsable(url: string): void {
+    const origin = originOf(url);
+    if (!origin) {
+      throw new InvalidAddressError(`Not a usable web address: ${url}`);
+    }
+    if (!BUILTIN_TRUSTED_ORIGINS.has(origin)) {
+      throw new AddressNotAllowedError(origin, [...BUILTIN_TRUSTED_ORIGINS]);
+    }
+  }
+
+  getDefaultUrl(packageName: WasmPackage): string {
+    return ENV_DEFAULTS[packageName];
+  }
+
   setUrl(packageName: WasmPackage, url: string): void {
     const normalizedUrl = url.endsWith('/') ? url : `${url}/`;
-    const host = hostnameOf(normalizedUrl);
-    if (!host) {
-      throw new Error('Invalid URL');
-    }
-    this.trustedHosts.add(host);
-    this.config[packageName] = normalizedUrl;
+    this.assertUsable(normalizedUrl);
+    this.saveConfig({ ...this.config, [packageName]: normalizedUrl });
     this.validationCache.delete(packageName);
-    this.saveConfig();
   }
 
   removeUrl(packageName: WasmPackage): void {
-    delete this.config[packageName];
+    if (!this.config[packageName]) return;
+    const rest = { ...this.config };
+    delete rest[packageName];
+    this.saveConfig(rest);
     this.validationCache.delete(packageName);
-    this.saveConfig();
   }
 
   isConfigured(packageName: WasmPackage): boolean {
@@ -241,9 +275,11 @@ class WasmProviderManager {
       const contentType = response.headers.get('content-type');
       if (
         contentType &&
-        !contentType.includes('javascript') &&
-        !contentType.includes('application/octet-stream') &&
-        !contentType.includes('text/')
+        // PKC: a site's own "not found" page is text too
+        (contentType.includes('text/html') ||
+          (!contentType.includes('javascript') &&
+            !contentType.includes('application/octet-stream') &&
+            !contentType.includes('text/')))
       ) {
         return {
           valid: false,
@@ -288,7 +324,6 @@ class WasmProviderManager {
   clearAll(): void {
     this.config = {};
     this.validationCache.clear();
-    this.trustedHosts = new Set<string>(BUILTIN_TRUSTED_HOSTS);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (e) {

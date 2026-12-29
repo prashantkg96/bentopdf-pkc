@@ -1,6 +1,11 @@
 import { createIcons, icons } from 'lucide';
 import { showAlert, showLoader, hideLoader } from '../ui.js';
-import { WasmProvider, type WasmPackage } from '../utils/wasm-provider.js';
+import {
+  AddressNotAllowedError,
+  InvalidAddressError,
+  WasmProvider,
+  type WasmPackage,
+} from '../utils/wasm-provider.js';
 import { clearPyMuPDFCache } from '../utils/pymupdf-loader.js';
 import { clearGhostscriptCache } from '../utils/ghostscript-dynamic-loader.js';
 import { initI18n, t } from '../i18n/index.js';
@@ -90,6 +95,7 @@ async function initializePage() {
     const config = WasmProvider.getAllProviders();
 
     for (const { name, input } of packages) {
+      showBuiltInAddress(name);
       const url = config[name];
       if (!url) continue;
 
@@ -101,6 +107,18 @@ async function initializePage() {
       }
       updateStatus(name, true);
     }
+  }
+
+  // PKC: the page's own "Recommended" address is jsDelivr's, which this site
+  // refuses. Show, and copy, the one the build uses.
+  function showBuiltInAddress(name: WasmPackage) {
+    const url = WasmProvider.getDefaultUrl(name);
+    const code = document.getElementById(`${name}-recommended`);
+    if (!code) return;
+    code.textContent = url;
+    code.parentElement
+      ?.querySelector('.copy-btn')
+      ?.setAttribute('data-copy', url);
   }
 
   function updateStatus(
@@ -116,6 +134,10 @@ async function initializePage() {
 
     const statusEl = statusMap[packageName];
     if (!statusEl) return;
+
+    // PKC: the page-wide translation pass runs after this and writes the text of
+    // data-i18n, "Not Configured", back over the real status.
+    statusEl.removeAttribute('data-i18n');
 
     if (testing) {
       statusEl.textContent = t('tools:wasmSettings.status.testing');
@@ -136,11 +158,35 @@ async function initializePage() {
     }
   }
 
-  async function testConnection(packageName: WasmPackage, url: string) {
-    if (!url.trim()) {
+  function describeError(e: unknown): string {
+    if (e instanceof AddressNotAllowedError) {
+      return t('tools:wasmSettings.addressNotAllowed', {
+        address: e.origin,
+        allowed: e.allowed.join(', '),
+      });
+    }
+    if (e instanceof InvalidAddressError) {
+      return t('tools:wasmSettings.invalidAddress');
+    }
+    return e instanceof Error ? e.message : t('common.unknownError');
+  }
+
+  async function testConnection(packageName: WasmPackage, typed: string) {
+    const url = typed.trim();
+    if (!url) {
       showAlert(
         t('tools:wasmSettings.emptyUrlTitle'),
         t('tools:wasmSettings.emptyUrlMessage')
+      );
+      return;
+    }
+
+    try {
+      WasmProvider.assertUsable(url);
+    } catch (e: unknown) {
+      showAlert(
+        t('tools:wasmSettings.connectionFailedTitle'),
+        describeError(e)
       );
       return;
     }
@@ -159,7 +205,8 @@ async function initializePage() {
         'success'
       );
     } else {
-      updateStatus(packageName, false);
+      // The saved address, if any, is still the one in use.
+      updateStatus(packageName, WasmProvider.isConfigured(packageName));
       showAlert(
         t('tools:wasmSettings.connectionFailedTitle'),
         result.error || t('tools:wasmSettings.connectionFailedMessage')
@@ -183,6 +230,11 @@ async function initializePage() {
     showLoader(t('tools:wasmSettings.savingConfiguration'));
 
     try {
+      // All of them first, so that a refused one leaves nothing half saved.
+      for (const { value } of [pymupdfUrl, ghostscriptUrl, cpdfUrl]) {
+        if (value.trim()) WasmProvider.assertUsable(value.trim());
+      }
+
       if (pymupdfUrl.value.trim()) {
         WasmProvider.setUrl('pymupdf', pymupdfUrl.value.trim());
         updateStatus('pymupdf', true);
@@ -215,11 +267,11 @@ async function initializePage() {
       );
     } catch (e: unknown) {
       hideLoader();
-      const errorMessage =
-        e instanceof Error ? e.message : t('common.unknownError');
       showAlert(
         t('tools:wasmSettings.errorTitle'),
-        t('tools:wasmSettings.failedSave', { message: errorMessage })
+        e instanceof AddressNotAllowedError || e instanceof InvalidAddressError
+          ? describeError(e)
+          : t('tools:wasmSettings.failedSave', { message: describeError(e) })
       );
     }
   });
@@ -230,14 +282,9 @@ async function initializePage() {
     clearPyMuPDFCache();
     clearGhostscriptCache();
 
-    const defaults = WasmProvider.getAllProviders();
-    pymupdfUrl.value = defaults.pymupdf || '';
-    ghostscriptUrl.value = defaults.ghostscript || '';
-    cpdfUrl.value = defaults.cpdf || '';
-
-    updateStatus('pymupdf', WasmProvider.isConfigured('pymupdf'));
-    updateStatus('ghostscript', WasmProvider.isConfigured('ghostscript'));
-    updateStatus('cpdf', WasmProvider.isConfigured('cpdf'));
+    // PKC: leaves the boxes empty. Upstream filled in the built-in addresses,
+    // which the next Save then kept as overrides.
+    loadConfiguration();
 
     const hasDefaults =
       WasmProvider.hasEnvDefault('pymupdf') ||
