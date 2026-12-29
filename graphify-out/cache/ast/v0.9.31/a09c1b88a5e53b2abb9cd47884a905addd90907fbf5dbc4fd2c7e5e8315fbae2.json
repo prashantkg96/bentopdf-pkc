@@ -1,0 +1,424 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_fork_log_md",
+      "label": "FORK-LOG.md",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "label": "PKC PDF Tools \u2014 fork log",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_12_12_security_ui_review_forensics_tools_and_safety_fixes_pkc_only_nothing_from_upstream",
+      "label": "2026-12-12 \u2014 Security & UI review: forensics tools and safety fixes (PKC only, nothing from upstream)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L32"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_12_28_save_signature_starts_unticked_pkc_only",
+      "label": "2026-12-28 \u2014 \"Save signature\" starts unticked (PKC only)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L86"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_12_04_my_signatures_pkc_only_nothing_from_upstream",
+      "label": "2026-12-04 \u2014 My signatures (PKC only, nothing from upstream)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L108"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_12_03_upstream_sync_2026_09_03_2026_11_19_upstream_v2_8_12_f1d685bc",
+      "label": "2026-12-03 \u2014 Upstream sync: 2026-09-03 \u2192 2026-11-19 (upstream v2.8.12, `f1d685bc`)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L137"
+    },
+    {
+      "id": "$graphify-root$_fork_log_taken",
+      "label": "Taken",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L147"
+    },
+    {
+      "id": "$graphify-root$_fork_log_not_taken",
+      "label": "Not taken",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L163"
+    },
+    {
+      "id": "$graphify-root$_fork_log_features_taken_afterwards_branch_feat_2026_12_features",
+      "label": "Features taken afterwards (branch `feat/2026-12-features`)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L175"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "label": "2026-09-04 \u2014 Upstream sync: 2026-06-27 \u2192 2026-09-03 (upstream v2.8.8)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L199"
+    },
+    {
+      "id": "$graphify-root$_fork_log_security_and_correctness_fixes_taken",
+      "label": "Security and correctness fixes taken",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L207"
+    },
+    {
+      "id": "$graphify-root$_fork_log_deliberately_not_taken",
+      "label": "Deliberately not taken",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L222"
+    },
+    {
+      "id": "$graphify-root$_fork_log_features_taken",
+      "label": "Features taken",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L233"
+    },
+    {
+      "id": "$graphify-root$_fork_log_porting_a_page_from_upstream",
+      "label": "Porting a page from upstream",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L252"
+    },
+    {
+      "id": "$graphify-root$_fork_log_office_to_pdf_restored",
+      "label": "Office to PDF restored",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L269"
+    },
+    {
+      "id": "$graphify-root$_fork_log_edit_pdf_text_and_the_viewer_engine_swap_underneath_it",
+      "label": "Edit PDF Text, and the viewer engine swap underneath it",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L309"
+    },
+    {
+      "id": "$graphify-root$_fork_log_branding_sweep",
+      "label": "Branding sweep",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L343"
+    },
+    {
+      "id": "$graphify-root$_fork_log_pwa_and_offline_mode",
+      "label": "PWA and offline mode",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L399"
+    },
+    {
+      "id": "$graphify-root$_fork_log_office_to_pdf_is_excluded_from_offline_mode_by_design",
+      "label": "Office to PDF is excluded from offline mode, by design",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L424"
+    },
+    {
+      "id": "$graphify-root$_fork_log_browser_verification_2026_09_04",
+      "label": "Browser verification (2026-09-04)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L448"
+    },
+    {
+      "id": "$graphify-root$_fork_log_office_to_pdf_is_deployed_and_live_2026_09_04",
+      "label": "Office to PDF is deployed and live (2026-09-04)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L482"
+    },
+    {
+      "id": "$graphify-root$_fork_log_offline_marking_on_tool_cards",
+      "label": "Offline marking on tool cards",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L519"
+    },
+    {
+      "id": "$graphify-root$_fork_log_known_stale_tests_pre_existing_not_caused_by_this_sync",
+      "label": "Known stale tests (pre-existing, not caused by this sync)",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L536"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_10_23_the_sticky_top_pill_no_longer_sits_on_any_tool_s_controls",
+      "label": "2026-10-23 \u2014 The sticky top pill no longer sits on any tool's controls",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L554"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_10_23_light_mode_bookmark_s_panels_and_white_paper_everywhere",
+      "label": "2026-10-23 \u2014 Light mode: Bookmark's panels, and white paper everywhere",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L601"
+    },
+    {
+      "id": "$graphify-root$_fork_log_2026_12_22_one_description_per_page_for_search_results",
+      "label": "2026-12-22: one description per page, for search results",
+      "file_type": "document",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L629"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_fork_log_md",
+      "target": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_12_12_security_ui_review_forensics_tools_and_safety_fixes_pkc_only_nothing_from_upstream",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_12_28_save_signature_starts_unticked_pkc_only",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L86",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_12_04_my_signatures_pkc_only_nothing_from_upstream",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_12_03_upstream_sync_2026_09_03_2026_11_19_upstream_v2_8_12_f1d685bc",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L137",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_12_03_upstream_sync_2026_09_03_2026_11_19_upstream_v2_8_12_f1d685bc",
+      "target": "$graphify-root$_fork_log_taken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_12_03_upstream_sync_2026_09_03_2026_11_19_upstream_v2_8_12_f1d685bc",
+      "target": "$graphify-root$_fork_log_not_taken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L163",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_12_03_upstream_sync_2026_09_03_2026_11_19_upstream_v2_8_12_f1d685bc",
+      "target": "$graphify-root$_fork_log_features_taken_afterwards_branch_feat_2026_12_features",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L175",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L199",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_security_and_correctness_fixes_taken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L207",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_deliberately_not_taken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L222",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_features_taken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L233",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_porting_a_page_from_upstream",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L252",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_office_to_pdf_restored",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L269",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_edit_pdf_text_and_the_viewer_engine_swap_underneath_it",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L309",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_branding_sweep",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L343",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_pwa_and_offline_mode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L399",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_office_to_pdf_is_excluded_from_offline_mode_by_design",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L424",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_browser_verification_2026_09_04",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L448",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_office_to_pdf_is_deployed_and_live_2026_09_04",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L482",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_md",
+      "target": "$graphify-root$_r2_buckets_md",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L493",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_offline_marking_on_tool_cards",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L519",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_2026_09_04_upstream_sync_2026_06_27_2026_09_03_upstream_v2_8_8",
+      "target": "$graphify-root$_fork_log_known_stale_tests_pre_existing_not_caused_by_this_sync",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L536",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_10_23_the_sticky_top_pill_no_longer_sits_on_any_tool_s_controls",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L554",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_10_23_light_mode_bookmark_s_panels_and_white_paper_everywhere",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L601",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_fork_log_pkc_pdf_tools_fork_log",
+      "target": "$graphify-root$_fork_log_2026_12_22_one_description_per_page_for_search_results",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "FORK-LOG.md",
+      "source_location": "L629",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

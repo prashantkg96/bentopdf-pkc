@@ -83,6 +83,34 @@ deployed; Prashant redeploys prod himself.
 
 ---
 
+## 2026-12-28 — "Save signature" starts unticked (PKC only)
+
+pdf.js ticks "Save signature" every time its Add signature dialog opens, so whoever
+only wanted to sign one PDF also saved the signature: to the account when signed in,
+to the browser when not. `privacy.html` already said nothing is stored unless the box
+is ticked. Now it starts unticked, every time, signed in or not.
+
+- `public/pdfjs-viewer/viewer-pkc.mjs`, `SignatureManager.open()`: one line, marked PKC.
+  **Put it back when the viewer's pdf.js is upgraded**; `src/tests/save-signature-box.test.ts`
+  runs the viewer's own class and fails if it is lost.
+- **The file was `viewer.mjs` until now.** `sw.js` serves `.mjs` files from its cache by
+  exact address, so anybody who had opened Sign PDF would have kept the ticked box for
+  good. `viewer.html` is fetched from the network first, so it asks for the new name at
+  once. **Any later change to this file needs a new name too** (or a `CACHE_VERSION`
+  bump, which only takes over once every PDF Tools tab is closed).
+- `privacy.html`: section 2 names the one exception (a signature saved from a picture),
+  3.1 says what is sent and its name, who can open it, that one saved in the form filler
+  stays in the browser, and that the box used to start ticked; section 8 agrees.
+- **Release this before the main site's wording,** which is on PKC_In's `dev` and says the
+  box starts unticked: no push to prod there until this is live. Not deployed yet.
+- Known, left: when the account refuses a ticked save (its limit of requests, a server
+  error), the signature goes into the PDF but nothing says it was not kept. A fix belongs
+  in `sign-pdf-page.ts` or `account-signatures.ts`, not the viewer's file.
+- Checked on a laptop, 2026-12-29: all 1,189 tests, and the box in Chromium, Firefox and
+  WebKit. Not in real Safari. This page's words changed after that check.
+
+---
+
 ## 2026-12-04 — My signatures (PKC only, nothing from upstream)
 
 A page at `/toolkits/pdf-tools/my-signatures`, reached from the main site's profile

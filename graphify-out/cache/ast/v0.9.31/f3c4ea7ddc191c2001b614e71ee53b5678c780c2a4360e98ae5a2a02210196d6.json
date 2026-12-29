@@ -1,0 +1,271 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_md",
+      "label": "REVIEW-2026-12-bentopdf-audit.md",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "label": "PKC PDF Tools \u2014 security / UI / PDF review + forensics features (2026-12-12)",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_how_this_was_produced",
+      "label": "How this was produced",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_a_what_was_built_on_this_branch_for_review_not_merged",
+      "label": "PART A \u2014 What was BUILT on this branch (for review, not merged)",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L21"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_safe_fixes",
+      "label": "Safe fixes",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L23"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_forensics_features_all_strictly_client_side_read_only_they_only_read_what_a",
+      "label": "Forensics features (all strictly client-side, read-only \u2014 they only read what a",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L44"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_the_three_p1_items_prashant_approved_implemented_2026_12_12_yes_to_all",
+      "label": "The three P1 items Prashant approved (implemented 2026-12-12, \"Yes to all\")",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L76"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "label": "PART B \u2014 Recommendations for Prashant to decide on (NOT changed)",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L153"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p1_security_compliance",
+      "label": "P1 \u2014 security / compliance",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L158"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p1_pdf_correctness_the_bank_statement_request",
+      "label": "P1 \u2014 PDF correctness (the bank-statement request)",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L218"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p2_ui_ux_consistency",
+      "label": "P2 \u2014 UI/UX consistency",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L229"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p3_tidy_ups",
+      "label": "P3 \u2014 tidy-ups",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L249"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_dependencies_npm_audit",
+      "label": "Dependencies (npm audit)",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L258"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_cloudflare_cert_cors_proxy_only_if_ever_deployed",
+      "label": "Cloudflare cert CORS proxy (only if ever deployed)",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L265"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_verified_good_do_not_fix",
+      "label": "Verified GOOD (do not \"fix\")",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L273"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_c_crypto_explainer_decrypt_without_the_password",
+      "label": "PART C \u2014 Crypto explainer: \"decrypt without the password\"",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L286"
+    },
+    {
+      "id": "$graphify-root$_docs_review_2026_12_bentopdf_audit_handoff_resume_notes",
+      "label": "Handoff / resume notes",
+      "file_type": "document",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L310"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_md",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_how_this_was_produced",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_a_what_was_built_on_this_branch_for_review_not_merged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_a_what_was_built_on_this_branch_for_review_not_merged",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_safe_fixes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_a_what_was_built_on_this_branch_for_review_not_merged",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_forensics_features_all_strictly_client_side_read_only_they_only_read_what_a",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_a_what_was_built_on_this_branch_for_review_not_merged",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_the_three_p1_items_prashant_approved_implemented_2026_12_12_yes_to_all",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p1_security_compliance",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L158",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p1_pdf_correctness_the_bank_statement_request",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L218",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p2_ui_ux_consistency",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L229",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_p3_tidy_ups",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L249",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_dependencies_npm_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L258",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_cloudflare_cert_cors_proxy_only_if_ever_deployed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L265",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_b_recommendations_for_prashant_to_decide_on_not_changed",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_verified_good_do_not_fix",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L273",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_part_c_crypto_explainer_decrypt_without_the_password",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L286",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_docs_review_2026_12_bentopdf_audit_pkc_pdf_tools_security_ui_pdf_review_forensics_features_2026_12_12",
+      "target": "$graphify-root$_docs_review_2026_12_bentopdf_audit_handoff_resume_notes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/REVIEW-2026-12-bentopdf-audit.md",
+      "source_location": "L310",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

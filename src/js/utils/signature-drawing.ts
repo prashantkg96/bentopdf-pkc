@@ -8,7 +8,7 @@
 // relies on Uint8Array.toBase64, which older browsers lack, while the viewer's
 // copy carries its own fallback.
 //
-// Every call below mirrors one in public/pdfjs-viewer/viewer.mjs's
+// Every call below mirrors one in public/pdfjs-viewer/viewer-pkc.mjs's
 // SignatureManager (#getOutlineForDraw, #getOutlineForType, #extractSignature,
 // #add and #addToolbarButton), with the page size taken from the drawing itself.
 
