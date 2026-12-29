@@ -831,7 +831,7 @@ const baseCategories = [
         name: 'Timestamp PDF',
         icon: 'ph-clock',
         subtitle:
-          'Add an RFC 3161 document timestamp using a trusted TSA server.',
+          'Add an RFC 3161 document timestamp from FreeTSA, a free outside service.',
       },
     ],
   },

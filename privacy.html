@@ -97,15 +97,17 @@
             them, never leave your computer.
           </p>
           <p>
-            There are only two narrow exceptions, both of which send data to our
-            own servers and both described in full below: anonymous usage
-            analytics (Section 3), which never include a file's name or
-            contents; and,
+            There are only three narrow exceptions, all described in full below:
+            anonymous usage analytics (Section 3), which never include a file's
+            name or contents;
             <strong
               >only if you are signed in and choose to save a signature</strong
             >
             in the Sign PDF tool or on the My signatures page, the signatures
-            you save (Section 3.1).
+            you save (Section 3.1); and,
+            <strong>only if you timestamp a PDF</strong>, a fingerprint of that
+            PDF, which goes through our server to an outside service, FreeTSA
+            (Section 3.2).
           </p>
 
           <h2>2. Information We Do Not Collect</h2>
@@ -129,9 +131,11 @@
             </li>
           </ul>
           <p>
-            The one exception is a signature you choose to save to your account
-            from a picture: its shape, and the picture's file name unless you
-            change the name (Section 3.1).
+            There are two exceptions, and both are your choice: a signature you
+            save to your account from a picture, which means its shape, and the
+            picture's file name unless you change the name (Section 3.1); and
+            the fingerprint of a PDF you timestamp, which passes through our
+            server and is not kept (Section 3.2).
           </p>
 
           <h2>3. Usage Data We Collect</h2>
@@ -214,6 +218,31 @@
             reach. Each signature is kept until you delete it or your account is
             deleted; after that it can remain for up to 30 days in the restore
             copies Cloudflare keeps of the database.
+          </p>
+
+          <h3>3.2 Timestamps (only if you timestamp a PDF)</h3>
+          <p>
+            A timestamp has to be signed by somebody other than you, so the
+            Timestamp PDF tool, and the Timestamp step in a workflow, use an
+            outside service:
+            <a
+              href="https://www.freetsa.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >FreeTSA</a
+            >. Your browser works out a fingerprint of the PDF (a SHA-256 hash)
+            and sends it to our server (the <code>/api/timestamp</code> endpoint
+            of PDF Tools), which passes it on to FreeTSA and gives you the
+            signed answer. The PDF itself, its name and its contents are not
+            sent, and the PDF can't be rebuilt from its fingerprint.
+          </p>
+          <p>
+            We do not store the fingerprint or the answer. FreeTSA gets the
+            request from our server, without your IP address or anything else
+            about you. To stop misuse, your IP address is used to count your
+            requests for a minute. FreeTSA says that it does not store the
+            fingerprints it signs, and that it records only the IP addresses
+            that send requests, which here are our server's.
           </p>
 
           <h2>4. Third-Party Libraries</h2>

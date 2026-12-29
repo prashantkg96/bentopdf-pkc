@@ -7,8 +7,7 @@ import {
   downloadFile,
   getPDFDocument,
 } from '../utils/helpers.js';
-import { TIMESTAMP_TSA_PRESETS } from '../config/timestamp-tsa.js';
-import { timestampPdf } from './digital-sign-pdf.js';
+import { timestampPdf } from './timestamp-pdf.js';
 
 interface TimestampState {
   pdfFile: File | null;
@@ -34,8 +33,8 @@ function resetState(): void {
   const fileInput = getElement<HTMLInputElement>('file-input');
   if (fileInput) fileInput.value = '';
 
-  const tsaSection = getElement<HTMLDivElement>('tsa-section');
-  if (tsaSection) tsaSection.classList.add('hidden');
+  const timestampSection = getElement<HTMLDivElement>('timestamp-section');
+  if (timestampSection) timestampSection.classList.add('hidden');
 
   updateProcessButton();
 }
@@ -47,9 +46,6 @@ function initializePage(): void {
   const dropZone = getElement<HTMLDivElement>('drop-zone');
   const processBtn = getElement<HTMLButtonElement>('process-btn');
   const backBtn = getElement<HTMLButtonElement>('back-to-tools');
-  const tsaPreset = getElement<HTMLSelectElement>('tsa-preset');
-
-  populateTsaPresets(tsaPreset);
 
   if (fileInput) {
     fileInput.addEventListener('change', handlePdfUpload);
@@ -89,19 +85,6 @@ function initializePage(): void {
   }
 }
 
-function populateTsaPresets(tsaPreset: HTMLSelectElement | null): void {
-  if (!tsaPreset) return;
-
-  tsaPreset.replaceChildren();
-
-  for (const preset of TIMESTAMP_TSA_PRESETS) {
-    const option = document.createElement('option');
-    option.value = preset.url;
-    option.textContent = preset.label;
-    tsaPreset.append(option);
-  }
-}
-
 function handlePdfUpload(e: Event): void {
   const input = e.target as HTMLInputElement;
   if (input.files && input.files.length > 0) {
@@ -124,7 +107,7 @@ async function handlePdfFile(file: File): Promise<void> {
   );
 
   updatePdfDisplay();
-  showTsaSection();
+  showTimestampSection();
   updateProcessButton();
 }
 
@@ -159,7 +142,7 @@ async function updatePdfDisplay(): Promise<void> {
     state.pdfFile = null;
     state.pdfBytes = null;
     fileDisplayArea.innerHTML = '';
-    hideTsaSection();
+    hideTimestampSection();
     updateProcessButton();
   };
 
@@ -180,17 +163,17 @@ async function updatePdfDisplay(): Promise<void> {
   }
 }
 
-function showTsaSection(): void {
-  const tsaSection = getElement<HTMLDivElement>('tsa-section');
-  if (tsaSection) {
-    tsaSection.classList.remove('hidden');
+function showTimestampSection(): void {
+  const timestampSection = getElement<HTMLDivElement>('timestamp-section');
+  if (timestampSection) {
+    timestampSection.classList.remove('hidden');
   }
 }
 
-function hideTsaSection(): void {
-  const tsaSection = getElement<HTMLDivElement>('tsa-section');
-  if (tsaSection) {
-    tsaSection.classList.add('hidden');
+function hideTimestampSection(): void {
+  const timestampSection = getElement<HTMLDivElement>('timestamp-section');
+  if (timestampSection) {
+    timestampSection.classList.add('hidden');
   }
 }
 
@@ -201,26 +184,16 @@ function updateProcessButton(): void {
   processBtn.disabled = !state.pdfBytes;
 }
 
-function getTsaUrl(): string | null {
-  const tsaPreset = getElement<HTMLSelectElement>('tsa-preset');
-  if (!tsaPreset) return null;
-
-  return tsaPreset.value;
-}
-
 async function processTimestamp(): Promise<void> {
   if (!state.pdfBytes || !state.pdfFile) {
     showAlert('No File', 'Please upload a PDF file first.');
     return;
   }
 
-  const tsaUrl = getTsaUrl();
-  if (!tsaUrl) return;
-
   showLoader('Applying timestamp...');
 
   try {
-    const timestampedBytes = await timestampPdf(state.pdfBytes, tsaUrl);
+    const timestampedBytes = await timestampPdf(state.pdfBytes);
 
     const blob = new Blob([new Uint8Array(timestampedBytes)], {
       type: 'application/pdf',
@@ -236,10 +209,9 @@ async function processTimestamp(): Promise<void> {
     resetState();
   } catch (error) {
     console.error('Timestamp error:', error);
-    const message = error instanceof Error ? error.message : 'Unknown error';
     showAlert(
-      'Timestamp Failed',
-      `Failed to timestamp PDF: ${message}\n\nPlease try a different TSA server or check your internet connection.`
+      'No timestamp added',
+      error instanceof Error ? error.message : 'Something went wrong.'
     );
   } finally {
     hideLoader();

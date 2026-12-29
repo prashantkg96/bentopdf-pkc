@@ -1,184 +1,112 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { TIMESTAMP_TSA_PRESETS } from '@/js/config/timestamp-tsa';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-/**
- * Tests for the Timestamp PDF page logic.
- *
- * These tests validate DOM interactions, state management, and UI behavior
- * of the timestamp-pdf-page module without calling real TSA servers.
- */
+const showAlert = vi.fn();
+const downloadFile = vi.fn();
+const timestampPdf = vi.fn();
 
-function buildPageHtml(): string {
-  return `
-    <input type="file" id="file-input" accept=".pdf" />
-    <div id="drop-zone"></div>
-    <div id="file-display-area"></div>
-    <div id="tsa-section" class="hidden">
-      <select id="tsa-preset"></select>
-    </div>
-    <button id="process-btn" class="hidden" disabled></button>
-    <button id="back-to-tools"></button>
-  `;
+vi.mock('lucide', () => ({ createIcons: vi.fn(), icons: {} }));
+vi.mock('@/js/i18n/i18n', () => ({ t: (key: string) => key }));
+vi.mock('@/js/ui.js', () => ({
+  showAlert,
+  showLoader: vi.fn(),
+  hideLoader: vi.fn(),
+}));
+vi.mock('@/js/utils/helpers.js', () => ({
+  readFileAsArrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+  formatBytes: () => '3 Bytes',
+  downloadFile,
+  getPDFDocument: () => ({ promise: Promise.resolve({ numPages: 1 }) }),
+}));
+vi.mock('@/js/logic/timestamp-pdf.js', () => ({ timestampPdf }));
+
+const PAGE = fs.readFileSync(
+  path.resolve(__dirname, '../pages/timestamp-pdf.html'),
+  'utf8'
+);
+
+const element = <T extends HTMLElement>(id: string) =>
+  document.getElementById(id) as T;
+
+async function choose(file: File): Promise<void> {
+  const input = element<HTMLInputElement>('file-input');
+  Object.defineProperty(input, 'files', { value: [file], configurable: true });
+  input.dispatchEvent(new Event('change'));
+  await new Promise((resolve) => setTimeout(resolve));
 }
 
-describe('Timestamp PDF Page', () => {
-  beforeEach(() => {
-    document.body.innerHTML = buildPageHtml();
+const pdf = () => new File(['x'], 'report.pdf', { type: 'application/pdf' });
+
+describe('Timestamp PDF page', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    vi.resetModules();
+    const page = new DOMParser().parseFromString(PAGE, 'text/html');
+    document.body.innerHTML = page.querySelector('main')!.innerHTML;
+    // Earlier copies of the module still listen on document; a fresh import
+    // attaches to this test's elements only.
+    const listen = vi.spyOn(document, 'addEventListener');
+    await import('@/js/logic/timestamp-pdf-page');
+    const ready = listen.mock.calls.find(([n]) => n === 'DOMContentLoaded')!;
+    listen.mockRestore();
+    (ready[1] as () => void)();
   });
 
-  describe('TSA Preset Population', () => {
-    it('should populate the TSA preset select element with all presets', () => {
-      const select = document.getElementById('tsa-preset') as HTMLSelectElement;
-
-      for (const preset of TIMESTAMP_TSA_PRESETS) {
-        const option = document.createElement('option');
-        option.value = preset.url;
-        option.textContent = preset.label;
-        select.append(option);
-      }
-
-      expect(select.options.length).toBe(TIMESTAMP_TSA_PRESETS.length);
-    });
-
-    it('should set option values to TSA URLs', () => {
-      const select = document.getElementById('tsa-preset') as HTMLSelectElement;
-
-      for (const preset of TIMESTAMP_TSA_PRESETS) {
-        const option = document.createElement('option');
-        option.value = preset.url;
-        option.textContent = preset.label;
-        select.append(option);
-      }
-
-      for (let i = 0; i < TIMESTAMP_TSA_PRESETS.length; i++) {
-        expect(select.options[i].value).toBe(TIMESTAMP_TSA_PRESETS[i].url);
-        expect(select.options[i].textContent).toBe(
-          TIMESTAMP_TSA_PRESETS[i].label
-        );
-      }
-    });
+  it('names FreeTSA, what is sent, and what Adobe may say', () => {
+    const text = document.body.textContent!.replace(/\s+/g, ' ');
+    expect(text).toContain('goes through our server to FreeTSA');
+    expect(text).toContain("don't trust FreeTSA by default");
   });
 
-  describe('File Validation', () => {
-    it('should reject non-PDF files based on type', () => {
-      const file = new File(['content'], 'image.png', { type: 'image/png' });
-
-      const isValidPdf =
-        file.type === 'application/pdf' ||
-        file.name.toLowerCase().endsWith('.pdf');
-
-      expect(isValidPdf).toBe(false);
-    });
-
-    it('should accept files with application/pdf type', () => {
-      const file = new File(['content'], 'document.pdf', {
-        type: 'application/pdf',
-      });
-
-      const isValidPdf =
-        file.type === 'application/pdf' ||
-        file.name.toLowerCase().endsWith('.pdf');
-
-      expect(isValidPdf).toBe(true);
-    });
-
-    it('should accept files with .pdf extension regardless of MIME type', () => {
-      const file = new File(['content'], 'document.pdf', {
-        type: 'application/octet-stream',
-      });
-
-      const isValidPdf =
-        file.type === 'application/pdf' ||
-        file.name.toLowerCase().endsWith('.pdf');
-
-      expect(isValidPdf).toBe(true);
-    });
-
-    it('should handle case-insensitive PDF extension', () => {
-      const file = new File(['content'], 'document.PDF', {
-        type: 'application/octet-stream',
-      });
-
-      const isValidPdf =
-        file.type === 'application/pdf' ||
-        file.name.toLowerCase().endsWith('.pdf');
-
-      expect(isValidPdf).toBe(true);
-    });
+  it('offers no service that cannot work', () => {
+    expect(document.querySelector('main select, #tsa-preset')).toBeNull();
+    expect(PAGE).not.toMatch(/digicert|sectigo|mesign|ssl\.com/i);
   });
 
-  describe('Output Filename', () => {
-    it('should append _timestamped before .pdf extension', () => {
-      const inputName = 'document.pdf';
-      const outputName = inputName.replace(/\.pdf$/i, '_timestamped.pdf');
-      expect(outputName).toBe('document_timestamped.pdf');
-    });
+  it('shows the button once a PDF is chosen', async () => {
+    const section = element('timestamp-section');
+    expect(section.classList.contains('hidden')).toBe(true);
+    expect(element<HTMLButtonElement>('process-btn').disabled).toBe(true);
 
-    it('should handle uppercase .PDF extension', () => {
-      const inputName = 'document.PDF';
-      const outputName = inputName.replace(/\.pdf$/i, '_timestamped.pdf');
-      expect(outputName).toBe('document_timestamped.pdf');
-    });
+    await choose(pdf());
 
-    it('should handle filenames with multiple dots', () => {
-      const inputName = 'my.report.2024.pdf';
-      const outputName = inputName.replace(/\.pdf$/i, '_timestamped.pdf');
-      expect(outputName).toBe('my.report.2024_timestamped.pdf');
-    });
+    expect(section.classList.contains('hidden')).toBe(false);
+    expect(element<HTMLButtonElement>('process-btn').disabled).toBe(false);
   });
 
-  describe('UI State Management', () => {
-    it('should have TSA section hidden initially', () => {
-      const tsaSection = document.getElementById('tsa-section');
-      expect(tsaSection?.classList.contains('hidden')).toBe(true);
-    });
+  it('refuses a file that is not a PDF', async () => {
+    await choose(new File(['x'], 'photo.png', { type: 'image/png' }));
 
-    it('should have process button hidden initially', () => {
-      const processBtn = document.getElementById('process-btn');
-      expect(processBtn?.classList.contains('hidden')).toBe(true);
-    });
-
-    it('should have process button disabled initially', () => {
-      const processBtn = document.getElementById(
-        'process-btn'
-      ) as HTMLButtonElement;
-      expect(processBtn.disabled).toBe(true);
-    });
-
-    it('should show TSA section when hidden class is removed', () => {
-      const tsaSection = document.getElementById('tsa-section')!;
-      tsaSection.classList.remove('hidden');
-      expect(tsaSection.classList.contains('hidden')).toBe(false);
-    });
-
-    it('should enable process button when PDF is loaded', () => {
-      const processBtn = document.getElementById(
-        'process-btn'
-      ) as HTMLButtonElement;
-      processBtn.classList.remove('hidden');
-      processBtn.disabled = false;
-      expect(processBtn.disabled).toBe(false);
-      expect(processBtn.classList.contains('hidden')).toBe(false);
-    });
+    expect(showAlert).toHaveBeenCalledWith(
+      'Invalid File',
+      'Please select a PDF file.'
+    );
+    expect(element<HTMLButtonElement>('process-btn').disabled).toBe(true);
   });
 
-  describe('Drop Zone', () => {
-    it('should exist in the DOM', () => {
-      const dropZone = document.getElementById('drop-zone');
-      expect(dropZone).not.toBeNull();
-    });
+  it('downloads the timestamped PDF', async () => {
+    timestampPdf.mockResolvedValue(new Uint8Array([4, 5]));
+    await choose(pdf());
+    element('process-btn').click();
 
-    it('should add highlight class on dragover', () => {
-      const dropZone = document.getElementById('drop-zone')!;
-      dropZone.classList.add('bg-gray-700');
-      expect(dropZone.classList.contains('bg-gray-700')).toBe(true);
-    });
+    await vi.waitFor(() => expect(downloadFile).toHaveBeenCalledOnce());
+    expect(timestampPdf).toHaveBeenCalledWith(new Uint8Array([1, 2, 3]));
+    expect(downloadFile.mock.calls[0][1]).toBe('report.pdf');
+  });
 
-    it('should remove highlight class on dragleave', () => {
-      const dropZone = document.getElementById('drop-zone')!;
-      dropZone.classList.add('bg-gray-700');
-      dropZone.classList.remove('bg-gray-700');
-      expect(dropZone.classList.contains('bg-gray-700')).toBe(false);
-    });
+  it('shows the reason alone when it fails, and downloads nothing', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    timestampPdf.mockRejectedValue(new Error('The service is busy.'));
+    await choose(pdf());
+    element('process-btn').click();
+
+    await vi.waitFor(() =>
+      expect(showAlert).toHaveBeenCalledWith(
+        'No timestamp added',
+        'The service is busy.'
+      )
+    );
+    expect(downloadFile).not.toHaveBeenCalled();
   });
 });

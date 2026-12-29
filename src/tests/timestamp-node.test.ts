@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { TIMESTAMP_TSA_PRESETS } from '@/js/config/timestamp-tsa';
 
 // Mock external dependencies before importing the node
 vi.mock('rete', () => ({
@@ -65,7 +64,7 @@ vi.mock('@/js/utils/load-pdf-document', () => ({
   loadPdfDocument: vi.fn().mockResolvedValue({}),
 }));
 
-vi.mock('@/js/logic/digital-sign-pdf', () => ({
+vi.mock('@/js/logic/timestamp-pdf', () => ({
   timestampPdf: vi.fn().mockResolvedValue(new Uint8Array([1, 2, 3])),
 }));
 
@@ -86,7 +85,7 @@ vi.mock('@/js/workflow/types', () => ({
 }));
 
 import { TimestampNode } from '@/js/workflow/nodes/timestamp-node';
-import { timestampPdf } from '@/js/logic/digital-sign-pdf';
+import { timestampPdf } from '@/js/logic/timestamp-pdf';
 
 describe('TimestampNode', () => {
   beforeEach(() => {
@@ -108,25 +107,15 @@ describe('TimestampNode', () => {
     expect(node.icon).toBe('ph-clock');
   });
 
-  it('should have a description', () => {
-    const node = new TimestampNode();
-    expect(node.description).toBe('Add an RFC 3161 document timestamp');
+  it('says who gets what in its description', () => {
+    expect(new TimestampNode().description).toMatch(/FreeTSA.*fingerprint/);
   });
 
-  it('should return TSA presets', () => {
-    const node = new TimestampNode();
-    const presets = node.getTsaPresets();
-    expect(presets).toBe(TIMESTAMP_TSA_PRESETS);
-    expect(presets.length).toBeGreaterThan(0);
+  it('has no service to choose, so an old saved choice is dropped', () => {
+    expect(new TimestampNode().controls).toEqual({});
   });
 
-  it('should use the first TSA preset as default URL', () => {
-    const node = new TimestampNode();
-    const presets = node.getTsaPresets();
-    expect(presets[0].url).toBe(TIMESTAMP_TSA_PRESETS[0].url);
-  });
-
-  it('should call timestampPdf with correct TSA URL via data()', async () => {
+  it('should timestamp the input bytes via data()', async () => {
     const node = new TimestampNode();
     const mockInput = [
       {
@@ -139,10 +128,7 @@ describe('TimestampNode', () => {
 
     await node.data({ pdf: mockInput });
 
-    expect(timestampPdf).toHaveBeenCalledWith(
-      mockInput[0].bytes,
-      TIMESTAMP_TSA_PRESETS[0].url
-    );
+    expect(timestampPdf).toHaveBeenCalledWith(mockInput[0].bytes);
   });
 
   it('should generate _timestamped suffix in output filename via data()', async () => {
@@ -163,7 +149,7 @@ describe('TimestampNode', () => {
     expect(result.pdf[0].filename).toBe('report_timestamped.pdf');
   });
 
-  it('should wrap errors from timestampPdf with TSA context and original cause', async () => {
+  it('should wrap errors from timestampPdf with the original cause', async () => {
     const originalError = new Error('Network error');
     vi.mocked(timestampPdf).mockRejectedValueOnce(originalError);
     const node = new TimestampNode();
@@ -186,42 +172,5 @@ describe('TimestampNode', () => {
 
     expect(caught).toBeInstanceOf(Error);
     expect(caught?.cause).toBe(originalError);
-  });
-});
-
-describe('TimestampNode.sanitizeControlValue (workflow import hardening)', () => {
-  it('keeps a preset tsaUrl from an imported workflow', () => {
-    const node = new TimestampNode();
-    expect(
-      node.sanitizeControlValue('tsaUrl', TIMESTAMP_TSA_PRESETS[0].url)
-    ).toBe(TIMESTAMP_TSA_PRESETS[0].url);
-    expect(node.sanitizeControlValue('tsaUrl', 'https://freetsa.org/tsr')).toBe(
-      'https://freetsa.org/tsr'
-    );
-  });
-
-  it('resets an untrusted imported tsaUrl to the default preset', () => {
-    const node = new TimestampNode();
-    expect(
-      node.sanitizeControlValue(
-        'tsaUrl',
-        'https://attacker.example.com/steal-tsr'
-      )
-    ).toBe(TIMESTAMP_TSA_PRESETS[0].url);
-  });
-
-  it('resets non-string tsaUrl values injected via import', () => {
-    const node = new TimestampNode();
-    expect(node.sanitizeControlValue('tsaUrl', { evil: true })).toBe(
-      TIMESTAMP_TSA_PRESETS[0].url
-    );
-    expect(node.sanitizeControlValue('tsaUrl', null)).toBe(
-      TIMESTAMP_TSA_PRESETS[0].url
-    );
-  });
-
-  it('does not constrain non-tsaUrl controls', () => {
-    const node = new TimestampNode();
-    expect(node.sanitizeControlValue('other', 'anything')).toBe('anything');
   });
 });

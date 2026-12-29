@@ -83,6 +83,40 @@ deployed; Prashant redeploys prod himself.
 
 ---
 
+## 2026-12-29 — Timestamp PDF works, through a relay to FreeTSA (PKC only)
+
+**Not merged or deployed yet.** Branch `claude/project-thread-uytk1g`.
+
+Timestamp PDF never worked in a browser: none of its five services sends CORS headers (upstream
+issue 874), three of them are plain http, and the security policy allowed none. Tested live on
+2026-12-29: every one failed, and nothing left the page.
+
+- **The relay** (`worker/`): `wrangler.json` now has a `main` script. Cloudflare still serves every
+  file in `dist/` first, so the script sees only addresses that are not a file. It answers
+  `POST /api/timestamp` (on the site: `/toolkits/pdf-tools/api/timestamp`) and hands the rest to
+  the files, which give the same 404 as before. The page stays on its own origin, so the security
+  policy did not have to open.
+- **It is not an open proxy.** One fixed address, `https://freetsa.org/tsr`. The request must be,
+  byte for byte, the 59 bytes zgapdfsigner builds: only the 32 bytes of the hash may differ. Own
+  pages only (`Origin`, `Sec-Fetch-Site`). 30 requests a minute per visitor, and one a second to
+  FreeTSA, which is its rule per address. 15 seconds to answer, 16 KB at most, "granted" only.
+  Nothing is stored or logged, and nothing about the visitor goes on. Without its two rate limits
+  it refuses to run. **If zgapdfsigner is upgraded, `src/tests/timestamp-pdf.test.ts` says whether
+  its request changed shape.**
+- **Why FreeTSA.** Its page allows use in other projects without a licence. Adobe doesn't trust it
+  by default, and the tool's page says so. MeSign is trusted but meant for Adobe Reader's own
+  users, 20 a day; DigiCert, Sectigo and SSL.com publish nothing that lets a public site use
+  theirs. So the list of services is gone, from the page and from the workflow's Timestamp step;
+  a saved workflow that names one still loads and uses FreeTSA.
+- **The answer is checked.** zgapdfsigner puts whatever comes back into the PDF. `timestamp-pdf.ts`
+  now checks that it holds this PDF's hash and that its signature is intact, and otherwise saves
+  nothing.
+- **Validate Signature reads elliptic-curve certificates.** node-forge refuses any certificate
+  whose key is not RSA, so every such signature or timestamp, FreeTSA's among them, ended in
+  "Cannot read public key. OID is not RSA." (`parseSignedData` in `validate-signature-pdf.ts`).
+- `privacy.html`: 1.1, 2 and the new 3.2 say what is sent, to whom, and what is kept.
+- `npm run dev` has no relay: use `wrangler dev` on a build to try it.
+
 ## 2026-12-28 — "Save signature" starts unticked (PKC only)
 
 pdf.js ticks "Save signature" every time its Add signature dialog opens, so whoever
