@@ -355,7 +355,7 @@
 }
 [data-theme='light']
   :is(.hover\:text-red-300, .hover\:text-red-400):not(:disabled):hover {
-  color: #460809;
+  color: #c10007;
 }
 [data-theme='light'] .text-indigo-200 {
   color: #1e1a4d;
@@ -387,6 +387,49 @@
 /* The grey status label ("Not Configured", "Not in trust chain") */
 [data-theme='light'] .bg-gray-600.text-gray-300 {
   color: var(--text-strong);
+}
+
+/* `white` is dark brown in light mode, which a strong fill can't always carry:
+   Delete buttons, and the other colours once the mouse darkens them. */
+[data-theme='light'] :is(.bg-red-600, .bg-blue-600).text-white {
+  color: #ffffff;
+}
+[data-theme='light']
+  :is(
+    .hover\:bg-red-600,
+    .hover\:bg-red-700,
+    .hover\:bg-green-700,
+    .hover\:bg-orange-700,
+    .hover\:bg-yellow-700
+  ).text-white:hover {
+  color: #ffffff;
+}
+
+/* Two that failed in both modes. Grey 500 is the muted TEXT colour here, so the
+   buttons that turn to it under the mouse lost their label. And the chosen option
+   in Fix Page Size and Posterize is orange, under white and grey text; its hover
+   grey must not come back over it. */
+.hover\:bg-gray-500:hover {
+  background-color: color-mix(in srgb, var(--text-muted) 20%, var(--outline));
+}
+.has-\[\:checked\]\:bg-indigo-600:has(:checked) {
+  background-color: var(--primary);
+}
+.has-\[\:checked\]\:bg-indigo-600:has(:checked)
+  :is(.text-white, .text-gray-400) {
+  color: #1c0f06;
+}
+
+/* Dialogs over a black backdrop. In light glass mode their see-through white panel
+   came out grey, with every text on it harder to read: solid there, in the plain
+   light theme's colours. On the panel, since these are worked out on :root. */
+:root[data-glass='on'][data-theme='light']
+  .fixed.inset-0[class*='bg-black']:not(.pkc-on-dark)
+  > * {
+  --color-gray-900: #fff8f2;
+  --color-gray-800: #fff1e1;
+  --color-gray-700: #ffe6cc;
+  --color-gray-600: #efcfae;
 }
 
 /* A surface that is dark in every theme (black behind it): the page preview, the

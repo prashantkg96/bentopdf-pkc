@@ -115,6 +115,55 @@ describe('state colours in light mode', () => {
     expect(checked).toBeGreaterThan(60);
   });
 
+  it('keeps the label of a strongly coloured button readable, also hovered', () => {
+    // jsdom has no mouse: `.is-hovered` stands for :hover in the rules.
+    const rules = lightRules.map(({ selector, colour }) => ({
+      selector: selector.replaceAll(':hover', '.is-hovered'),
+      colour,
+    }));
+    const STRONG: Record<string, string> = {
+      ...FILLS,
+      'red-700': '#c10007',
+      'orange-600': '#f54900',
+      'orange-700': '#ca3500',
+      'green-700': '#008236',
+      'yellow-700': '#a65f00',
+      'blue-500': '#2b7fff',
+      'blue-600': '#155dfc',
+    };
+    const strongText = '#2a1605'; // --text-strong, what `white` is in light mode
+    let checked = 0;
+    for (const list of classLists) {
+      const classes = list.split(' ');
+      if (!classes.includes('text-white')) continue;
+      for (const hovered of [false, true]) {
+        const fill = classes
+          .map((c) =>
+            (hovered
+              ? /^hover:bg-((?:red|green|orange|yellow|blue)-\d+)$/
+              : /^bg-((?:red|green|orange|yellow|blue)-\d+)$/
+            ).exec(c)
+          )
+          .find((m) => m !== null)?.[1];
+        if (!fill) continue;
+        checked++;
+        expect(STRONG[fill], `add ${fill} to STRONG`).toBeDefined();
+        document.body.innerHTML = span(hovered ? `${list} is-hovered` : list);
+        const target = document.querySelector('[data-target]')!;
+        const colour =
+          rules.filter(({ selector }) => target.matches(selector)).at(-1)
+            ?.colour ?? strongText;
+        // A round button holds an icon, which needs 3:1, not 4.5:1
+        const needed = classes.includes('rounded-full') ? 3 : 4.5;
+        expect(
+          contrast(rgb(colour), rgb(STRONG[fill])),
+          `${hovered ? 'hovered: ' : ''}${list}`
+        ).toBeGreaterThan(needed);
+      }
+    }
+    expect(checked).toBeGreaterThan(15);
+  });
+
   it('leaves text alone where the surface stays dark, or the button is off', () => {
     const inside = (outer: string, classes: string) =>
       lightColour(`<div class="${outer}">${span(classes)}</div>`);
