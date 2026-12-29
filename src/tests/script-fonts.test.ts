@@ -24,7 +24,9 @@ import pinned from '../../scripts/script-fonts.sha256.json';
 // here the site serves its own copies.
 
 const root = resolve(__dirname, '../..');
-const read = (file: string) => readFileSync(join(root, file), 'utf8');
+// A checkout on Windows ends its lines with \r\n; the test of sw.js looks for \n.
+const read = (file: string) =>
+  readFileSync(join(root, file), 'utf8').replaceAll('\r\n', '\n');
 
 describe('fonts for other scripts', () => {
   afterEach(() => vi.unstubAllGlobals());

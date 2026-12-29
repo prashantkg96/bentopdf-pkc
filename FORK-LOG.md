@@ -776,3 +776,8 @@ Draft, at Prashant's word ("Fix those too"). Not merged or deployed yet.
   a "not found" page no longer passes the Test, and Reset leaves the boxes empty, so that Save doesn't keep the defaults.
 
 `src/tests/wasm-settings.test.ts` runs the page's own HTML and script; the translation pass after it is imitated.
+
+**Checked on the laptop, 2026-12-29,** at `f6502666`, in Chrome, with the build served under the site's real name on that
+machine only: OCR in English, Hindi and Japanese, Edit PDF Text, a Hindi text box in Edit PDF, all of it again offline
+(OCR excepted), these settings, and the colours. Nothing went to GitHack or Google, and no text on the 136 pages reads
+worse than live. One test looked for Unix line endings and failed on Windows; mended.
