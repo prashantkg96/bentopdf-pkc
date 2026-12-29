@@ -99,9 +99,15 @@ is ticked. Now it starts unticked, every time, signed in or not.
   once. **Any later change to this file needs a new name too** (or a `CACHE_VERSION`
   bump, which only takes over once every PDF Tools tab is closed).
 - `privacy.html`: section 2 names the one exception (a signature saved from a picture),
-  3.1 says what is sent and that its name can be the picture's file name, section 8 agrees.
-- **Release this before the main site's wording** (PKC_In pull request 155), which says
-  the box starts unticked. Not deployed yet.
+  3.1 says what is sent and its name, who can open it, that one saved in the form filler
+  stays in the browser, and that the box used to start ticked; section 8 agrees.
+- **Release this before the main site's wording,** which is on PKC_In's `dev` and says the
+  box starts unticked: no push to prod there until this is live. Not deployed yet.
+- Known, left: when the account refuses a ticked save (its limit of requests, a server
+  error), the signature goes into the PDF but nothing says it was not kept. A fix belongs
+  in `sign-pdf-page.ts` or `account-signatures.ts`, not the viewer's file.
+- Checked on a laptop, 2026-12-29: all 1,189 tests, and the box in Chromium, Firefox and
+  WebKit. Not in real Safari. This page's words changed after that check.
 
 ---
 
