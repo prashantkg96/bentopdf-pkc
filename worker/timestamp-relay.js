@@ -21,9 +21,12 @@ const QUERY_TYPE = 'application/timestamp-query';
 const REPLY_TYPE = 'application/timestamp-reply';
 const MAX_REPLY_BYTES = 16 * 1024;
 const SERVICE_TIMEOUT_MS = 15_000;
+const QUERY_TIMEOUT_MS = 5_000;
 
 // FreeTSA allows one request per second per address, and all of this site's
-// visitors share Cloudflare's.
+// visitors share Cloudflare's. This keeps to it within one running copy of the
+// Worker; TIMESTAMP_SERVICE_LIMITER caps all the copies in one Cloudflare
+// location. Nothing counts across locations.
 const SERVICE_SPACING_MS = 1_000;
 const MAX_QUEUE_MS = 5_000;
 
@@ -55,7 +58,7 @@ export async function handleTimestampRelay(request, env) {
   )
     return refuse(429, 'too_many_requests');
 
-  const query = await readAtMost(request.body, QUERY_BYTES);
+  const query = await readQuery(request);
   if (!query || !isTimestampQuery(query)) return refuse(400, 'bad_request');
 
   if (
@@ -125,9 +128,14 @@ function mediaType(headers) {
 /** An IPv6 visitor holds a whole /64, so the limit counts that. */
 function visitorKey(request) {
   const address = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  return address.includes(':')
-    ? address.split('::')[0].split(':').slice(0, 4).join(':')
-    : address;
+  if (!address.includes(':')) return address;
+  const [start, end] = address
+    .split('::')
+    .map((half) => half.split(':').filter(Boolean));
+  const zeros = end ? 8 - start.length - end.length : 0;
+  return [...start, ...Array(Math.max(zeros, 0)).fill('0'), ...(end ?? [])]
+    .slice(0, 4)
+    .join(':');
 }
 
 /** Refuses when the limiter is missing or fails: the limit is part of the deal. */
@@ -168,12 +176,25 @@ function isGranted(reply) {
   const lengthBytes = reply[1] > 0x80 ? reply[1] & 0x7f : 0;
   const status = reply.subarray(2 + lengthBytes);
   return (
+    status.length > 2 + status[1] &&
     reply[0] === 0x30 &&
     status[0] === 0x30 &&
     status[2] === 0x02 &&
     status[3] === 0x01 &&
     status[4] === 0x00
   );
+}
+
+/** The request's body, or null if it is too long, too slow or cut off. */
+async function readQuery(request) {
+  const reading = readAtMost(request.body, QUERY_BYTES).catch(() => null);
+  let timer;
+  const tooSlow = new Promise((resolve) => {
+    timer = setTimeout(resolve, QUERY_TIMEOUT_MS, null);
+  });
+  const query = await Promise.race([reading, tooSlow]);
+  clearTimeout(timer);
+  return query;
 }
 
 /** The whole body, or null as soon as it passes the limit. */

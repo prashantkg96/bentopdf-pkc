@@ -98,8 +98,10 @@ issue 874), three of them are plain http, and the security policy allowed none. 
   policy did not have to open.
 - **It is not an open proxy.** One fixed address, `https://freetsa.org/tsr`. The request must be,
   byte for byte, the 59 bytes zgapdfsigner builds: only the 32 bytes of the hash may differ. Own
-  pages only (`Origin`, `Sec-Fetch-Site`). 30 requests a minute per visitor, and one a second to
-  FreeTSA, which is its rule per address. 15 seconds to answer, 16 KB at most, "granted" only.
+  pages only (`Origin`, `Sec-Fetch-Site`). 60 requests a minute per visitor. FreeTSA's rule is one
+  a second per address; the relay spaces them so in each running copy, and allows 10 in 10 seconds
+  per Cloudflare location (nothing counts across locations). 15 seconds to answer, 16 KB at most,
+  "granted" only.
   Nothing is stored or logged, and nothing about the visitor goes on. Without its two rate limits
   it refuses to run. **If zgapdfsigner is upgraded, `src/tests/timestamp-pdf.test.ts` says whether
   its request changed shape.**
@@ -110,10 +112,15 @@ issue 874), three of them are plain http, and the security policy allowed none. 
   a saved workflow that names one still loads and uses FreeTSA.
 - **The answer is checked.** zgapdfsigner puts whatever comes back into the PDF. `timestamp-pdf.ts`
   now checks that it holds this PDF's hash and that its signature is intact, and otherwise saves
-  nothing.
+  nothing. When the relay is busy it waits and tries again, so a long workflow run gets through.
+- **A failed request no longer damages the next PDF.** zgapdfsigner renumbers pdf-lib's shared
+  object references and puts them back only when it succeeds; a retry after a failure could lose
+  pages without a word. `timestamp-pdf.ts` always puts them back.
 - **Validate Signature reads elliptic-curve certificates.** node-forge refuses any certificate
   whose key is not RSA, so every such signature or timestamp, FreeTSA's among them, ended in
   "Cannot read public key. OID is not RSA." (`parseSignedData` in `validate-signature-pdf.ts`).
+  Known, left: the tool names the certificate's own algorithm as the signature's, so FreeTSA's
+  reads "RSA with SHA-512".
 - `privacy.html`: 1.1, 2 and the new 3.2 say what is sent, to whom, and what is kept.
 - `npm run dev` has no relay: use `wrangler dev` on a build to try it.
 

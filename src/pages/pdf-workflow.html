@@ -695,10 +695,11 @@
               </summary>
               <p class="faq-d-a">
                 No. Every node runs in your browser with the same engines as the
-                individual tools, and the only network activity is fetching a
-                processing module such as Ghostscript the first time a node
-                needs one. Your PDFs never leave the machine, even in a long
-                multi-step run.
+                individual tools, and your PDFs never leave the machine, even in
+                a long multi-step run. Some nodes fetch a processing module,
+                such as Ghostscript, the first time they are used. The Timestamp
+                node also sends a fingerprint of the PDF (a SHA-256 hash), never
+                the PDF, through our server to FreeTSA, an outside service.
               </p>
             </details>
           </div>

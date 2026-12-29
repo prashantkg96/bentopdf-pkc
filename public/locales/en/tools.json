@@ -1124,7 +1124,7 @@
   "timestampPdf": {
     "name": "Timestamp PDF",
     "pageTitle": "Timestamp PDF Online Free - RFC 3161 Document Timestamp | PKC PDF Tools",
-    "subtitle": "Add an RFC 3161 document timestamp to your PDF from FreeTSA, a free outside service. It shows that your document existed at a specific point in time. No certificate required.",
+    "subtitle": "Add an RFC 3161 document timestamp to your PDF from FreeTSA, a free outside service. It shows that your document existed at a specific point in time. Only a fingerprint of the PDF is sent, never the PDF. No certificate required.",
     "applyTimestamp": "Apply Timestamp",
     "successMessage": "Timestamp added. A PDF reader such as Adobe Acrobat may call its signer unknown, because it doesn't know FreeTSA. That doesn't mean the file has changed."
   },

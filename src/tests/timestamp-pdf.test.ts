@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import forge from 'node-forge';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { timestampPdf } from '@/js/logic/timestamp-pdf';
 import { validatePdfSignatures } from '@/js/logic/validate-signature-pdf';
@@ -110,14 +111,13 @@ describe('timestampPdf, with the real signer and the real relay', () => {
     freeTsa = () => new Response('oops', { status: 500 });
 
     await expect(timestampPdf(samplePdf())).rejects.toThrow(
-      "FreeTSA, the timestamp service, didn't answer"
+      "couldn't get a timestamp from FreeTSA"
     );
   });
 
   it.each([
-    [429, 'busy'],
-    [503, 'busy'],
-    [504, "didn't answer"],
+    [403, "couldn't get a timestamp"],
+    [504, "couldn't get a timestamp"],
     [404, "aren't available on this copy"],
     [405, "aren't available on this copy"],
   ])('explains a %i from the relay', async (status, message) => {
@@ -138,4 +138,94 @@ describe('timestampPdf, with the real signer and the real relay', () => {
       );
     }
   );
+
+  it('explains an answer that is not a timestamp', async () => {
+    vi.stubGlobal('fetch', async () => new Response('<html>'));
+
+    await expect(timestampPdf(samplePdf())).rejects.toThrow(
+      "couldn't get a timestamp"
+    );
+  });
+
+  it('explains a PDF it cannot read, and asks for nothing', async () => {
+    const locked = await PDFDocument.create();
+    locked.addPage();
+    locked.context.trailerInfo.Encrypt = locked.context.register(
+      locked.context.obj({ Filter: 'Standard' })
+    );
+    await expect(timestampPdf(await locked.save())).rejects.toThrow(
+      'protected with a password'
+    );
+    await expect(timestampPdf(new Uint8Array([1, 2, 3]))).rejects.toThrow(
+      "couldn't read this PDF"
+    );
+    expect(sent).toEqual([]);
+  });
+
+  describe('when the relay is busy', () => {
+    const relay = () => globalThis.fetch;
+    beforeEach(() => void vi.useFakeTimers({ toFake: ['setTimeout'] }));
+    afterEach(() => void vi.useRealTimers());
+
+    /** Refuses the first requests, then lets the real relay answer. */
+    function busyFor(times: number, status = 503): { asked: () => number } {
+      const real = relay();
+      let asked = 0;
+      vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+        if (url !== RELAY_URL) return real(url, init);
+        asked += 1;
+        return asked > times ? real(url, init) : new Response('{}', { status });
+      });
+      return { asked: () => asked };
+    }
+
+    it.each([429, 503])('waits and tries again after a %i', async (status) => {
+      const { asked } = busyFor(3, status);
+      const result = timestampPdf(samplePdf());
+      await vi.waitFor(() => expect(asked()).toBe(1));
+      await vi.advanceTimersByTimeAsync(4_000);
+      expect(asked()).toBe(1);
+      await vi.runAllTimersAsync();
+
+      const [signature] = await validatePdfSignatures(await result);
+      expect(signature.cryptoVerificationStatus).toBe('verified');
+      expect(asked()).toBe(4);
+    });
+
+    it('gives up after three more tries', async () => {
+      const { asked } = busyFor(99);
+      const result = expect(timestampPdf(samplePdf())).rejects.toThrow(
+        'Please wait a minute'
+      );
+      await vi.runAllTimersAsync();
+      await result;
+      expect(asked()).toBe(4);
+    });
+  });
+
+  it('writes the same PDF after an earlier try failed', async () => {
+    const original = await pdfWithNumberingGaps();
+    // Read as text: pdf-lib shares the references in question with the signer
+    const layout = async () =>
+      latin1(await timestampPdf(original)).match(/\d+ 0 (obj|R)\b/g);
+    const expected = await layout();
+
+    const { fetch } = globalThis;
+    vi.stubGlobal('fetch', async () => new Response('{}', { status: 502 }));
+    await expect(timestampPdf(original)).rejects.toThrow();
+    vi.stubGlobal('fetch', fetch);
+
+    expect(await layout()).toEqual(expected);
+  });
 });
+
+/** Object numbers with holes in them, as in many edited files. */
+async function pdfWithNumberingGaps(): Promise<Uint8Array> {
+  const pdf = await PDFDocument.create();
+  for (let i = 0; i < 5; i++) {
+    pdf.context.delete(pdf.context.register(pdf.context.obj({})));
+  }
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  for (let i = 1; i <= 6; i++) pdf.addPage().drawText(`${i}`, { font });
+  return pdf.save({ useObjectStreams: false });
+}

@@ -239,10 +239,13 @@
           <p>
             We do not store the fingerprint or the answer. FreeTSA gets the
             request from our server, without your IP address or anything else
-            about you. To stop misuse, your IP address is used to count your
-            requests for a minute. FreeTSA says that it does not store the
-            fingerprints it signs, and that it records only the IP addresses
-            that send requests, which here are our server's.
+            about you. To stop misuse, your IP address (for a newer, IPv6
+            address, only its first half) is used to count your requests over a
+            minute. Like every request to this site, this one, with your IP
+            address but not the fingerprint, also stays in Cloudflare's log for
+            up to 7 days. FreeTSA says that it does not store the fingerprints
+            it signs, and that it records only the IP addresses that send
+            requests, which here are our server's.
           </p>
 
           <h2>4. Third-Party Libraries</h2>
@@ -305,6 +308,11 @@
               kept in this browser only. You can delete saved signatures from
               the Sign PDF tool: the ones on your account while you are signed
               in, the ones in this browser while you are signed out.
+            </li>
+            <li>
+              <strong>Don't send a fingerprint.</strong> Nothing goes to FreeTSA
+              unless you use the Timestamp PDF tool or the Timestamp step in a
+              workflow.
             </li>
           </ul>
 

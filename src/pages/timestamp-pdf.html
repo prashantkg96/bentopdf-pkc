@@ -111,7 +111,8 @@
           <p class="text-gray-400 mb-4" data-i18n="tools:timestampPdf.subtitle">
             Add an RFC 3161 document timestamp to your PDF from FreeTSA, a free
             outside service. It shows that your document existed at a specific
-            point in time. No certificate required.
+            point in time. Only a fingerprint of the PDF is sent, never the PDF.
+            No certificate required.
           </p>
 
           <div
@@ -344,7 +345,7 @@
               <i data-lucide="chevron-down" class="w-5 h-5"></i>
             </summary>
             <p class="mt-3 text-gray-400">
-              A document timestamp (RFC 3161) is a cryptographic proof that your
+              A document timestamp (RFC 3161) is a signed statement that your
               PDF existed at a specific point in time. A Time Stamp Authority
               (TSA) signs a hash of your document along with the current time,
               and the signed answer is put in the PDF. If the PDF is changed

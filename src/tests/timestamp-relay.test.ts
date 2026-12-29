@@ -181,6 +181,26 @@ describe('timestamp relay', () => {
     ['no certificate asked', 400, ask({ body: queryWith(58, 0x00) })],
   ])('refuses %s', (_name, status, request) => expectRefused(request, status));
 
+  it('refuses a body that breaks off or never comes', async () => {
+    vi.useFakeTimers();
+    const streamed = (start: (c: ReadableStreamDefaultController) => void) =>
+      new Request(ask(), {
+        body: new ReadableStream({ start }),
+        duplex: 'half',
+      } as RequestInit);
+
+    await expectRefused(
+      streamed((stream) => stream.error(new Error('gone'))),
+      400
+    );
+    const stalled = expectRefused(
+      streamed(() => {}),
+      400
+    );
+    await vi.advanceTimersByTimeAsync(5_000);
+    await stalled;
+  });
+
   it('works in a browser without Sec-Fetch-Site', async () => {
     const response = await worker.fetch(
       ask({ headers: { 'Sec-Fetch-Site': null } }),
@@ -204,7 +224,7 @@ describe('timestamp relay', () => {
       { key: '203.0.113.7' },
       { key: '2001:db8:1:2' },
       { key: '2001:db8:1:2' },
-      { key: '2001:db8' },
+      { key: '2001:db8:0:0' },
     ]);
 
     limit.mockResolvedValue({ success: false });
@@ -256,6 +276,10 @@ describe('timestamp relay', () => {
     ],
     ['an oversized answer', () => serviceAnswers(new Uint8Array(16_385))],
     ['a refusal', () => serviceAnswers(REJECTION)],
+    [
+      '"granted" without a timestamp',
+      () => serviceAnswers(REJECTION.map((byte, i) => (i === 6 ? 0 : byte))),
+    ],
     ['an answer of another shape', () => serviceAnswers('0'.repeat(200))],
     ['an empty answer', () => serviceAnswers('')],
     ['no connection', () => service.mockRejectedValue(new TypeError('x'))],
