@@ -703,20 +703,26 @@ Draft, at Prashant's word ("Fix both"). Not merged or deployed yet.
 
 **The font.** The home page (`simple-index.html`) loaded Manrope and Space Grotesk from Google, so every visitor's
 browser contacted Google, while the main site's privacy page says "Google Fonts is not used". It now links the main
-site's own `/assets/shared/fonts.css`, from the same origin as the favicon and the nav, so it works offline too (`sw.js`
-already keeps `/assets/`). `vite-ignore` tells Vite the file isn't in this repo. No other page here asked for it. The
-security header (`public/_headers`, and the generator that mirrors it) no longer allows Google's two font hosts, which
-also stops the vendored viewer: its stylesheet has an `@import` of Open Sans from Google. It sits after other rules, so
-browsers should ignore it already. The tool pages never loaded Manrope; they keep the system font, as before.
+site's own `/assets/shared/fonts.css`, from the same origin as the favicon and the nav. `vite-ignore` tells Vite the
+file isn't in this repo. `sw.js` keeps it for offline use from the second visit, like the nav; the Offline mode button's
+own list doesn't hold it, so a first visit cut off at once shows the system font. No other page here asked Google for a
+font. The security header (`public/_headers`, and the generator that mirrors it) no longer allows Google's two font
+hosts, which also covers the vendored viewer: its stylesheet has an `@import` of Open Sans from Google, which browsers
+ignore because it sits after other rules. The tool pages never loaded Manrope; they keep the system font, as before.
 
 **The colours.** Advanced Features Settings' green box had pale green text on grey-green in light mode, about 1:1, and
-its status labels the same. The cause is the blue notes' of earlier today, in every other hue: text made for dark
-panels, on cream. `pkc-theme.css` now darkens the pale greens, yellows, ambers, reds, purples and the workflow's group
-colours in light mode only, so the same faults go on some 100 pages at once (red bins, warnings, "valid" lines, the
-shortcuts note). Badges on a solid dark fill keep their pale text. Duplex Collate's odd-page warning takes the same
-lighter tint as the other warnings, in both modes.
+its status labels the same. The cause is that of the blue notes earlier today, in every other hue: text made for dark
+panels, on cream. `pkc-theme.css` now darkens the pale greens, yellows, ambers, reds and purples in light mode only,
+wherever they are: warnings, "valid" lines, red bins, the shortcuts note, the workflow's group names, link hovers.
+Badges on a solid dark fill keep their pale text, and so do surfaces that stay dark.
 
-`src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both.
+- `.pkc-on-dark` is new, for a surface that is black in every theme: the page preview, the OCR log and the page numbers
+  on thumbnails had dark brown text on black in light mode, because `white` is remapped there.
+- Compare PDFs' list of changes is a dark panel at 60%, which over cream is mid grey under pale text. In light mode it
+  is now solid.
+
+`src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both; the second runs the theme's
+rules against every class list in the app.
 
 **Left alone.** OCR, Edit PDF Text and text boxes in other scripts fetch Noto fonts from `rawcdn.githack.com` (not
 Google) the first time they are needed.

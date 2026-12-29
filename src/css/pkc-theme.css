@@ -319,7 +319,8 @@
 
 /* The same for the other pale colours that stand for a state (done, careful,
    wrong) or a group: made for dark panels, and between 1:1 and 2.6:1 on the cream
-   ones. Left alone: a badge on a solid dark fill of its own colour, where the
+   ones. Left alone: a badge on a solid dark fill of its own colour and the
+   surfaces that stay dark in light mode (.pkc-on-dark, the FAQ list), where the
    pale text is right, and a disabled button, which has its own grey. */
 [data-theme='light']
   :is(.text-green-200, .text-green-300, .text-green-400, .text-green-500):not(
@@ -339,16 +340,31 @@
   ):not(.bg-yellow-900) {
   color: #633409;
 }
+/* Duplex Collate's odd-page warning: the other notes' tint, not a mid brown */
+[data-theme='light'] .bg-yellow-900\/50 {
+  background-color: rgb(115 62 10 / 0.3);
+}
 [data-theme='light']
-  :is(.text-red-200, .text-red-400, .text-red-500):not(.bg-red-900, :disabled) {
+  :is(.text-red-200, .text-red-400, .text-red-500):not(
+    .bg-red-900,
+    :disabled,
+    .pkc-on-dark *
+  ) {
   color: #82181a;
+}
+[data-theme='light']
+  :is(.hover\:text-red-300, .hover\:text-red-400):not(:disabled):hover {
+  color: #460809;
 }
 [data-theme='light'] .text-indigo-200 {
   color: #1e1a4d;
 }
 /* indigo-300 is the pale orange accent here. Not the home page's big heading pill,
    which is large enough to read and part of its look. */
-[data-theme='light'] .text-indigo-300:not(.text-2xl) {
+[data-theme='light'] .text-indigo-300:not(.text-2xl, .faq-d *) {
+  color: #a84400;
+}
+[data-theme='light'] .hover\:text-indigo-300:hover {
   color: #a84400;
 }
 [data-theme='light'] :is(.text-purple-400, .text-violet-300) {
@@ -359,6 +375,25 @@
 }
 [data-theme='light'] .text-teal-300 {
   color: #005f5a;
+}
+/* A bookmark's own colour, in Bookmark's list */
+[data-theme='light'] .text-green-600 {
+  color: #016630;
+}
+[data-theme='light'] .text-yellow-600 {
+  color: #894b00;
+}
+/* The grey status label ("Not Configured", "Not in trust chain") */
+[data-theme='light'] .bg-gray-600.text-gray-300 {
+  color: var(--text-strong);
+}
+
+/* A surface that is dark in every theme (black behind it): the page preview, the
+   OCR log, the page numbers on thumbnails. The palette above would turn its white and grey text dark brown. */
+[data-theme='light'] .pkc-on-dark {
+  --color-white: #ffffff;
+  --color-gray-900: #0b0b0b;
+  --color-gray-400: #bababa;
 }
 
 @layer base {

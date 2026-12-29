@@ -540,6 +540,21 @@
           --compare-stage-pad-bottom: 1rem;
         }
       }
+
+      /* PKC: light mode. Everything here is pale, for a dark panel, and .6 of
+         the navy over cream is a mid grey. */
+      [data-theme='light'] .compare-sidebar {
+        background: rgb(15, 23, 42);
+      }
+
+      [data-theme='light']
+        :is(
+          .compare-filter-label,
+          .compare-change-empty,
+          .compare-section-count
+        ) {
+        color: #94a3b8;
+      }
     </style>
 
     <!-- PKC favicon (served same-origin by the pkc-in worker at /assets) -->

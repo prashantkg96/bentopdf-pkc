@@ -727,7 +727,7 @@ async function handleMultiFileUpload(toolId: string) {
 
       const p = document.createElement('p');
       p.className =
-        'absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs text-center truncate p-1';
+        'pkc-on-dark absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs text-center truncate p-1';
       p.textContent = file.name;
 
       wrapper.appendChild(img);

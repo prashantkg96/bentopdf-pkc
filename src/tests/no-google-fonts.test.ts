@@ -32,6 +32,14 @@ describe('Google Fonts', () => {
     const headers = readFileSync(join(root, 'public/_headers'), 'utf8');
     expect(headers).toContain("style-src 'self' 'unsafe-inline';");
     expect(headers).not.toMatch(GOOGLE_FONTS);
+    // The generator mirrors the header, all but its policy for the docs site.
+    const generator = readFileSync(
+      join(root, 'scripts/generate-security-headers.mjs'),
+      'utf8'
+    );
+    const app = /const directives = \[[\s\S]*?\n {2}\];/.exec(generator);
+    expect(app).not.toBeNull();
+    expect(app![0]).not.toMatch(GOOGLE_FONTS);
   });
 
   it('are replaced on the home page by the main site’s own files', () => {

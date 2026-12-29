@@ -1,16 +1,18 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readdirSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
+import postcss from 'postcss';
 
 // Pale green, yellow, red and other "state" text was made for dark panels. In
-// light mode the theme darkens it (pkc-theme.css); this works out that every
-// pale colour in use is covered, and readable on the tints it sits on.
+// light mode the theme darkens it (pkc-theme.css). This runs the theme's real
+// rules against every class list in the app, and works out the contrast.
 
 const root = resolve(__dirname, '../..');
-const theme = readFileSync(join(root, 'src/css/pkc-theme.css'), 'utf8');
+const read = (file: string) => readFileSync(join(root, file), 'utf8');
+const theme = read('src/css/pkc-theme.css');
 
-// Tailwind 4's own colours, for the tints in use behind this text
-const TINTS: Record<string, string> = {
+// Tailwind 4's own colours, for the fills in use behind this text
+const FILLS: Record<string, string> = {
   'green-900': '#0d542b',
   'green-600': '#00a63e',
   'yellow-900': '#733e0a',
@@ -37,16 +39,26 @@ function contrast(a: Rgb, b: Rgb): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-// class -> its colour in light mode, from every light rule that sets one
-const lightText = new Map<string, string>();
-for (const [, selector, colour] of theme.matchAll(
-  /\[data-theme='light'\]\s*([^{}]*)\{\s*color: (#[0-9a-f]{6});\s*\}/g
-)) {
-  const covered = selector.replace(/:not\([^)]*\)/g, '');
-  for (const [, name] of covered.matchAll(/\.(text-[a-z]+-\d+)/g)) {
-    lightText.set(name, colour);
-  }
+// Top level only: a rule inside a layer loses to Tailwind's utilities.
+const lightRules = postcss.parse(theme).nodes.flatMap((node) => {
+  if (node.type !== 'rule' || !node.selector.includes("[data-theme='light']"))
+    return [];
+  return node.nodes.flatMap((d) =>
+    d.type === 'decl' && d.prop === 'color' && d.value.startsWith('#')
+      ? [{ selector: node.selector, colour: d.value }]
+      : []
+  );
+});
+
+/** The colour the light theme gives this element, if it gives one. */
+function lightColour(html: string): string | undefined {
+  document.body.innerHTML = html;
+  const target = document.querySelector('[data-target]')!;
+  return lightRules.filter(({ selector }) => target.matches(selector)).at(-1)
+    ?.colour;
 }
+const span = (classes: string) =>
+  `<span data-target class="${classes}"></span>`;
 
 // The upstream index.html is not shipped: the home page is simple-index.html.
 const files = [
@@ -55,12 +67,15 @@ const files = [
     .filter((f) => /\.(html|ts)$/.test(f) && !/^tests[\\/]/.test(f))
     .map((f) => join('src', f)),
 ];
-const HUES = 'green|yellow|amber|red|violet|rose|teal|purple|blue|indigo';
-const classLists = files.flatMap((file) =>
-  [...readFileSync(join(root, file), 'utf8').matchAll(/["'`]([^"'`]*)["'`]/g)]
-    .map(([, list]) => ({ file, classes: list.trim().split(/\s+/) }))
-    .filter(({ classes }) => classes.some((c) => /^text-[a-z]+-\d/.test(c)))
+const classLists = new Set(
+  files.flatMap((file) =>
+    [...read(file).matchAll(/["'`]([^"'`]*)["'`]/g)].map(([, list]) =>
+      list.trim().replace(/\s+/g, ' ')
+    )
+  )
 );
+const PALE =
+  /^text-((green|yellow|amber|red)-[2-5]00|(violet|rose|teal|purple|blue)-[2-4]00|indigo-[23]00)$/;
 
 const panel = (name: string) =>
   rgb(
@@ -76,64 +91,87 @@ const PANELS = {
 };
 
 describe('state colours in light mode', () => {
-  it('has a dark version of every pale text colour in use', () => {
-    const missing = classLists.flatMap(({ file, classes }) =>
-      classes
-        .map((c) => new RegExp(`^(text-(${HUES})-[2-4]00)$`).exec(c))
-        .filter((m) => m !== null)
-        .filter(
-          ([, name, hue]) =>
-            // indigo-400 is the brand orange, dark enough in light mode
-            name !== 'text-indigo-400' &&
-            !lightText.has(name) &&
-            !classes.includes(`bg-${hue}-900`)
-        )
-        .map(([, name]) => `${file}: ${name}`)
+  beforeAll(() => document.documentElement.setAttribute('data-theme', 'light'));
+  afterAll(() => {
+    document.documentElement.removeAttribute('data-theme');
+    document.body.innerHTML = '';
+  });
+
+  it('darkens every pale text colour in use, but not on its own dark fill', () => {
+    let checked = 0;
+    for (const list of classLists) {
+      const classes = list.split(' ');
+      const pale = classes.map((c) => PALE.exec(c)).find((m) => m !== null);
+      if (!pale) continue;
+      checked++;
+      const hue = pale[1].split('-')[0];
+      const colour = lightColour(span(list));
+      if (classes.includes(`bg-${hue}-900`)) {
+        expect(colour, `keeps its pale text: ${list}`).toBeUndefined();
+      } else if (!classes.includes('text-2xl')) {
+        expect(colour, `is still pale: ${list}`).toBeDefined();
+      }
+    }
+    expect(checked).toBeGreaterThan(60);
+  });
+
+  it('leaves text alone where the surface stays dark, or the button is off', () => {
+    const inside = (outer: string, classes: string) =>
+      lightColour(`<div class="${outer}">${span(classes)}</div>`);
+    expect(inside('pkc-on-dark', 'text-red-400')).toBeUndefined();
+    expect(inside('faq-d', 'text-indigo-300')).toBeUndefined();
+    expect(
+      lightColour('<button disabled data-target class="text-red-400"></button>')
+    ).toBeUndefined();
+    expect(read('src/js/utils/page-preview.ts')).toContain(
+      "'pkc-on-dark fixed"
     );
-    expect(classLists.length).toBeGreaterThan(300);
-    expect(missing).toEqual([]);
   });
 
   it('is readable on every panel, and on every tint of its own colour', () => {
-    const tints = new Set(
-      classLists
-        .concat(
-          files.map((file) => ({
-            file,
-            classes:
-              readFileSync(join(root, file), 'utf8').match(
-                /(?<![\w:-])bg-(green|yellow|amber|red)-\d+\/\d+/g
-              ) ?? ([] as string[]),
-          }))
-        )
-        .flatMap(({ classes }) =>
-          classes.filter((c) =>
-            /^bg-(green|yellow|amber|red)-\d+\/\d+$/.test(c)
-          )
-        )
+    // Nothing else on the page is that strong: the theme lightens this one.
+    expect(theme).toMatch(
+      /\[data-theme='light'\] \.bg-yellow-900\\\/50 \{\s*background-color: rgb\(115 62 10 \/ 0\.3\);/
     );
+    const tints = new Set(
+      files.flatMap(
+        (file) =>
+          read(file).match(
+            /(?<![\w:-])bg-(green|yellow|amber|red)-\d+\/\d+/g
+          ) ?? ([] as string[])
+      )
+    );
+    tints.delete('bg-yellow-900/50');
     // Page thumbnails marked for deletion, with no text of their own on them
     tints.delete('bg-red-500/50');
     expect(tints.size).toBeGreaterThan(6);
 
-    for (const [name, colour] of lightText) {
-      const hue = name.split('-')[1];
+    for (const name of [
+      ...['green', 'yellow', 'red'].flatMap((h) => [`${h}-200`, `${h}-400`]),
+      ...['amber-300', 'blue-300', 'purple-400', 'violet-300', 'rose-300'],
+      ...['teal-300', 'indigo-200', 'indigo-300', 'green-600', 'yellow-600'],
+    ]) {
+      const colour = lightColour(span(`text-${name}`));
+      expect(colour, name).toBeDefined();
+      const hue = name.split('-')[0];
       for (const [where, below] of Object.entries(PANELS)) {
         expect(
-          contrast(rgb(colour), below),
+          contrast(rgb(colour!), below),
           `${name} on ${where}`
         ).toBeGreaterThan(4.5);
+        // The bookmark colours sit on the panel itself
+        if (name.endsWith('-600')) continue;
         for (const tint of tints) {
           const [, tintHue, shade, alpha] = /^bg-([a-z]+)-(\d+)\/(\d+)$/.exec(
             tint
           )!;
           if (tintHue !== hue) continue;
-          const hex = TINTS[`${tintHue}-${shade}`];
-          expect(hex, `${tint}: add its colour to TINTS`).toBeDefined();
+          const hex = FILLS[`${tintHue}-${shade}`];
+          expect(hex, `${tint}: add its colour to FILLS`).toBeDefined();
           // surface-3 is for pills and wells; the 900 notes sit on a panel
           if (where === 'surface-3' && shade === '900') continue;
           expect(
-            contrast(rgb(colour), over(rgb(hex), Number(alpha) / 100, below)),
+            contrast(rgb(colour!), over(rgb(hex), Number(alpha) / 100, below)),
             `${name} on ${tint} over ${where}`
           ).toBeGreaterThan(4.5);
         }
