@@ -93,6 +93,20 @@ function getSignatureKind(
   return name('SubFilter') === '/ETSI.RFC3161' ? 'timestamp' : 'signature';
 }
 
+/**
+ * A PDF date, D:YYYYMMDDHHmmSS and then Z, +05'30' or nothing (PDF 32000-1,
+ * 7.9.4). Without a zone the time is taken as the reader's own.
+ */
+function pdfDateToIso(date: string | undefined): string | undefined {
+  const match = date?.match(
+    /^D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:(Z)|([+-])([01]\d|2[0-3])(?:'?([0-5]\d))?)?/
+  );
+  if (!match) return undefined;
+  const [, year, month, day, hour, minute, second, utc, sign, zoneHour] = match;
+  const zone = utc ?? (sign ? `${sign}${zoneHour}:${match[10] ?? '00'}` : '');
+  return `${year}-${month}-${day}T${hour}:${minute}:${second}${zone}`;
+}
+
 function readSignatureDictionary(
   pdfString: string,
   pdfBytes: Uint8Array,
@@ -104,9 +118,6 @@ function readSignatureDictionary(
   // A PDF processor should ignore these on ETSI.RFC3161 dictionaries (ISO
   // 32000-2, Table 255)
   const signerText = (key: string) => (isTimestamp ? undefined : text(key));
-  const timeMatch = text('M')?.match(
-    /^D:(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/
-  );
   const signature: ExtractedSignatureWithError = {
     index,
     contents: new Uint8Array(0),
@@ -115,9 +126,7 @@ function readSignatureDictionary(
     location: signerText('Location'),
     contactInfo: signerText('ContactInfo'),
     name: signerText('Name'),
-    signingTime: timeMatch
-      ? `${timeMatch[1]}-${timeMatch[2]}-${timeMatch[3]}T${timeMatch[4]}:${timeMatch[5]}:${timeMatch[6]}`
-      : undefined,
+    signingTime: pdfDateToIso(text('M')),
     isTimestamp,
   };
 
