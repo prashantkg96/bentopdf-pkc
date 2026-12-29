@@ -104,7 +104,8 @@ function pdfDateToIso(date: string | undefined): string | undefined {
   if (!match) return undefined;
   const [, year, month, day, hour, minute, second, utc, sign, zoneHour] = match;
   const zone = utc ?? (sign ? `${sign}${zoneHour}:${match[10] ?? '00'}` : '');
-  return `${year}-${month}-${day}T${hour}:${minute}:${second}${zone}`;
+  const iso = `${year}-${month}-${day}T${hour}:${minute}:${second}${zone}`;
+  return Number.isNaN(Date.parse(iso)) ? undefined : iso;
 }
 
 function readSignatureDictionary(

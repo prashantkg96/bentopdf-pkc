@@ -154,6 +154,18 @@ describe('validatePdfSignatures extraction and coverage', () => {
     expect(result.signatureDate?.toISOString()).toBe(expected);
   });
 
+  it('does not show an impossible signing time', () => {
+    const [signature] = extractSignatures(
+      buildSignedPdf({
+        head: `${SIG_HEAD}${RANGE_PLACEHOLDER} /Contents `,
+        gap: (hex) => `<${hex}>`,
+        tail: SIG_TAIL.replace('D:20260101120000Z', 'D:20261329150000Z'),
+      })
+    );
+
+    expect(signature.signingTime).toBeUndefined();
+  });
+
   it('gives a signature made just now the time it was made', async () => {
     const before = Date.now();
     const [result] = await validatePdfSignatures(
