@@ -234,7 +234,9 @@
             and sends it to our server (the <code>/api/timestamp</code> endpoint
             of PDF Tools), which passes it on to FreeTSA and gives you the
             signed answer. The PDF itself, its name and its contents are not
-            sent, and the PDF can't be rebuilt from its fingerprint.
+            sent, and the PDF can't be rebuilt from its fingerprint. The usage
+            event described above goes to our server too, as for every tool, and
+            doesn't include the fingerprint.
           </p>
           <p>
             We do not store the fingerprint or the answer. FreeTSA gets the

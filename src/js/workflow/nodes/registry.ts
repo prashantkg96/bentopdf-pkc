@@ -596,7 +596,7 @@ export const nodeRegistry: Record<string, NodeRegistryEntry> = {
     category: 'Secure PDF',
     icon: 'ph-clock',
     description:
-      'Add a timestamp from FreeTSA (only a fingerprint of the PDF is sent)',
+      'Add a timestamp from FreeTSA (a fingerprint of the PDF is sent, never the PDF)',
     factory: () => new TimestampNode(),
     toolPageId: 'timestamp-pdf',
   },

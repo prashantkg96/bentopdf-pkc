@@ -11,7 +11,7 @@ export class TimestampNode extends BaseWorkflowNode {
   readonly category = 'Secure PDF' as const;
   readonly icon = 'ph-clock';
   readonly description =
-    'Add a timestamp from FreeTSA (only a fingerprint of the PDF is sent)';
+    'Add a timestamp from FreeTSA (a fingerprint of the PDF is sent, never the PDF)';
 
   constructor() {
     super('Timestamp');

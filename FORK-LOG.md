@@ -123,6 +123,11 @@ issue 874), three of them are plain http, and the security policy allowed none. 
   reads "RSA with SHA-512".
 - `privacy.html`: 1.1, 2 and the new 3.2 say what is sent, to whom, and what is kept.
 - `npm run dev` has no relay: use `wrangler dev` on a build to try it.
+- **Tried on the laptop** the same day, with the real FreeTSA, in Chrome, Firefox and WebKit: it works, in about a
+  second. Foxit PDF Reader says that the document has not been modified and that the signer's identity is unknown.
+  Adobe Reader is not tried. Mended from what the try found: the blue notes were unreadable in light mode
+  (`pkc-theme.css`), and Validate Signature ignored the time zone in a signature's date, so a signature made in
+  India showed 5½ hours early.
 
 ## 2026-12-28 — "Save signature" starts unticked (PKC only)
 

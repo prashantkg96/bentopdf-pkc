@@ -111,8 +111,8 @@
           <p class="text-gray-400 mb-4" data-i18n="tools:timestampPdf.subtitle">
             Add an RFC 3161 document timestamp to your PDF from FreeTSA, a free
             outside service. It shows that your document existed at a specific
-            point in time. Only a fingerprint of the PDF is sent, never the PDF.
-            No certificate required.
+            point in time. A fingerprint of the PDF is sent, never the PDF. No
+            certificate required.
           </p>
 
           <div
@@ -134,7 +134,10 @@
                   class="underline"
                   >FreeTSA</a
                 >, an outside service, which signs it with the current time. The
-                PDF can't be rebuilt from its fingerprint.
+                PDF can't be rebuilt from its fingerprint. As with every tool
+                here, our own server is also told that the tool was used, and
+                the file's rough size:
+                <a href="privacy.html" class="underline">privacy policy</a>.
               </p>
             </div>
           </div>
@@ -373,10 +376,10 @@
               <i data-lucide="chevron-down" class="w-5 h-5"></i>
             </summary>
             <p class="mt-3 text-gray-400">
-              No. Only a cryptographic hash (SHA-256) of your document is sent.
-              It goes to our server, which passes it on to FreeTSA, so your
-              browser never contacts FreeTSA itself. We don't keep the hash.
-              Your PDF never leaves your browser.
+              No. FreeTSA gets a cryptographic hash (SHA-256) of your document.
+              It goes to our server first, which passes it on to FreeTSA, so
+              your browser never contacts FreeTSA itself. We don't keep the
+              hash. Your PDF never leaves your browser.
             </p>
           </details>
           <details class="bg-gray-800 p-5 rounded-lg border border-gray-700">
