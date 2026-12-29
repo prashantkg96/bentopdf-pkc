@@ -1,6 +1,10 @@
 import { createIcons, icons } from 'lucide';
 import { showAlert, showLoader, hideLoader } from '../ui.js';
-import { WasmProvider, type WasmPackage } from '../utils/wasm-provider.js';
+import {
+  HostNotAllowedError,
+  WasmProvider,
+  type WasmPackage,
+} from '../utils/wasm-provider.js';
 import { clearPyMuPDFCache } from '../utils/pymupdf-loader.js';
 import { clearGhostscriptCache } from '../utils/ghostscript-dynamic-loader.js';
 import { initI18n, t } from '../i18n/index.js';
@@ -90,6 +94,7 @@ async function initializePage() {
     const config = WasmProvider.getAllProviders();
 
     for (const { name, input } of packages) {
+      showBuiltInAddress(name);
       const url = config[name];
       if (!url) continue;
 
@@ -101,6 +106,18 @@ async function initializePage() {
       }
       updateStatus(name, true);
     }
+  }
+
+  // PKC: the page's own "Recommended" address is jsDelivr's, which this site
+  // refuses. Show, and copy, the one the build uses.
+  function showBuiltInAddress(name: WasmPackage) {
+    const url = WasmProvider.getDefaultUrl(name);
+    const code = document.getElementById(`${name}-recommended`);
+    if (!code) return;
+    code.textContent = url;
+    code.parentElement
+      ?.querySelector('.copy-btn')
+      ?.setAttribute('data-copy', url);
   }
 
   function updateStatus(
@@ -116,6 +133,10 @@ async function initializePage() {
 
     const statusEl = statusMap[packageName];
     if (!statusEl) return;
+
+    // PKC: the page-wide translation pass runs after this and writes the text of
+    // data-i18n, "Not Configured", back over the real status.
+    statusEl.removeAttribute('data-i18n');
 
     if (testing) {
       statusEl.textContent = t('tools:wasmSettings.status.testing');
@@ -136,11 +157,31 @@ async function initializePage() {
     }
   }
 
+  function describeError(e: unknown): string {
+    if (e instanceof HostNotAllowedError) {
+      return t('tools:wasmSettings.hostNotAllowed', {
+        host: e.host,
+        allowed: e.allowed.join(', '),
+      });
+    }
+    return e instanceof Error ? e.message : t('common.unknownError');
+  }
+
   async function testConnection(packageName: WasmPackage, url: string) {
     if (!url.trim()) {
       showAlert(
         t('tools:wasmSettings.emptyUrlTitle'),
         t('tools:wasmSettings.emptyUrlMessage')
+      );
+      return;
+    }
+
+    try {
+      WasmProvider.assertUsable(url.trim());
+    } catch (e: unknown) {
+      showAlert(
+        t('tools:wasmSettings.connectionFailedTitle'),
+        describeError(e)
       );
       return;
     }
@@ -183,6 +224,11 @@ async function initializePage() {
     showLoader(t('tools:wasmSettings.savingConfiguration'));
 
     try {
+      // All of them first, so that a refused one leaves nothing half saved.
+      for (const { value } of [pymupdfUrl, ghostscriptUrl, cpdfUrl]) {
+        if (value.trim()) WasmProvider.assertUsable(value.trim());
+      }
+
       if (pymupdfUrl.value.trim()) {
         WasmProvider.setUrl('pymupdf', pymupdfUrl.value.trim());
         updateStatus('pymupdf', true);
@@ -215,11 +261,11 @@ async function initializePage() {
       );
     } catch (e: unknown) {
       hideLoader();
-      const errorMessage =
-        e instanceof Error ? e.message : t('common.unknownError');
       showAlert(
         t('tools:wasmSettings.errorTitle'),
-        t('tools:wasmSettings.failedSave', { message: errorMessage })
+        e instanceof HostNotAllowedError
+          ? describeError(e)
+          : t('tools:wasmSettings.failedSave', { message: describeError(e) })
       );
     }
   });

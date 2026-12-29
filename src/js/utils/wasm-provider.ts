@@ -43,10 +43,9 @@ function collectBuiltinTrustedHosts(): Set<string> {
   if (typeof location !== 'undefined' && location.hostname) {
     hosts.add(location.hostname);
   }
-  for (const url of Object.values(CDN_DEFAULTS)) {
-    const h = hostnameOf(url);
-    if (h) hosts.add(h);
-  }
+  // PKC: only the hosts this build loads from, which are jsDelivr's when no
+  // VITE_WASM_* is set. Upstream adds jsDelivr always; here the security header
+  // blocks it, so an address there was kept and then broke every tool using it.
   for (const url of Object.values(ENV_DEFAULTS)) {
     const h = hostnameOf(url);
     if (h) hosts.add(h);
@@ -56,10 +55,21 @@ function collectBuiltinTrustedHosts(): Set<string> {
 
 const BUILTIN_TRUSTED_HOSTS = collectBuiltinTrustedHosts();
 
+/** An address on a host this site can't load code from (public/_headers). */
+export class HostNotAllowedError extends Error {
+  constructor(
+    readonly host: string,
+    readonly allowed: string[]
+  ) {
+    super(`${host} is not one of: ${allowed.join(', ')}`);
+    this.name = 'HostNotAllowedError';
+  }
+}
+
 class WasmProviderManager {
   private config: WasmProviderConfig;
   private validationCache: Map<WasmPackage, boolean> = new Map();
-  private trustedHosts: Set<string> = new Set<string>(BUILTIN_TRUSTED_HOSTS);
+  private readonly trustedHosts: ReadonlySet<string> = BUILTIN_TRUSTED_HOSTS;
 
   constructor() {
     this.config = this.loadConfig();
@@ -133,13 +143,29 @@ class WasmProviderManager {
     return this.getEnvDefault(packageName);
   }
 
-  setUrl(packageName: WasmPackage, url: string): void {
-    const normalizedUrl = url.endsWith('/') ? url : `${url}/`;
-    const host = hostnameOf(normalizedUrl);
+  /**
+   * PKC: throws for an address that can't be used here. Upstream trusted any host
+   * until the page was left, said "saved", and dropped the address at the next
+   * load, since a stored address could have been planted. The security header
+   * refuses such hosts anyway, so say so instead of saving.
+   */
+  assertUsable(url: string): void {
+    const host = hostnameOf(url);
     if (!host) {
       throw new Error('Invalid URL');
     }
-    this.trustedHosts.add(host);
+    if (!this.trustedHosts.has(host)) {
+      throw new HostNotAllowedError(host, [...this.trustedHosts]);
+    }
+  }
+
+  getDefaultUrl(packageName: WasmPackage): string {
+    return ENV_DEFAULTS[packageName];
+  }
+
+  setUrl(packageName: WasmPackage, url: string): void {
+    const normalizedUrl = url.endsWith('/') ? url : `${url}/`;
+    this.assertUsable(normalizedUrl);
     this.config[packageName] = normalizedUrl;
     this.validationCache.delete(packageName);
     this.saveConfig();
@@ -288,7 +314,6 @@ class WasmProviderManager {
   clearAll(): void {
     this.config = {};
     this.validationCache.clear();
-    this.trustedHosts = new Set<string>(BUILTIN_TRUSTED_HOSTS);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (e) {

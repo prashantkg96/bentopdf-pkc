@@ -755,3 +755,20 @@ saw the visitor's address. The site now serves the same 27 files itself, from `f
 - **The security header** no longer allows any outside host for fonts.
 
 `VITE_OCR_FONT_BASE_URL` still points a self-hosted copy elsewhere. `src/tests/script-fonts.test.ts` keeps all this.
+
+## 2026-12-29: Advanced Features Settings tells the truth
+
+Draft, at Prashant's word ("Fix those too"). Not merged or deployed yet.
+
+- **An address of your own was "saved", then gone.** Upstream trusts a typed host until the page is left and drops it at the
+  next load, on purpose: a stored address could have been planted, and code is loaded from it. Every tool is a page of its
+  own, so such an address was never used at all. It can't be on this site: the security header loads engines only from here
+  and from our own `bentopdf-wasm-proxy`. Remembering it would have broken the tools instead. So Save and Test now refuse
+  another host, say why, and save nothing. An address on those two hosts is kept and used.
+- **jsDelivr** was trusted too, and the page recommended its addresses for copying, though the header blocks it: one saved from
+  there stayed and broke the tools that use it. It is refused now, a kept one is dropped, and the page offers the built-in
+  address. The box at the top no longer says that any source will do. Without `VITE_WASM_*` set, jsDelivr still is the default.
+- **"Not Configured" on modules that are ready.** The page's script set the right label, and the translation pass that runs
+  after it wrote the first one back.
+
+`src/tests/wasm-settings.test.ts` covers all of it on the real page.

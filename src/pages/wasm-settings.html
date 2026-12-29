@@ -106,10 +106,9 @@
                     >Pre-configured and ready to use.</strong
                   >
                   <span data-i18n="tools:wasmSettings.preconfiguredDescription"
-                    >Advanced processing modules are loaded automatically from
-                    CDN. You can override the URLs below if you need to use a
-                    custom source (e.g., for air-gapped or self-hosted
-                    deployments).</span
+                    >The modules load by themselves, from this site's own
+                    servers, so there is nothing to set up. The boxes below only
+                    take an address on those servers.</span
                   >
                 </p>
               </div>
@@ -163,9 +162,10 @@
                 <span
                   class="text-xs text-gray-500"
                   data-i18n="tools:wasmSettings.recommendedLabel"
-                  >Recommended:</span
+                  >Built in:</span
                 >
                 <code
+                  id="pymupdf-recommended"
                   class="text-xs text-indigo-400 bg-gray-800 px-2 py-1 rounded flex-1 truncate"
                   >https://cdn.jsdelivr.net/npm/@bentopdf/pymupdf-wasm@0.11.16/</code
                 >
@@ -226,9 +226,10 @@
                 <span
                   class="text-xs text-gray-500"
                   data-i18n="tools:wasmSettings.recommendedLabel"
-                  >Recommended:</span
+                  >Built in:</span
                 >
                 <code
+                  id="ghostscript-recommended"
                   class="text-xs text-indigo-400 bg-gray-800 px-2 py-1 rounded flex-1 truncate"
                   >https://cdn.jsdelivr.net/npm/@bentopdf/gs-wasm@0.1.1/assets/</code
                 >
@@ -288,9 +289,10 @@
                 <span
                   class="text-xs text-gray-500"
                   data-i18n="tools:wasmSettings.recommendedLabel"
-                  >Recommended:</span
+                  >Built in:</span
                 >
                 <code
+                  id="cpdf-recommended"
                   class="text-xs text-indigo-400 bg-gray-800 px-2 py-1 rounded flex-1 truncate"
                   >https://cdn.jsdelivr.net/npm/coherentpdf@2.5.5/dist/</code
                 >
