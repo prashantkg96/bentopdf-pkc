@@ -1220,9 +1220,9 @@
     "word_count": 1221
   },
   "privacy.html": {
-    "size": 13818,
-    "mtime_ns": 1798526373758612100,
-    "word_count": 1651
+    "size": 16369,
+    "mtime_ns": 1798536221242798500,
+    "word_count": 2002
   },
   "public/CHANGELOG.md": {
     "size": 3174,
@@ -1299,11 +1299,11 @@
     }
   },
   "public/locales/en/tools.json": {
-    "size": 62319,
-    "mtime_ns": 1796245412581833200,
-    "word_count": 6947,
+    "size": 63673,
+    "mtime_ns": 1798536221243799100,
+    "word_count": 6960,
     "hashes": {
-      "public/locales/en/tools.json": "319a1781ac223cbc2abee96a05190e72e339867585262da8b5a07353506ef07a"
+      "public/locales/en/tools.json": "dbf6f7ad2a772d8b2a9ee7476926f412aba7ef3472b36110db3c2d3266ad6046"
     }
   },
   "public/pdfjs-annotation-viewer/pdfjs-annotation-extension-testdata.json": {
@@ -2454,7 +2454,7 @@
   },
   "public/pdfjs-viewer/viewer.html": {
     "size": 53363,
-    "mtime_ns": 1798526079269898500,
+    "mtime_ns": 1798528474996821900,
     "word_count": 2246
   },
   "public/pdfjs-viewer/wasm/openjpeg_nowasm_fallback.js": {
@@ -2736,15 +2736,10 @@
     "mtime_ns": 1782151870088641600,
     "word_count": 250
   },
-  "src/js/config/timestamp-tsa.ts": {
-    "size": 1206,
-    "mtime_ns": 1788491497927905100,
-    "word_count": 141
-  },
   "src/js/config/tools.ts": {
-    "size": 29925,
-    "mtime_ns": 1797096650580056400,
-    "word_count": 2864
+    "size": 29935,
+    "mtime_ns": 1798536221244799300,
+    "word_count": 2865
   },
   "src/js/config/wasm-cdn-config.ts": {
     "size": 1424,
@@ -2897,9 +2892,9 @@
     "word_count": 1888
   },
   "src/js/logic/digital-sign-pdf.ts": {
-    "size": 12666,
-    "mtime_ns": 1788491497947677600,
-    "word_count": 1332
+    "size": 11094,
+    "mtime_ns": 1798536221245798300,
+    "word_count": 1148
   },
   "src/js/logic/divide-pages-page.ts": {
     "size": 8294,
@@ -3293,7 +3288,7 @@
   },
   "src/js/logic/sign-pdf-page.ts": {
     "size": 15378,
-    "mtime_ns": 1798526079288334300,
+    "mtime_ns": 1798528474997903300,
     "word_count": 1387
   },
   "src/js/logic/split-pdf-page.ts": {
@@ -3322,9 +3317,9 @@
     "word_count": 662
   },
   "src/js/logic/timestamp-pdf-page.ts": {
-    "size": 7094,
-    "mtime_ns": 1782151870146925200,
-    "word_count": 607
+    "size": 6305,
+    "mtime_ns": 1798536221246799300,
+    "word_count": 525
   },
   "src/js/logic/txt-to-pdf-page.ts": {
     "size": 9106,
@@ -3337,9 +3332,9 @@
     "word_count": 1480
   },
   "src/js/logic/validate-signature-pdf.ts": {
-    "size": 37900,
-    "mtime_ns": 1796244963192029000,
-    "word_count": 3962
+    "size": 40821,
+    "mtime_ns": 1798536221247798900,
+    "word_count": 4146
   },
   "src/js/logic/view-metadata-page.ts": {
     "size": 13369,
@@ -4262,9 +4257,9 @@
     "word_count": 376
   },
   "src/js/workflow/nodes/registry.ts": {
-    "size": 23288,
-    "mtime_ns": 1796243847520379800,
-    "word_count": 2425
+    "size": 23329,
+    "mtime_ns": 1798536221248799000,
+    "word_count": 2432
   },
   "src/js/workflow/nodes/remove-annotations-node.ts": {
     "size": 1609,
@@ -4322,9 +4317,9 @@
     "word_count": 331
   },
   "src/js/workflow/nodes/timestamp-node.ts": {
-    "size": 2484,
-    "mtime_ns": 1788491497992384200,
-    "word_count": 238
+    "size": 1682,
+    "mtime_ns": 1798536221249799000,
+    "word_count": 174
   },
   "src/js/workflow/nodes/watermark-node.ts": {
     "size": 6686,
@@ -4727,9 +4722,9 @@
     "word_count": 1303
   },
   "src/pages/pdf-workflow.html": {
-    "size": 25223,
-    "mtime_ns": 1797087331995252700,
-    "word_count": 2119
+    "size": 25356,
+    "mtime_ns": 1798536221249799000,
+    "word_count": 2139
   },
   "src/pages/png-to-pdf.html": {
     "size": 17200,
@@ -4837,9 +4832,9 @@
     "word_count": 1339
   },
   "src/pages/timestamp-pdf.html": {
-    "size": 18104,
-    "mtime_ns": 1797087332123898000,
-    "word_count": 1431
+    "size": 18291,
+    "mtime_ns": 1798536221251307300,
+    "word_count": 1518
   },
   "src/pages/txt-to-pdf.html": {
     "size": 23079,
@@ -4935,11 +4930,6 @@
     "size": 7565,
     "mtime_ns": 1782151870288828000,
     "word_count": 629
-  },
-  "src/tests/digital-sign-pdf.test.ts": {
-    "size": 5229,
-    "mtime_ns": 1788491498008447700,
-    "word_count": 434
   },
   "src/tests/email-to-pdf.test.ts": {
     "size": 10483,
@@ -5085,19 +5075,14 @@
     "word_count": 913
   },
   "src/tests/timestamp-node.test.ts": {
-    "size": 6521,
-    "mtime_ns": 1788491498016366200,
-    "word_count": 657
+    "size": 4774,
+    "mtime_ns": 1798536221254318200,
+    "word_count": 514
   },
   "src/tests/timestamp-pdf-page.test.ts": {
-    "size": 6348,
-    "mtime_ns": 1782151870301077600,
-    "word_count": 531
-  },
-  "src/tests/timestamp-tsa.test.ts": {
-    "size": 1664,
-    "mtime_ns": 1782151870301077600,
-    "word_count": 145
+    "size": 4125,
+    "mtime_ns": 1798536221255314700,
+    "word_count": 383
   },
   "src/tests/tools.test.ts": {
     "size": 2407,
@@ -5176,11 +5161,11 @@
     "word_count": 116
   },
   "wrangler.json": {
-    "size": 119,
-    "mtime_ns": 1782151870328936000,
-    "word_count": 11,
+    "size": 523,
+    "mtime_ns": 1798536221258824800,
+    "word_count": 49,
     "hashes": {
-      "wrangler.json": "f8565f66d09eab090516dc2afe663f4468119a1135348ad67b8109b6d36dec03"
+      "wrangler.json": "a57cf60300bf25bc5cb326bcc8e90a623ab10f564fd46df0553c49badb0cd022"
     }
   },
   ".claude/settings.json": {
@@ -5200,11 +5185,11 @@
     }
   },
   "FORK-LOG.md": {
-    "size": 54689,
-    "mtime_ns": 1798526079253607700,
-    "word_count": 6069,
+    "size": 58541,
+    "mtime_ns": 1798536221241801000,
+    "word_count": 6675,
     "hashes": {
-      "fork-log.md": "a09c1b88a5e53b2abb9cd47884a905addd90907fbf5dbc4fd2c7e5e8315fbae2"
+      "fork-log.md": "c9f8bee03c14eeba61bd46e8b80fd3e3010a825fc702a8db8ec0afc910629258"
     }
   },
   "docs/public/images/pkc-icon-192.png": {
@@ -5768,9 +5753,9 @@
     "word_count": 948
   },
   "src/tests/validate-signature-timestamp.test.ts": {
-    "size": 6474,
-    "mtime_ns": 1796243847539574300,
-    "word_count": 550
+    "size": 6698,
+    "mtime_ns": 1798536221256313700,
+    "word_count": 608
   },
   "src/tests/validate-signature-trust.test.ts": {
     "size": 4469,
@@ -5809,7 +5794,7 @@
   },
   "src/js/utils/account-signatures.ts": {
     "size": 14596,
-    "mtime_ns": 1798526079289335200,
+    "mtime_ns": 1798528474998907200,
     "word_count": 1835
   },
   "src/js/utils/editor-annotation-panel.ts": {
@@ -5869,7 +5854,7 @@
   },
   "src/js/utils/signature-drawing.ts": {
     "size": 7358,
-    "mtime_ns": 1798526079295859700,
+    "mtime_ns": 1798528474999904000,
     "word_count": 789
   },
   "src/pages/my-signatures.html": {
@@ -5892,7 +5877,7 @@
   },
   "public/pdfjs-viewer/viewer-pkc.mjs": {
     "size": 598483,
-    "mtime_ns": 1798526327628794700,
+    "mtime_ns": 1798528474995848300,
     "word_count": 48956
   },
   "scripts/pkc/list-inline-script-hashes.mjs": {
@@ -5951,8 +5936,8 @@
     "word_count": 815
   },
   "src/tests/handoff.test.ts": {
-    "size": 2926,
-    "mtime_ns": 1798526451919422600,
+    "size": 3017,
+    "mtime_ns": 1798528474999904000,
     "word_count": 378
   },
   "src/tests/image-exif.test.ts": {
@@ -5982,7 +5967,42 @@
   },
   "src/tests/save-signature-box.test.ts": {
     "size": 7630,
-    "mtime_ns": 1798526317041381700,
+    "mtime_ns": 1798528475001410400,
     "word_count": 764
+  },
+  "src/js/logic/timestamp-pdf.ts": {
+    "size": 4048,
+    "mtime_ns": 1798536221246799300,
+    "word_count": 520
+  },
+  "src/tests/fixtures/timestamp-ecdsa.pdf": {
+    "size": 35452,
+    "mtime_ns": 1798536221252318100,
+    "word_count": 0
+  },
+  "src/tests/helpers/timestamp-token.ts": {
+    "size": 2791,
+    "mtime_ns": 1798536221253318700,
+    "word_count": 245
+  },
+  "src/tests/timestamp-pdf.test.ts": {
+    "size": 8278,
+    "mtime_ns": 1798536221255314700,
+    "word_count": 854
+  },
+  "src/tests/timestamp-relay.test.ts": {
+    "size": 10223,
+    "mtime_ns": 1798536221256313700,
+    "word_count": 1033
+  },
+  "worker/index.js": {
+    "size": 529,
+    "mtime_ns": 1798536221257819200,
+    "word_count": 68
+  },
+  "worker/timestamp-relay.js": {
+    "size": 7164,
+    "mtime_ns": 1798536221257819200,
+    "word_count": 917
   }
 }
