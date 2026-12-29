@@ -353,19 +353,12 @@
   ) {
   color: #82181a;
 }
-[data-theme='light']
-  :is(.hover\:text-red-300, .hover\:text-red-400):not(:disabled):hover {
-  color: #c10007;
-}
 [data-theme='light'] .text-indigo-200 {
   color: #1e1a4d;
 }
 /* indigo-300 is the pale orange accent here. Not the home page's big heading pill,
    which is large enough to read and part of its look. */
 [data-theme='light'] .text-indigo-300:not(.text-2xl, .faq-d *) {
-  color: #a84400;
-}
-[data-theme='light'] .hover\:text-indigo-300:hover {
   color: #a84400;
 }
 [data-theme='light'] :is(.text-purple-400, .text-violet-300) {
@@ -390,28 +383,19 @@
 }
 
 /* `white` is dark brown in light mode, which a strong fill can't always carry:
-   Delete buttons, and the other colours once the mouse darkens them. */
+   Delete buttons here, and the other colours under the mouse, below. */
 [data-theme='light'] :is(.bg-red-600, .bg-blue-600).text-white {
   color: #ffffff;
 }
-[data-theme='light']
-  :is(
-    .hover\:bg-red-600,
-    .hover\:bg-red-700,
-    .hover\:bg-green-700,
-    .hover\:bg-orange-700,
-    .hover\:bg-yellow-700
-  ).text-white:hover {
+
+/* "Configure", in the dialog that asks for an engine's address: a blue gradient */
+[data-theme='light'] .from-blue-600.to-blue-500.text-white {
+  background: #155dfc;
   color: #ffffff;
 }
 
-/* Two that failed in both modes. Grey 500 is the muted TEXT colour here, so the
-   buttons that turn to it under the mouse lost their label. And the chosen option
-   in Fix Page Size and Posterize is orange, under white and grey text; its hover
-   grey must not come back over it. */
-.hover\:bg-gray-500:hover {
-  background-color: color-mix(in srgb, var(--text-muted) 20%, var(--outline));
-}
+/* The chosen option in Fix Page Size and Posterize is orange, and both modes had
+   muted text on it; its hover grey must not come back over it. */
 .has-\[\:checked\]\:bg-indigo-600:has(:checked) {
   background-color: var(--primary);
 }
@@ -420,12 +404,45 @@
   color: #1c0f06;
 }
 
+/* Under the mouse only. Tailwind keeps its hover utilities to devices that have one,
+   and so must these: on a phone :hover sticks after a tap, and the text would
+   change without the fill it is for. */
+@media (hover: hover) {
+  [data-theme='light']
+    :is(.hover\:text-red-300, .hover\:text-red-400):not(:disabled):hover {
+    color: #c10007;
+  }
+  [data-theme='light'] .hover\:text-indigo-300:hover {
+    color: #a84400;
+  }
+  [data-theme='light']
+    :is(
+      .hover\:bg-red-600,
+      .hover\:bg-red-700,
+      .hover\:bg-green-700,
+      .hover\:bg-orange-700,
+      .hover\:bg-yellow-700
+    ).text-white:hover {
+    color: #ffffff;
+  }
+  [data-theme='light'] .hover\:bg-red-500.text-white:hover {
+    background-color: #c10007;
+  }
+  /* Both modes: grey 500 is the muted TEXT colour here, so a button that turns to it
+     lost its label. */
+  .hover\:bg-gray-500:hover {
+    background-color: color-mix(in srgb, var(--text-muted) 20%, var(--outline));
+  }
+}
+
 /* Dialogs over a black backdrop. In light glass mode their see-through white panel
    came out grey, with every text on it harder to read: solid there, in the plain
    light theme's colours. On the panel, since these are worked out on :root. */
 :root[data-glass='on'][data-theme='light']
-  .fixed.inset-0[class*='bg-black']:not(.pkc-on-dark)
-  > * {
+  :is(
+    .fixed.inset-0[class*='bg-black']:not(.pkc-on-dark) > *,
+    .modal-overlay > .modal-content
+  ) {
   --color-gray-900: #fff8f2;
   --color-gray-800: #fff1e1;
   --color-gray-700: #ffe6cc;

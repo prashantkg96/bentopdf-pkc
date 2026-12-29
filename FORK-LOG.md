@@ -721,15 +721,15 @@ Badges on a solid dark fill keep their pale text, and so do surfaces that stay d
 - Compare PDFs' list of changes is a dark panel at 60%, which over cream is mid grey under pale text. In light mode it
   is now solid. The FAQ list on PDF Multi Tool and PDF Workflow had the same fault and the same fix.
 
-**After the laptop's look** (all 136 pages in light mode, none worse than live, 173 texts fixed), four more:
+**After the laptop's look** (all 136 pages in light mode, none worse than live, 173 texts fixed), these too:
 
 - Dialogs over a black backdrop came out grey in light glass mode, because their panel is see-through white. They are
   solid there now, in the plain light theme's colours.
 - Buttons in a strong colour (Bookmark's Delete All and others) keep white text in light mode where dark brown was hard to
   read, at rest or under the mouse. The red bin turns a brighter red under the mouse, not near black.
 - In both modes: buttons that turn grey under the mouse (Test in Advanced Features Settings and others) lost their label,
-  since that grey is the muted text colour here; and the chosen option in Fix Page Size and Posterize had pale text on
-  orange, dark now.
+  since that grey is the muted text colour here; and the chosen option in Fix Page Size and Posterize had muted text on
+  orange, near black now.
 
 `src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both; the second runs the theme's
 rules against every class list in the app.

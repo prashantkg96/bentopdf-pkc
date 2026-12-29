@@ -40,7 +40,14 @@ function contrast(a: Rgb, b: Rgb): number {
 }
 
 // Top level only: a rule inside a layer loses to Tailwind's utilities.
-const lightRules = postcss.parse(theme).nodes.flatMap((node) => {
+// Hover rules sit in the media query Tailwind uses for its own, and only there.
+const topLevel = postcss.parse(theme).nodes;
+const hoverRules = topLevel.flatMap((node) =>
+  node.type === 'atrule' && node.params === '(hover: hover)'
+    ? (node.nodes ?? [])
+    : []
+);
+const lightRules = [...topLevel, ...hoverRules].flatMap((node) => {
   if (node.type !== 'rule' || !node.selector.includes("[data-theme='light']"))
     return [];
   return node.nodes.flatMap((d) =>
@@ -153,15 +160,30 @@ describe('state colours in light mode', () => {
         const colour =
           rules.filter(({ selector }) => target.matches(selector)).at(-1)
             ?.colour ?? strongText;
-        // A round button holds an icon, which needs 3:1, not 4.5:1
-        const needed = classes.includes('rounded-full') ? 3 : 4.5;
+        // Round delete buttons: the theme darkens red 500 for them, checked below
+        if (hovered && fill === 'red-500') continue;
         expect(
           contrast(rgb(colour), rgb(STRONG[fill])),
           `${hovered ? 'hovered: ' : ''}${list}`
-        ).toBeGreaterThan(needed);
+        ).toBeGreaterThan(4.5);
       }
     }
     expect(checked).toBeGreaterThan(15);
+    expect(contrast(rgb('#ffffff'), rgb('#c10007'))).toBeGreaterThan(4.5);
+    expect(theme).toMatch(
+      /\.hover\\:bg-red-500\.text-white:hover \{\s*background-color: #c10007;/
+    );
+  });
+
+  it('changes nothing on :hover outside a device that has one', () => {
+    const stray = topLevel.filter(
+      (node) =>
+        node.type === 'rule' &&
+        node.selector.includes('hover\\:') &&
+        node.selector.includes(':hover')
+    );
+    expect(stray).toEqual([]);
+    expect(hoverRules.length).toBeGreaterThan(4);
   });
 
   it('leaves text alone where the surface stays dark, or the button is off', () => {
