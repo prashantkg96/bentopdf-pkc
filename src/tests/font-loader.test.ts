@@ -9,9 +9,12 @@ import {
 } from '../js/utils/font-loader';
 
 describe('font-loader', () => {
-  it('uses the default public font URL when no offline font base URL is configured', () => {
+  it('uses the app’s own copy when no font base URL is configured', () => {
+    expect(
+      resolveFontUrl('Noto Sans', { BASE_URL: '/toolkits/pdf-tools/' })
+    ).toBe('/toolkits/pdf-tools/fonts/noto/NotoSans-Regular.ttf');
     expect(resolveFontUrl('Noto Sans', {})).toBe(
-      'https://rawcdn.githack.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans/NotoSans-Regular.ttf'
+      '/fonts/noto/NotoSans-Regular.ttf'
     );
   });
 

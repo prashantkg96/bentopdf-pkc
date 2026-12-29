@@ -1,6 +1,5 @@
 import {
   getFontAssetFileName,
-  getFontUrlForFamily,
   languageToFontFamily,
 } from '../config/font-mappings.js';
 import { needsFontEmbedding } from './freetext-script.js';
@@ -11,7 +10,9 @@ const DB_NAME = 'bentopdf-fonts';
 const DB_VERSION = 1;
 const STORE_NAME = 'fonts';
 
-type OcrFontEnv = Partial<Pick<ImportMetaEnv, 'VITE_OCR_FONT_BASE_URL'>>;
+type OcrFontEnv = Partial<
+  Pick<ImportMetaEnv, 'VITE_OCR_FONT_BASE_URL' | 'BASE_URL'>
+>;
 
 function getDefaultFontEnv(): OcrFontEnv {
   return import.meta.env;
@@ -37,7 +38,8 @@ export function resolveFontUrl(
     return `${fontBaseUrl}/${getFontAssetFileName(fontFamily)}`;
   }
 
-  return getFontUrlForFamily(fontFamily);
+  // PKC: the site's own copy (public/fonts/noto), never upstream's outside host.
+  return `${env.BASE_URL ?? '/'}fonts/noto/${getFontAssetFileName(fontFamily)}`;
 }
 
 async function openFontDB(): Promise<IDBDatabase> {

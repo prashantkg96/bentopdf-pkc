@@ -56,3 +56,8 @@ docs/.vitepress/cache/
 
 # Local Cloudflare Worker state from `wrangler dev`
 .wrangler/
+
+# Noto fonts, fetched and checked by scripts/fetch-script-fonts.mjs at build time
+public/fonts/noto/*.ttf
+public/fonts/noto/*.otf
+public/fonts/noto/*.part

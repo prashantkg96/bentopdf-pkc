@@ -724,5 +724,22 @@ Badges on a solid dark fill keep their pale text, and so do surfaces that stay d
 `src/tests/no-google-fonts.test.ts` and `src/tests/state-colour-contrast.test.ts` keep both; the second runs the theme's
 rules against every class list in the app.
 
-**Left alone.** OCR, Edit PDF Text and text boxes in other scripts fetch Noto fonts from `rawcdn.githack.com` (not
-Google) the first time they are needed.
+## 2026-12-29: the fonts for other scripts come from this site
+
+Draft, at Prashant's word ("Serve fonts from my site"). Not merged or deployed yet.
+
+OCR on every run, Edit PDF Text each time it opened, and text boxes with letters outside Western European fetched a Noto
+font from `rawcdn.githack.com` the first time that browser needed it, so an outside host that neither privacy page named
+saw the visitor's address. The site now serves the same 27 files itself, from `fonts/noto/`.
+
+- **Where they come from.** The build takes them once from the same two pinned commits of Google's `noto-fonts` and
+  `noto-cjk` on GitHub (`scripts/fetch-script-fonts.mjs`), and stops unless each matches its SHA-256 in
+  `scripts/script-fonts.sha256.json`. They are 67 MB, so they are not in git; a first build on a machine downloads them.
+  The largest is 16 MB, under Cloudflare's 25 MB limit for a file.
+- **Licence.** SIL Open Font License 1.1. The files are unchanged, and both licence texts ship beside them.
+- **For visitors** nothing else changes: a font is fetched only when its script is needed, one at a time, and is then kept
+  in the browser as before. Offline mode now includes all but the four Chinese, Japanese and Korean fonts (4 MB more);
+  those are 16 MB each and still need one use online first.
+- **The security header** no longer allows any outside host for fonts.
+
+`VITE_OCR_FONT_BASE_URL` still points a self-hosted copy elsewhere. `src/tests/script-fonts.test.ts` keeps all this.

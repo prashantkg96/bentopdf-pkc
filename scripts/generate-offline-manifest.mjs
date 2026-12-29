@@ -15,6 +15,10 @@ const require = createRequire(import.meta.url);
 const DIST = 'dist';
 const BASE = (process.env.BASE_URL || '/').replace(/\/?$/, '/'); // trailing slash
 
+// .otf is left out on purpose: only the four CJK fonts in fonts/noto use it, at
+// 16 MB each. They are kept on the device after their first use instead
+// (src/js/utils/font-loader.ts). The other scripts' fonts, 4 MB in all, are in.
+//
 // Includes .html — PKC PDF Tools tools are separate pages (merge-pdf.html, …), so
 // they must be cached for offline navigation to work, not just their assets.
 const CACHEABLE =

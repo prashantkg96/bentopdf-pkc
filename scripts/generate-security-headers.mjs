@@ -93,7 +93,6 @@ const DEFAULT_TESSERACT_CORE_URL = `https://cdn.jsdelivr.net/npm/tesseract.js-co
 // which would put a live connect-src permission for someone else's
 // infrastructure into our CSP. This deploy does not set VITE_CORS_PROXY_URL,
 // so the directive omits it; set that env var to allow your own proxy.
-const DEFAULT_OCR_FONT_CDN_ORIGIN = 'https://rawcdn.githack.com';
 // PKC: the PDF Editor's PDFium engine fetches a fallback font for every page
 // that uses a font the PDF does not embed. If its origin is missing from
 // connect-src those pages render blank (see src/js/config/editor-fonts.ts).
@@ -133,8 +132,8 @@ export function buildSecurityHeaders(env = process.env) {
 
   const corsProxyOrigin = originOf(env.VITE_CORS_PROXY_URL);
 
-  const ocrFontOrigin =
-    originOf(env.VITE_OCR_FONT_BASE_URL) || DEFAULT_OCR_FONT_CDN_ORIGIN;
+  // PKC: unset, the fonts are the app's own (public/fonts/noto), so 'self'.
+  const ocrFontOrigin = originOf(env.VITE_OCR_FONT_BASE_URL);
 
   const editorFontOrigin = originOf(
     urlOrDefault(env.VITE_EMBEDPDF_FONTS_URL, DEFAULT_EDITOR_FONTS_URL)
