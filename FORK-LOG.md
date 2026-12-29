@@ -85,7 +85,7 @@ deployed; Prashant redeploys prod himself.
 
 ## 2026-12-29 — Timestamp PDF works, through a relay to FreeTSA (PKC only)
 
-**Not merged or deployed yet.** Branch `claude/project-thread-uytk1g`.
+**Live since 2026-12-29** (version `146f30b8`, before it `654b5f32`), merged in pull request 4.
 
 Timestamp PDF never worked in a browser: none of its five services sends CORS headers (upstream
 issue 874), three of them are plain http, and the security policy allowed none. Tested live on

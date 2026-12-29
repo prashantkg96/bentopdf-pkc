@@ -1220,9 +1220,9 @@
     "word_count": 1221
   },
   "privacy.html": {
-    "size": 16369,
-    "mtime_ns": 1798536221242798500,
-    "word_count": 2002
+    "size": 16505,
+    "mtime_ns": 1798539998874173100,
+    "word_count": 2021
   },
   "public/CHANGELOG.md": {
     "size": 3174,
@@ -1299,11 +1299,11 @@
     }
   },
   "public/locales/en/tools.json": {
-    "size": 63673,
-    "mtime_ns": 1798536221243799100,
-    "word_count": 6960,
+    "size": 63668,
+    "mtime_ns": 1798539998881049400,
+    "word_count": 6959,
     "hashes": {
-      "public/locales/en/tools.json": "dbf6f7ad2a772d8b2a9ee7476926f412aba7ef3472b36110db3c2d3266ad6046"
+      "public/locales/en/tools.json": "d8b7ecee929aa51064dae89b30f3b3a21bdc639eba7fd911f656da67def59d77"
     }
   },
   "public/pdfjs-annotation-viewer/pdfjs-annotation-extension-testdata.json": {
@@ -2738,7 +2738,7 @@
   },
   "src/js/config/tools.ts": {
     "size": 29935,
-    "mtime_ns": 1798536221244799300,
+    "mtime_ns": 1798539998882057500,
     "word_count": 2865
   },
   "src/js/config/wasm-cdn-config.ts": {
@@ -2893,7 +2893,7 @@
   },
   "src/js/logic/digital-sign-pdf.ts": {
     "size": 11094,
-    "mtime_ns": 1798536221245798300,
+    "mtime_ns": 1798539998884108000,
     "word_count": 1148
   },
   "src/js/logic/divide-pages-page.ts": {
@@ -2988,7 +2988,7 @@
   },
   "src/js/logic/form-creator.ts": {
     "size": 115490,
-    "mtime_ns": 1792777391519446700,
+    "mtime_ns": 1798539998905408500,
     "word_count": 10005
   },
   "src/js/logic/form-filler-page.ts": {
@@ -3318,7 +3318,7 @@
   },
   "src/js/logic/timestamp-pdf-page.ts": {
     "size": 6305,
-    "mtime_ns": 1798536221246799300,
+    "mtime_ns": 1798539998907847000,
     "word_count": 525
   },
   "src/js/logic/txt-to-pdf-page.ts": {
@@ -3332,9 +3332,9 @@
     "word_count": 1480
   },
   "src/js/logic/validate-signature-pdf.ts": {
-    "size": 40821,
-    "mtime_ns": 1798536221247798900,
-    "word_count": 4146
+    "size": 41307,
+    "mtime_ns": 1798539998909586300,
+    "word_count": 4219
   },
   "src/js/logic/view-metadata-page.ts": {
     "size": 13369,
@@ -4257,9 +4257,9 @@
     "word_count": 376
   },
   "src/js/workflow/nodes/registry.ts": {
-    "size": 23329,
-    "mtime_ns": 1798536221248799000,
-    "word_count": 2432
+    "size": 23339,
+    "mtime_ns": 1798539998909586300,
+    "word_count": 2434
   },
   "src/js/workflow/nodes/remove-annotations-node.ts": {
     "size": 1609,
@@ -4317,9 +4317,9 @@
     "word_count": 331
   },
   "src/js/workflow/nodes/timestamp-node.ts": {
-    "size": 1682,
-    "mtime_ns": 1798536221249799000,
-    "word_count": 174
+    "size": 1692,
+    "mtime_ns": 1798539998909586300,
+    "word_count": 176
   },
   "src/js/workflow/nodes/watermark-node.ts": {
     "size": 6686,
@@ -4723,7 +4723,7 @@
   },
   "src/pages/pdf-workflow.html": {
     "size": 25356,
-    "mtime_ns": 1798536221249799000,
+    "mtime_ns": 1798539998911591800,
     "word_count": 2139
   },
   "src/pages/png-to-pdf.html": {
@@ -4832,9 +4832,9 @@
     "word_count": 1339
   },
   "src/pages/timestamp-pdf.html": {
-    "size": 18291,
-    "mtime_ns": 1798536221251307300,
-    "word_count": 1518
+    "size": 18505,
+    "mtime_ns": 1798539998911591800,
+    "word_count": 1542
   },
   "src/pages/txt-to-pdf.html": {
     "size": 23079,
@@ -5076,12 +5076,12 @@
   },
   "src/tests/timestamp-node.test.ts": {
     "size": 4774,
-    "mtime_ns": 1798536221254318200,
+    "mtime_ns": 1798539998915602500,
     "word_count": 514
   },
   "src/tests/timestamp-pdf-page.test.ts": {
     "size": 4125,
-    "mtime_ns": 1798536221255314700,
+    "mtime_ns": 1798539998915602500,
     "word_count": 383
   },
   "src/tests/tools.test.ts": {
@@ -5162,7 +5162,7 @@
   },
   "wrangler.json": {
     "size": 523,
-    "mtime_ns": 1798536221258824800,
+    "mtime_ns": 1798539998920616900,
     "word_count": 49,
     "hashes": {
       "wrangler.json": "a57cf60300bf25bc5cb326bcc8e90a623ab10f564fd46df0553c49badb0cd022"
@@ -5185,11 +5185,11 @@
     }
   },
   "FORK-LOG.md": {
-    "size": 58541,
-    "mtime_ns": 1798536221241801000,
-    "word_count": 6675,
+    "size": 59051,
+    "mtime_ns": 1798540660456824900,
+    "word_count": 6763,
     "hashes": {
-      "fork-log.md": "c9f8bee03c14eeba61bd46e8b80fd3e3010a825fc702a8db8ec0afc910629258"
+      "fork-log.md": "e8ecaeac42961facc547865d149220615f1bbb50932819c914540bac9ed9caae"
     }
   },
   "docs/public/images/pkc-icon-192.png": {
@@ -5748,13 +5748,13 @@
     "word_count": 264
   },
   "src/tests/validate-signature-extraction.test.ts": {
-    "size": 10904,
-    "mtime_ns": 1796243847538574400,
-    "word_count": 948
+    "size": 12534,
+    "mtime_ns": 1798539998916607400,
+    "word_count": 1070
   },
   "src/tests/validate-signature-timestamp.test.ts": {
     "size": 6698,
-    "mtime_ns": 1798536221256313700,
+    "mtime_ns": 1798539998918612200,
     "word_count": 608
   },
   "src/tests/validate-signature-trust.test.ts": {
@@ -5972,37 +5972,42 @@
   },
   "src/js/logic/timestamp-pdf.ts": {
     "size": 4048,
-    "mtime_ns": 1798536221246799300,
+    "mtime_ns": 1798539998907847000,
     "word_count": 520
   },
   "src/tests/fixtures/timestamp-ecdsa.pdf": {
     "size": 35452,
-    "mtime_ns": 1798536221252318100,
+    "mtime_ns": 1798539998913597100,
     "word_count": 0
   },
   "src/tests/helpers/timestamp-token.ts": {
     "size": 2791,
-    "mtime_ns": 1798536221253318700,
+    "mtime_ns": 1798539998913597100,
     "word_count": 245
   },
   "src/tests/timestamp-pdf.test.ts": {
     "size": 8278,
-    "mtime_ns": 1798536221255314700,
+    "mtime_ns": 1798539998916607400,
     "word_count": 854
   },
   "src/tests/timestamp-relay.test.ts": {
     "size": 10223,
-    "mtime_ns": 1798536221256313700,
+    "mtime_ns": 1798539998916607400,
     "word_count": 1033
   },
   "worker/index.js": {
     "size": 529,
-    "mtime_ns": 1798536221257819200,
+    "mtime_ns": 1798539998918612200,
     "word_count": 68
   },
   "worker/timestamp-relay.js": {
     "size": 7164,
-    "mtime_ns": 1798536221257819200,
+    "mtime_ns": 1798539998918612200,
     "word_count": 917
+  },
+  "src/tests/blue-note-contrast.test.ts": {
+    "size": 3008,
+    "mtime_ns": 1798539998911591800,
+    "word_count": 353
   }
 }
