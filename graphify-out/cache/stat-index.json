@@ -231,9 +231,9 @@
     "word_count": 742
   },
   "docs/self-hosting/docker.md": {
-    "size": 25366,
-    "mtime_ns": 1788504235107214200,
-    "word_count": 2483
+    "size": 25967,
+    "mtime_ns": 1798550940204800300,
+    "word_count": 2486
   },
   "docs/self-hosting/hostinger.md": {
     "size": 8633,
@@ -1192,11 +1192,11 @@
     }
   },
   "package.json": {
-    "size": 7777,
-    "mtime_ns": 1796245841031273600,
-    "word_count": 497,
+    "size": 8074,
+    "mtime_ns": 1798550940204800300,
+    "word_count": 512,
     "hashes": {
-      "package.json": "26acda47bcdf0bdf0ea53a1a8e751dc392aa4a3d4992c8d77a68031fc8095192"
+      "package.json": "1e241230adeef25f4a60095171e01380f89e5c4a7c0a31dd96077d2a24600762"
     }
   },
   "pdf-converter.html": {
@@ -1221,7 +1221,7 @@
   },
   "privacy.html": {
     "size": 16505,
-    "mtime_ns": 1798539998874173100,
+    "mtime_ns": 1798545669333746200,
     "word_count": 2021
   },
   "public/CHANGELOG.md": {
@@ -1299,11 +1299,11 @@
     }
   },
   "public/locales/en/tools.json": {
-    "size": 63668,
-    "mtime_ns": 1798539998881049400,
-    "word_count": 6959,
+    "size": 63989,
+    "mtime_ns": 1798550940208914800,
+    "word_count": 7022,
     "hashes": {
-      "public/locales/en/tools.json": "d8b7ecee929aa51064dae89b30f3b3a21bdc639eba7fd911f656da67def59d77"
+      "public/locales/en/tools.json": "a70ab19430779e43a20d57b120d35afa6082a3401f6dbf1372c6568b0e377194"
     }
   },
   "public/pdfjs-annotation-viewer/pdfjs-annotation-extension-testdata.json": {
@@ -2468,9 +2468,9 @@
     "word_count": 73
   },
   "public/sw.js": {
-    "size": 16644,
-    "mtime_ns": 1796243847442239400,
-    "word_count": 1775
+    "size": 17175,
+    "mtime_ns": 1798550940208914800,
+    "word_count": 1846
   },
   "public/workers/add-attachments.worker.d.ts": {
     "size": 566,
@@ -2573,14 +2573,14 @@
     "word_count": 1697
   },
   "scripts/generate-offline-manifest.mjs": {
-    "size": 9733,
-    "mtime_ns": 1796237769866531200,
-    "word_count": 1171
+    "size": 10778,
+    "mtime_ns": 1798550940208914800,
+    "word_count": 1283
   },
   "scripts/generate-security-headers.mjs": {
-    "size": 10579,
-    "mtime_ns": 1797096650532202000,
-    "word_count": 969
+    "size": 10632,
+    "mtime_ns": 1798550940208914800,
+    "word_count": 999
   },
   "scripts/generate-sitemap.mjs": {
     "size": 4250,
@@ -2637,9 +2637,9 @@
     }
   },
   "simple-index.html": {
-    "size": 19456,
-    "mtime_ns": 1797950730449783400,
-    "word_count": 1546
+    "size": 19654,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 1588
   },
   "src/js/canvasEditor.ts": {
     "size": 10802,
@@ -2722,9 +2722,9 @@
     "word_count": 267
   },
   "src/js/config/font-mappings.ts": {
-    "size": 8580,
-    "mtime_ns": 1782151870087631100,
-    "word_count": 625
+    "size": 9076,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 669
   },
   "src/js/config/pdf-tools.ts": {
     "size": 1337,
@@ -2752,9 +2752,9 @@
     "word_count": 12
   },
   "src/js/handlers/fileHandler.ts": {
-    "size": 33400,
-    "mtime_ns": 1788491497938589100,
-    "word_count": 2726
+    "size": 33412,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 2727
   },
   "src/js/i18n/i18n.ts": {
     "size": 7381,
@@ -2988,7 +2988,7 @@
   },
   "src/js/logic/form-creator.ts": {
     "size": 115490,
-    "mtime_ns": 1798539998905408500,
+    "mtime_ns": 1798545669397586600,
     "word_count": 10005
   },
   "src/js/logic/form-filler-page.ts": {
@@ -3257,14 +3257,14 @@
     "word_count": 586
   },
   "src/js/logic/rotate-custom-page.ts": {
-    "size": 14118,
-    "mtime_ns": 1788491497967196300,
-    "word_count": 1177
+    "size": 14130,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 1178
   },
   "src/js/logic/rotate-pdf-page.ts": {
-    "size": 11401,
-    "mtime_ns": 1788491497968701600,
-    "word_count": 930
+    "size": 11413,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 931
   },
   "src/js/logic/sanitize-pdf-page.ts": {
     "size": 7288,
@@ -3333,7 +3333,7 @@
   },
   "src/js/logic/validate-signature-pdf.ts": {
     "size": 41307,
-    "mtime_ns": 1798539998909586300,
+    "mtime_ns": 1798545669431062600,
     "word_count": 4219
   },
   "src/js/logic/view-metadata-page.ts": {
@@ -3342,9 +3342,9 @@
     "word_count": 1217
   },
   "src/js/logic/wasm-settings-page.ts": {
-    "size": 8331,
-    "mtime_ns": 1782151870150436100,
-    "word_count": 612
+    "size": 9839,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 776
   },
   "src/js/logic/webp-to-pdf-page.ts": {
     "size": 7699,
@@ -3787,9 +3787,9 @@
     "word_count": 887
   },
   "src/js/utils/font-loader.ts": {
-    "size": 9924,
-    "mtime_ns": 1796244811311754800,
-    "word_count": 1122
+    "size": 10422,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 1138
   },
   "src/js/utils/full-width.ts": {
     "size": 1186,
@@ -3872,9 +3872,9 @@
     "word_count": 127
   },
   "src/js/utils/page-preview.ts": {
-    "size": 7647,
-    "mtime_ns": 1788491497983260900,
-    "word_count": 650
+    "size": 7659,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 651
   },
   "src/js/utils/password-prompt.ts": {
     "size": 28948,
@@ -3957,9 +3957,9 @@
     "word_count": 324
   },
   "src/js/utils/wasm-provider.ts": {
-    "size": 13634,
-    "mtime_ns": 1782151870199279200,
-    "word_count": 1226
+    "size": 15300,
+    "mtime_ns": 1798550940216289300,
+    "word_count": 1474
   },
   "src/js/utils/xml-to-pdf.ts": {
     "size": 8192,
@@ -4258,7 +4258,7 @@
   },
   "src/js/workflow/nodes/registry.ts": {
     "size": 23339,
-    "mtime_ns": 1798539998909586300,
+    "mtime_ns": 1798545669477144300,
     "word_count": 2434
   },
   "src/js/workflow/nodes/remove-annotations-node.ts": {
@@ -4318,7 +4318,7 @@
   },
   "src/js/workflow/nodes/timestamp-node.ts": {
     "size": 1692,
-    "mtime_ns": 1798539998909586300,
+    "mtime_ns": 1798545669492833100,
     "word_count": 176
   },
   "src/js/workflow/nodes/watermark-node.ts": {
@@ -4422,9 +4422,9 @@
     "word_count": 1423
   },
   "src/pages/compare-pdfs.html": {
-    "size": 43236,
-    "mtime_ns": 1797934759966282500,
-    "word_count": 2948
+    "size": 43727,
+    "mtime_ns": 1798550940225425800,
+    "word_count": 2996
   },
   "src/pages/compress-pdf.html": {
     "size": 24881,
@@ -4602,9 +4602,9 @@
     "word_count": 1483
   },
   "src/pages/ocr-pdf.html": {
-    "size": 28918,
-    "mtime_ns": 1797934759988071700,
-    "word_count": 1930
+    "size": 28930,
+    "mtime_ns": 1798550940225425800,
+    "word_count": 1931
   },
   "src/pages/organize-pdf.html": {
     "size": 17046,
@@ -4833,7 +4833,7 @@
   },
   "src/pages/timestamp-pdf.html": {
     "size": 18505,
-    "mtime_ns": 1798539998911591800,
+    "mtime_ns": 1798545669513025500,
     "word_count": 1542
   },
   "src/pages/txt-to-pdf.html": {
@@ -4852,9 +4852,9 @@
     "word_count": 1251
   },
   "src/pages/wasm-settings.html": {
-    "size": 15962,
-    "mtime_ns": 1797087332155880100,
-    "word_count": 1021
+    "size": 16009,
+    "mtime_ns": 1798550940227951700,
+    "word_count": 1026
   },
   "src/pages/webp-to-pdf.html": {
     "size": 17194,
@@ -4955,9 +4955,9 @@
     "word_count": 1718
   },
   "src/tests/font-loader.test.ts": {
-    "size": 2746,
-    "mtime_ns": 1796244811391285300,
-    "word_count": 235
+    "size": 2864,
+    "mtime_ns": 1798550940227951700,
+    "word_count": 241
   },
   "src/tests/form-creator-extraction.test.ts": {
     "size": 13600,
@@ -5185,11 +5185,11 @@
     }
   },
   "FORK-LOG.md": {
-    "size": 59051,
-    "mtime_ns": 1798540660456824900,
-    "word_count": 6763,
+    "size": 66719,
+    "mtime_ns": 1798552223281264400,
+    "word_count": 8035,
     "hashes": {
-      "fork-log.md": "e8ecaeac42961facc547865d149220615f1bbb50932819c914540bac9ed9caae"
+      "fork-log.md": "b15dd371f960614e44d830291b06b7127951567d0fcaf6046f2244a186604725"
     }
   },
   "docs/public/images/pkc-icon-192.png": {
@@ -5749,7 +5749,7 @@
   },
   "src/tests/validate-signature-extraction.test.ts": {
     "size": 12534,
-    "mtime_ns": 1798539998916607400,
+    "mtime_ns": 1798545669524898600,
     "word_count": 1070
   },
   "src/tests/validate-signature-timestamp.test.ts": {
@@ -6007,7 +6007,50 @@
   },
   "src/tests/blue-note-contrast.test.ts": {
     "size": 3008,
-    "mtime_ns": 1798539998911591800,
+    "mtime_ns": 1798545669513025500,
     "word_count": 353
+  },
+  "public/fonts/noto/OFL-Noto.txt": {
+    "size": 4471,
+    "mtime_ns": 1798550940206862600,
+    "word_count": 671
+  },
+  "public/fonts/noto/OFL-NotoSansCJK.txt": {
+    "size": 4482,
+    "mtime_ns": 1798550940207379900,
+    "word_count": 675
+  },
+  "scripts/fetch-script-fonts.mjs": {
+    "size": 3680,
+    "mtime_ns": 1798550940208914800,
+    "word_count": 460
+  },
+  "scripts/script-fonts.sha256.json": {
+    "size": 2740,
+    "mtime_ns": 1798550940208914800,
+    "word_count": 56,
+    "hashes": {
+      "scripts/script-fonts.sha256.json": "da988efb42722e213f61ed6614936d38aa3a827b82fa54204ddb146ec7476c14"
+    }
+  },
+  "src/tests/no-google-fonts.test.ts": {
+    "size": 2113,
+    "mtime_ns": 1798550940227951700,
+    "word_count": 226
+  },
+  "src/tests/script-fonts.test.ts": {
+    "size": 6622,
+    "mtime_ns": 1798550940227951700,
+    "word_count": 638
+  },
+  "src/tests/state-colour-contrast.test.ts": {
+    "size": 9931,
+    "mtime_ns": 1798550940231326800,
+    "word_count": 1042
+  },
+  "src/tests/wasm-settings.test.ts": {
+    "size": 8449,
+    "mtime_ns": 1798550940232336900,
+    "word_count": 715
   }
 }

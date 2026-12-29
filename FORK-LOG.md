@@ -699,7 +699,8 @@ search for. `src/tests/page-titles.test.ts` keeps it that way.
 
 ## 2026-12-29: no Google font, and pale colours readable in light mode
 
-Draft, at Prashant's word ("Fix both"). Not merged or deployed yet.
+At Prashant's word ("Fix both"). Deployed 2026-12-29: merge `687f78e4`, version
+`dd4970fc-3c6d-4832-bad1-cb92b0d2c96d` (before it `146f30b8`).
 
 **The font.** The home page (`simple-index.html`) loaded Manrope and Space Grotesk from Google, so every visitor's
 browser contacted Google, while the main site's privacy page says "Google Fonts is not used". It now links the main
@@ -736,7 +737,8 @@ rules against every class list in the app.
 
 ## 2026-12-29: the fonts for other scripts come from this site
 
-Draft, at Prashant's word ("Serve fonts from my site"). Not merged or deployed yet.
+At Prashant's word ("Serve fonts from my site"). Deployed 2026-12-29: merge `687f78e4`, version
+`dd4970fc-3c6d-4832-bad1-cb92b0d2c96d` (before it `146f30b8`).
 
 OCR on every run, Edit PDF Text each time it opened, and text boxes with letters outside Western European fetched a Noto
 font from `rawcdn.githack.com` the first time that browser needed it, so an outside host that neither privacy page named
@@ -758,7 +760,8 @@ saw the visitor's address. The site now serves the same 27 files itself, from `f
 
 ## 2026-12-29: Advanced Features Settings tells the truth
 
-Draft, at Prashant's word ("Fix those too"). Not merged or deployed yet.
+At Prashant's word ("Fix those too"). Deployed 2026-12-29: merge `687f78e4`, version
+`dd4970fc-3c6d-4832-bad1-cb92b0d2c96d` (before it `146f30b8`).
 
 - **An address of your own was "saved", then gone.** Upstream trusts a typed host until the page is left and drops it at the
   next load, on purpose: a stored address could have been planted, and code is loaded from it. Every tool is a page of its
@@ -781,3 +784,7 @@ Draft, at Prashant's word ("Fix those too"). Not merged or deployed yet.
 machine only: OCR in English, Hindi and Japanese, Edit PDF Text, a Hindi text box in Edit PDF, all of it again offline
 (OCR excepted), these settings, and the colours. Nothing went to GitHack or Google, and no text on the 136 pages reads
 worse than live. One test looked for Unix line endings and failed on Windows; mended.
+
+**On the live site after the deploy,** signed out: the same tools again, and a browser that held the old version moved to
+this one at its first visit. With offline mode on, that browser needs about half a minute on the home page to fetch the new
+fonts. With the connection cut, OCR reads English at once; Hindi OCR and Edit PDF Text need one use online first, as before.
