@@ -638,6 +638,7 @@
     "noFileTitle": "No File",
     "noFileMessage": "Please upload a PDF file first.",
     "languageUnavailableTitle": "OCR Language Not Available",
+    "languageDownloadTitle": "OCR Language Not Downloaded",
     "ocrErrorTitle": "OCR Error",
     "ocrErrorMessage": "An error occurred during the OCR process. The worker may have failed to load. Please try again.",
     "howItWorksTitle": "How it works:",

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { createWorker } = vi.hoisted(() => ({
   createWorker: vi.fn(),
@@ -16,6 +16,7 @@ import {
   getIncompleteTesseractOverrideKeys,
   hasCompleteTesseractOverrides,
   hasConfiguredTesseractOverrides,
+  OcrStartError,
   resolveTesseractAssetConfig,
 } from '../js/utils/tesseract-runtime';
 import {
@@ -88,6 +89,7 @@ describe('tesseract-runtime', () => {
       corePath: 'https://internal.example.com/ocr/core',
       langPath: 'https://internal.example.com/ocr/lang-data',
       gzip: true,
+      errorHandler: expect.any(Function),
     });
   });
 
@@ -124,5 +126,115 @@ describe('tesseract-runtime', () => {
     ).rejects.toThrow('This PKC PDF Tools build only bundles OCR data for');
 
     expect(createWorker).not.toHaveBeenCalled();
+  });
+
+  describe('when OCR cannot start', () => {
+    const terminate = vi.fn();
+    class FakeWorker {
+      terminate = terminate;
+    }
+
+    // As tesseract.js 7 does it: it makes its Worker, tells errorHandler about
+    // a failed language file, and leaves its own promise open for ever.
+    function failWith(reason: string) {
+      createWorker.mockImplementation((_language, _oem, options) => {
+        new Worker('worker.min.js');
+        setTimeout(() => options.errorHandler(reason), 0);
+        return new Promise(() => {});
+      });
+    }
+
+    beforeEach(() => {
+      terminate.mockReset();
+      vi.stubGlobal('Worker', FakeWorker);
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it.each([
+      ['Chrome', 'TypeError: Failed to fetch'],
+      ['Firefox', 'TypeError: NetworkError when attempting to fetch resource.'],
+      ['Safari', 'TypeError: Load failed'],
+      [
+        'a bad answer',
+        'Error: Network error while fetching https://x.example/hin.traineddata.gz. Response code: 404',
+      ],
+      [
+        'the core',
+        "NetworkError: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script failed to load.",
+      ],
+    ])('says so when a download fails (%s)', async (_who, reason) => {
+      failWith(reason);
+
+      const error = await createConfiguredTesseractWorker(
+        'eng+hin',
+        1,
+        undefined,
+        {}
+      ).catch((e) => e);
+
+      expect(error).toBeInstanceOf(OcrStartError);
+      expect(error.download).toBe(true);
+      expect(error.message).toContain('OCR files for English, Hindi could not');
+      expect(error.message).toContain('Connect to the internet');
+      expect(error.cause).toBe(reason);
+    });
+
+    it.each([
+      ['hin', 'The OCR files for Hindi could not be downloaded.'],
+      [
+        'eng+hin',
+        'Some of the OCR files for English, Hindi could not be downloaded.',
+      ],
+    ])('names the languages (%s)', (language, words) => {
+      expect(
+        new OcrStartError(language, 'TypeError: Failed to fetch').message
+      ).toContain(words);
+    });
+
+    it('does not blame the connection for any other failure', async () => {
+      failWith('initialization failed');
+
+      const error = await createConfiguredTesseractWorker(
+        'hin',
+        1,
+        undefined,
+        {}
+      ).catch((e) => e);
+
+      expect(error).toBeInstanceOf(OcrStartError);
+      expect(error.download).toBe(false);
+      expect(error.message).toBe(
+        'OCR could not start. Reload the page and try again.'
+      );
+    });
+
+    it('stops the worker that failed, and leaves Worker as it was', async () => {
+      failWith('TypeError: Failed to fetch');
+
+      const started = createConfiguredTesseractWorker('hin', 1, undefined, {});
+      expect(globalThis.Worker).toBe(FakeWorker);
+      await started.catch(() => {});
+
+      expect(terminate).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves a worker that started alone when a later job fails', async () => {
+      const started = { id: 'worker' };
+      createWorker.mockImplementation(async () => {
+        new Worker('worker.min.js');
+        return started;
+      });
+
+      await expect(
+        createConfiguredTesseractWorker('hin', 1, undefined, {})
+      ).resolves.toBe(started);
+      createWorker.mock.calls[0][2].errorHandler('recognize failed');
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      expect(terminate).not.toHaveBeenCalled();
+    });
   });
 });

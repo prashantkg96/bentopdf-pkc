@@ -1299,11 +1299,11 @@
     }
   },
   "public/locales/en/tools.json": {
-    "size": 63989,
-    "mtime_ns": 1798550940208914800,
-    "word_count": 7022,
+    "size": 64050,
+    "mtime_ns": 1798560023884642300,
+    "word_count": 7027,
     "hashes": {
-      "public/locales/en/tools.json": "a70ab19430779e43a20d57b120d35afa6082a3401f6dbf1372c6568b0e377194"
+      "public/locales/en/tools.json": "bd44f5216cc6a71edb8c3a1c23f9a2b53bec276db8c0d9f86c6790491f5f62ce"
     }
   },
   "public/pdfjs-annotation-viewer/pdfjs-annotation-extension-testdata.json": {
@@ -2842,9 +2842,9 @@
     "word_count": 966
   },
   "src/js/logic/compare-pdfs-page.ts": {
-    "size": 37621,
-    "mtime_ns": 1788491497944675300,
-    "word_count": 2912
+    "size": 38421,
+    "mtime_ns": 1798560066303722000,
+    "word_count": 2997
   },
   "src/js/logic/compare-render.ts": {
     "size": 13614,
@@ -3062,9 +3062,9 @@
     "word_count": 870
   },
   "src/js/logic/ocr-pdf-page.ts": {
-    "size": 15388,
-    "mtime_ns": 1782151870123046200,
-    "word_count": 1174
+    "size": 15687,
+    "mtime_ns": 1798560023882626800,
+    "word_count": 1197
   },
   "src/js/logic/organize-pdf-page.ts": {
     "size": 13954,
@@ -3942,9 +3942,9 @@
     "word_count": 347
   },
   "src/js/utils/tesseract-runtime.ts": {
-    "size": 3865,
-    "mtime_ns": 1782151870198233000,
-    "word_count": 309
+    "size": 6901,
+    "mtime_ns": 1798560647438136000,
+    "word_count": 733
   },
   "src/js/utils/tiff-utils.ts": {
     "size": 1286,
@@ -5065,9 +5065,9 @@
     "word_count": 246
   },
   "src/tests/tesseract-runtime.test.ts": {
-    "size": 4144,
-    "mtime_ns": 1782929905004784000,
-    "word_count": 279
+    "size": 7690,
+    "mtime_ns": 1798560647459154800,
+    "word_count": 616
   },
   "src/tests/tiff-to-pdf.test.ts": {
     "size": 8470,
@@ -5185,11 +5185,11 @@
     }
   },
   "FORK-LOG.md": {
-    "size": 66719,
-    "mtime_ns": 1798552223281264400,
-    "word_count": 8035,
+    "size": 67630,
+    "mtime_ns": 1798561079285278500,
+    "word_count": 8310,
     "hashes": {
-      "fork-log.md": "b15dd371f960614e44d830291b06b7127951567d0fcaf6046f2244a186604725"
+      "fork-log.md": "f994ee7da96f1826511592b12c98009bbec72d1bdd0985d335eff3f6bec4abb8"
     }
   },
   "docs/public/images/pkc-icon-192.png": {
@@ -6052,5 +6052,10 @@
     "size": 8449,
     "mtime_ns": 1798550940232336900,
     "word_count": 715
+  },
+  "src/tests/tesseract-start-failure.test.ts": {
+    "size": 1627,
+    "mtime_ns": 1798560066317236800,
+    "word_count": 177
   }
 }
