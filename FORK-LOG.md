@@ -101,13 +101,15 @@ is ticked. Now it starts unticked, every time, signed in or not.
 - `privacy.html`: section 2 names the one exception (a signature saved from a picture),
   3.1 says what is sent and its name, who can open it, that one saved in the form filler
   stays in the browser, and that the box used to start ticked; section 8 agrees.
-- **Release this before the main site's wording,** which is on PKC_In's `dev` and says the
-  box starts unticked: no push to prod there until this is live. Not deployed yet.
+- **Deployed 2026-12-29** at Prashant's word: pull request 2, merge `88f748dd`, version
+  `654b5f32-9b70-498d-873f-33c887a222ac` (before it: `17156df9-2ff6-44a8-bee6-212ba649a7ef`).
+  Seen live, signed out, at phone and laptop size: unticked, and nothing kept or sent.
+  The main site's wording can follow with any push to prod there.
 - Known, left: when the account refuses a ticked save (its limit of requests, a server
   error), the signature goes into the PDF but nothing says it was not kept. A fix belongs
   in `sign-pdf-page.ts` or `account-signatures.ts`, not the viewer's file.
 - Checked on a laptop, 2026-12-29: all 1,189 tests, and the box in Chromium, Firefox and
-  WebKit. Not in real Safari. This page's words changed after that check.
+  WebKit. Not in real Safari, nor with a real signed-in account.
 
 ---
 
