@@ -737,9 +737,11 @@ saw the visitor's address. The site now serves the same 27 files itself, from `f
   `scripts/script-fonts.sha256.json`. They are 67 MB, so they are not in git; a first build on a machine downloads them.
   The largest is 16 MB, under Cloudflare's 25 MB limit for a file.
 - **Licence.** SIL Open Font License 1.1. The files are unchanged, and both licence texts ship beside them.
-- **For visitors** nothing else changes: a font is fetched only when its script is needed, one at a time, and is then kept
-  in the browser as before. Offline mode now includes all but the four Chinese, Japanese and Korean fonts (4 MB more);
+- **For visitors** nothing else changes: a browser fetches only the fonts a file or a language needs (Edit PDF Text always
+  takes the Latin one), once, and keeps them as before. Offline mode now includes all but the four Chinese, Japanese and Korean fonts (4 MB more);
   those are 16 MB each and still need one use online first.
+- **The service worker** (`sw.js`) used to drop a kept file when one of the same name came from elsewhere. PDF Editor's own
+  fallback fonts share three names with these, so it now does that for LibreOffice files only, which it was written for.
 - **The security header** no longer allows any outside host for fonts.
 
 `VITE_OCR_FONT_BASE_URL` still points a self-hosted copy elsewhere. `src/tests/script-fonts.test.ts` keeps all this.

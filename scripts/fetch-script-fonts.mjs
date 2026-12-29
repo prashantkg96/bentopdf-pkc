@@ -17,8 +17,8 @@ import {
   renameSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'public/fonts/noto');
@@ -56,21 +56,22 @@ async function download(url) {
   throw new Error(`could not download ${url}: ${lastError?.message}`);
 }
 
-async function ensure([file, url]) {
-  const path = join(outDir, file);
-  if (!pinned[file]) {
+/** Puts one font at `path`, or throws. False if the right one was there already. */
+export async function ensureFont(path, url, expected, get = download) {
+  const file = basename(path);
+  if (!expected) {
     throw new Error(
       `${file} has no SHA-256 in scripts/script-fonts.sha256.json`
     );
   }
-  if (existsSync(path) && sha256(readFileSync(path)) === pinned[file]) {
+  if (existsSync(path) && sha256(readFileSync(path)) === expected) {
     return false;
   }
-  const bytes = await download(url);
+  const bytes = await get(url);
   const actual = sha256(bytes);
-  if (actual !== pinned[file]) {
+  if (actual !== expected) {
     throw new Error(
-      `${file} is not the pinned file (SHA-256 ${actual}, expected ${pinned[file]})`
+      `${file} is not the pinned file (SHA-256 ${actual}, expected ${expected})`
     );
   }
   if (bytes.length > MAX_BYTES) {
@@ -81,20 +82,32 @@ async function ensure([file, url]) {
   return true;
 }
 
-if (process.env.VITE_OCR_FONT_BASE_URL?.trim()) {
-  console.log('[script-fonts] VITE_OCR_FONT_BASE_URL is set: nothing to fetch');
-} else {
+async function main() {
+  if (process.env.VITE_OCR_FONT_BASE_URL?.trim()) {
+    console.log(
+      '[script-fonts] VITE_OCR_FONT_BASE_URL is set: nothing to fetch'
+    );
+    return;
+  }
   mkdirSync(outDir, { recursive: true });
   const queue = [...sources];
   let fetched = 0;
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       for (let next = queue.shift(); next; next = queue.shift()) {
-        if (await ensure(next)) fetched++;
+        const [file, url] = next;
+        if (await ensureFont(join(outDir, file), url, pinned[file])) fetched++;
       }
     })
   );
   console.log(
     `[script-fonts] ${sources.size} fonts ready in public/fonts/noto (${fetched} downloaded)`
   );
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  await main();
 }

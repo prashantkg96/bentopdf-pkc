@@ -255,11 +255,20 @@ async function findCachedFile(requestUrl) {
   return null;
 }
 
+// PKC: only for LibreOffice, the one payload that can come from here or from a
+// CDN (getLocalPathForCDNUrl). Matching on the bare file name for everything
+// threw away PDF Editor's fallback NotoSans-Regular.ttf, kept from the wasm
+// proxy, as soon as OCR stored its own font of that name from /fonts/noto/, and
+// pages without embedded fonts then came out blank offline.
+const LIBREOFFICE_PATH =
+  /\/(libreoffice(-wasm)?|@matbee\/libreoffice-converter)/;
+
 async function removeDuplicateCache(cache, fileName, isCDN) {
   const requests = await cache.keys();
 
   for (const req of requests) {
     const reqUrl = new URL(req.url);
+    if (!LIBREOFFICE_PATH.test(reqUrl.pathname)) continue;
     if (reqUrl.pathname.split('/').pop() === fileName) {
       const reqIsCDN = trustedCdnOrigins.has(reqUrl.origin);
       if (reqIsCDN !== isCDN) {
