@@ -19,7 +19,7 @@ const MESSAGES = {
   notAvailableHere: "Timestamps aren't available on this copy of the site.",
   locked:
     'This PDF is protected with a password. Remove the protection first, then add the timestamp.',
-  unreadable: "We couldn't read this PDF. It may be damaged or empty.",
+  other: "We couldn't timestamp this PDF. It may be damaged or empty.",
 } as const;
 
 /**
@@ -100,5 +100,5 @@ function explain(error: unknown): string {
   }
   // What node-forge says of a reply that is not a timestamp
   if (/\bDER\b|ASN\.1/.test(text)) return MESSAGES.unavailable;
-  return /is encrypted/.test(text) ? MESSAGES.locked : MESSAGES.unreadable;
+  return /is encrypted/.test(text) ? MESSAGES.locked : MESSAGES.other;
 }

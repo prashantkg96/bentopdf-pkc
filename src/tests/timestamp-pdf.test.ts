@@ -157,7 +157,7 @@ describe('timestampPdf, with the real signer and the real relay', () => {
       'protected with a password'
     );
     await expect(timestampPdf(new Uint8Array([1, 2, 3]))).rejects.toThrow(
-      "couldn't read this PDF"
+      "couldn't timestamp this PDF"
     );
     expect(sent).toEqual([]);
   });
