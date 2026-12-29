@@ -309,6 +309,14 @@
   --color-indigo-700: var(--primary-strong) !important;
 }
 
+/* The blue notes (Timestamp PDF, Digital Sign, Form Filler, Form Creator) put
+   pale blue text on a see-through dark blue. Over a cream panel that comes out
+   as pale blue on grey-blue, about 1:1. The text goes dark there instead. Not a
+   palette remap: blue-300 and -400 are also button and ring colours. */
+[data-theme='light'] :is(.text-blue-300, .text-blue-400, .text-blue-400\/80) {
+  color: #162456;
+}
+
 @layer base {
   /* Dark (default): leave the backdrop transparent so `color-scheme: dark` paints
      the browser's dark canvas (~#121212), identical to the homepage — not the
