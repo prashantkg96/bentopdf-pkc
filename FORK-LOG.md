@@ -822,7 +822,7 @@ a connection. Opening the home page once, and then the tool, is enough.
 
 ## 2026-12-30: offline copies from whichever page a visitor opens first
 
-At Prashant's word ("sure"). On the branch `laptop/offline-from-any-page`, not deployed.
+At Prashant's word ("sure"). Merged into `main` the same day, not deployed yet.
 
 - **What was wrong.** The gap noted in the entry above. The home page itself also needed a second visit before it opened offline.
 - **Every page registers the service worker now:** `main.ts` imports `sw-register.ts`, and the two home pages lost their own
