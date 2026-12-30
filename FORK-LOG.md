@@ -788,3 +788,24 @@ worse than live. One test looked for Unix line endings and failed on Windows; me
 **On the live site after the deploy,** signed out: the same tools again, and a browser that held the old version moved to
 this one at its first visit. With offline mode on, that browser needs about half a minute on the home page to fetch the new
 fonts. With the connection cut, OCR reads English at once; Hindi OCR and Edit PDF Text need one use online first, as before.
+
+## 2026-12-29: OCR says when a language can't be downloaded
+
+At Prashant's word ("Fix the Hindi OCR fault"). On the branch `laptop/ocr-failed-download`, not deployed yet.
+
+- **What went wrong.** A language file that could not be downloaded left OCR waiting for ever, with "loading language
+  traineddata" on the page and no message. Every language but a kept one did it, not Hindi alone. The fault is in
+  tesseract.js 7: `createWorker()` only rejects when its core fails to load. For a failed language file, or one the engine
+  refuses, its promise never settles; only `errorHandler` hears of it, and nobody passed one.
+- **The fix** is in `createConfiguredTesseractWorker()` (`src/js/utils/tesseract-runtime.ts`), which all three users of OCR
+  go through. It listens to `errorHandler`, stops the worker that failed, and throws an `OcrStartError` whose message can be
+  shown as it is. tesseract.js never hands over a worker that failed to start, so the constructor is watched for that one call.
+- **OCR PDF** shows "OCR Language Not Downloaded" and goes back to its options, with the file and the languages still chosen.
+- **Compare** switches its OCR off, compares the pages without it and says so. It used to wait for ever as well.
+- **Workflow** stops at the OCR step with the same message.
+
+`src/tests/tesseract-start-failure.test.ts` uses the real library, so an update that stops calling `errorHandler` fails it.
+
+**Checked on the laptop:** the live version still waited after 45 seconds. The new build gave the message in about 2 seconds
+in Chrome, Firefox and WebKit, and left no worker behind. OCR read Hindi on the same page once the connection was back, and
+offline after that one use.

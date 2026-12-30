@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "public/locales/en/tools.json": {
-    "mtime": 1798550940.2089148,
-    "ast_hash": "fccbfeefcbfe6a803778d0ca67ca3f83",
+    "mtime": 1798560023.8846424,
+    "ast_hash": "280ecc2975926b1613aa265bf012dd56",
     "semantic_hash": ""
   },
   "public/pdfjs-annotation-viewer/pdfjs-annotation-extension-testdata.json": {
@@ -475,8 +475,8 @@
     "semantic_hash": ""
   },
   "src/js/logic/compare-pdfs-page.ts": {
-    "mtime": 1788491497.9446752,
-    "ast_hash": "ce5e9d3f4d628fdedc3abdf61af4e13a",
+    "mtime": 1798560066.303722,
+    "ast_hash": "876ad0f3855106d88366349ff00bd012",
     "semantic_hash": ""
   },
   "src/js/logic/compare-render.ts": {
@@ -695,9 +695,9 @@
     "semantic_hash": "d08fb9bc503527fe8b39173707765f13"
   },
   "src/js/logic/ocr-pdf-page.ts": {
-    "mtime": 1782151870.1230462,
-    "ast_hash": "f0bb6ee555aed321987d7d47dc79ee42",
-    "semantic_hash": "f0bb6ee555aed321987d7d47dc79ee42"
+    "mtime": 1798560023.8826268,
+    "ast_hash": "c9575d838b92fe6e4fc4b31f8b2f572a",
+    "semantic_hash": ""
   },
   "src/js/logic/organize-pdf-page.ts": {
     "mtime": 1788491497.9571955,
@@ -1575,9 +1575,9 @@
     "semantic_hash": "8956da333be4404ecca02dbc02c0abe1"
   },
   "src/js/utils/tesseract-runtime.ts": {
-    "mtime": 1782151870.198233,
-    "ast_hash": "d1ef5e727960f63b48deeea43a0c9a57",
-    "semantic_hash": "d1ef5e727960f63b48deeea43a0c9a57"
+    "mtime": 1798560647.438136,
+    "ast_hash": "cb781b5843d87ac4aa07e73e42be5a66",
+    "semantic_hash": ""
   },
   "src/js/utils/tiff-utils.ts": {
     "mtime": 1782151870.198233,
@@ -2140,9 +2140,9 @@
     "semantic_hash": "1ceb11d6440906a4d903446296ce460c"
   },
   "src/tests/tesseract-runtime.test.ts": {
-    "mtime": 1782929905.004784,
-    "ast_hash": "642773c633f70e4f6bcc59559491d227",
-    "semantic_hash": "642773c633f70e4f6bcc59559491d227"
+    "mtime": 1798560647.4591548,
+    "ast_hash": "f5b3e98ae00b9e1ed8ed26d2807d33e1",
+    "semantic_hash": ""
   },
   "src/tests/tiff-to-pdf.test.ts": {
     "mtime": 1782151870.3000205,
@@ -3960,8 +3960,8 @@
     "semantic_hash": ""
   },
   "FORK-LOG.md": {
-    "mtime": 1798552223.2812643,
-    "ast_hash": "2d99bf78ef6ce074c1e58e8675b0bac7",
+    "mtime": 1798561079.2852786,
+    "ast_hash": "f0caf9f1e286d7581f85934f7cec68d1",
     "semantic_hash": ""
   },
   "docs/tools/duplex-collate.md": {
@@ -5217,6 +5217,11 @@
   "public/fonts/noto/OFL-NotoSansCJK.txt": {
     "mtime": 1798550940.2073798,
     "ast_hash": "8da0191819a66832fd02e9da634ded74",
+    "semantic_hash": ""
+  },
+  "src/tests/tesseract-start-failure.test.ts": {
+    "mtime": 1798560066.317237,
+    "ast_hash": "662ea2d54eb531779e8a81b83b84326c",
     "semantic_hash": ""
   }
 }

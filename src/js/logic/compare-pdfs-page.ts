@@ -17,6 +17,7 @@ import type {
 } from '../compare/types.ts';
 import { exportComparePdf } from '../compare/reporting/export-compare-pdf.ts';
 import { LRUCache } from '../compare/lru-cache.ts';
+import { OcrStartError } from '../utils/tesseract-runtime.js';
 import { COMPARE_CACHE_MAX_SIZE } from '../compare/config.ts';
 import {
   getElement,
@@ -548,7 +549,18 @@ async function buildReportResults() {
   return results;
 }
 
-async function renderBothPages() {
+function setUseOcr(useOcr: boolean) {
+  pageState.useOcr = useOcr;
+  for (const id of ['ocr-toggle', 'overlay-ocr-toggle']) {
+    const toggle = getElement<HTMLInputElement>(id);
+    if (toggle) toggle.checked = useOcr;
+  }
+  caches.pageModelCache.clear();
+  caches.comparisonCache.clear();
+  caches.comparisonResultsCache.clear();
+}
+
+async function renderBothPages(): Promise<void> {
   if (!pageState.pdfDoc1 || !pageState.pdfDoc2) return;
 
   const pair = getActivePair();
@@ -574,27 +586,42 @@ async function renderBothPages() {
 
   const ctx = getRenderContext();
 
-  const comparison = await computeComparisonForPair(
-    pageState.pdfDoc1,
-    pageState.pdfDoc2,
-    pair,
-    caches,
-    ctx,
-    {
-      renderTargets: {
-        left: {
-          canvas: canvas1,
-          container: container1,
-          placeholderId: 'placeholder-1',
+  let comparison: Awaited<ReturnType<typeof computeComparisonForPair>>;
+  try {
+    comparison = await computeComparisonForPair(
+      pageState.pdfDoc1,
+      pageState.pdfDoc2,
+      pair,
+      caches,
+      ctx,
+      {
+        renderTargets: {
+          left: {
+            canvas: canvas1,
+            container: container1,
+            placeholderId: 'placeholder-1',
+          },
+          right: {
+            canvas: canvas2,
+            container: container2,
+            placeholderId: 'placeholder-2',
+          },
         },
-        right: {
-          canvas: canvas2,
-          container: container2,
-          placeholderId: 'placeholder-2',
-        },
-      },
-    }
-  );
+      }
+    );
+  } catch (e) {
+    if (gen !== renderGeneration) return;
+    if (!(e instanceof OcrStartError)) throw e;
+
+    // PKC: the pages can still be compared without their scanned text.
+    console.error('OCR could not start:', e);
+    setUseOcr(false);
+    showAlert(
+      'Compared Without OCR',
+      `OCR is switched off for now, so text in scanned pages is not compared. ${e.message}`
+    );
+    return renderBothPages();
+  }
 
   if (gen !== renderGeneration) return;
 
@@ -1073,16 +1100,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   async function handleOcrToggleChange(nextValue: boolean) {
     try {
-      pageState.useOcr = nextValue;
-      if (ocrToggle) {
-        ocrToggle.checked = nextValue;
-      }
-      if (overlayOcrToggle) {
-        overlayOcrToggle.checked = nextValue;
-      }
-      caches.pageModelCache.clear();
-      caches.comparisonCache.clear();
-      caches.comparisonResultsCache.clear();
+      setUseOcr(nextValue);
       if (pageState.pdfDoc1 && pageState.pdfDoc2) {
         await renderBothPages();
       }
@@ -1184,7 +1202,12 @@ document.addEventListener('DOMContentLoaded', function () {
           );
         } catch (e) {
           console.error('PDF export failed:', e);
-          showAlert('Export Error', 'Could not export comparison PDF.');
+          showAlert(
+            'Export Error',
+            e instanceof OcrStartError
+              ? e.message
+              : 'Could not export comparison PDF.'
+          );
         } finally {
           hideLoader();
         }

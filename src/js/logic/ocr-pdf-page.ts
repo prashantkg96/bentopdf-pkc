@@ -10,6 +10,7 @@ import {
   resolveConfiguredTesseractAvailableLanguages,
   UnsupportedOcrLanguageError,
 } from '../utils/tesseract-language-availability.js';
+import { OcrStartError } from '../utils/tesseract-runtime.js';
 import { initI18n, t } from '../i18n/index.js';
 
 const pageState: OcrState = {
@@ -182,6 +183,15 @@ async function runOCR() {
     console.error(e);
     if (e instanceof UnsupportedOcrLanguageError) {
       showAlert(t('tools:ocrPdf.languageUnavailableTitle'), e.message);
+    } else if (e instanceof OcrStartError) {
+      showAlert(
+        t(
+          e.download
+            ? 'tools:ocrPdf.languageDownloadTitle'
+            : 'tools:ocrPdf.ocrErrorTitle'
+        ),
+        e.message
+      );
     } else {
       showAlert(
         t('tools:ocrPdf.ocrErrorTitle'),
