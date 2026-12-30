@@ -822,7 +822,8 @@ a connection. Opening the home page once, and then the tool, is enough.
 
 ## 2026-12-30: offline copies from whichever page a visitor opens first
 
-At Prashant's word ("sure"). Merged into `main` the same day, not deployed yet.
+At Prashant's word ("sure"). Merged into `main` and **live since 2026-12-30, 14:56 IST**
+(version `40965b95-67a2-4a91-9613-76986be12014`; the one before it was `75fbc091-5f96-46ee-979f-0701fb5bdb4d`).
 
 - **What was wrong.** The gap noted in the entry above. The home page itself also needed a second visit before it opened offline.
 - **Every page registers the service worker now:** `main.ts` imports `sw-register.ts`, and the two home pages lost their own
@@ -840,4 +841,5 @@ Merge says "Failed to load one or more PDF files" until then, on the live versio
 **Checked on the laptop,** on this build under the real address: one visit and then no connection, on seven pages in Chrome and
 on Merge in Firefox and WebKit. Files chosen before the worker arrived stayed, and merged. A browser with the live version took
 the new worker at its next visit, with no reload. Also: arriving from the main site, two PDFs handed over from File tools, and
-offline mode switched on after a tool was opened first.
+offline mode switched on after a tool was opened first. On the live site after the deploy, signed out: the same again but for
+arriving from the main site, all 135 pages answer with this version, and OCR, Compare, Workflow, Edit PDF Text and Merge work.
