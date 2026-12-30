@@ -819,3 +819,25 @@ used gives the message, and with offline mode on Merge works and Compare, Workfl
 **Seen while checking, and older than this:** only `index.html` and `simple-index.html` load `sw-register.ts`, so a browser
 that has only opened a tool's own page (from a search result, say) has no offline helper, and that page does not open without
 a connection. Opening the home page once, and then the tool, is enough.
+
+## 2026-12-30: offline copies from whichever page a visitor opens first
+
+At Prashant's word ("sure"). On the branch `laptop/offline-from-any-page`, not deployed.
+
+- **What was wrong.** The gap noted in the entry above. The home page itself also needed a second visit before it opened offline.
+- **Every page registers the service worker now:** `main.ts` imports `sw-register.ts`, and the two home pages lost their own
+  script tags for it. `tools.html`, the one page without `main.ts`, has a tag of its own.
+- **The first page is kept at once.** It loads before the worker is there, so the page hands over what it loaded (`KEEP_PAGE`
+  in `sw.js`). The worker reads the browser's own copies (`force-cache`), so the server is asked for nothing twice, and it
+  takes only this app's files and the site's shared menu.
+- **No tool's page is ever reloaded.** `sw-register.ts` reloads the page when a new worker takes over. That is still so on the
+  home page, but on a tool's page a file may be open.
+- `CACHE_VERSION` stays at v17, so nobody's offline copy is thrown away.
+
+**Unchanged:** a tool's page opens offline, but the tool works there only once it has been used online, or with offline mode on.
+Merge says "Failed to load one or more PDF files" until then, on the live version too (`pdf.worker` comes with the first file).
+
+**Checked on the laptop,** on this build under the real address: one visit and then no connection, on seven pages in Chrome and
+on Merge in Firefox and WebKit. Files chosen before the worker arrived stayed, and merged. A browser with the live version took
+the new worker at its next visit, with no reload. Also: arriving from the main site, two PDFs handed over from File tools, and
+offline mode switched on after a tool was opened first.

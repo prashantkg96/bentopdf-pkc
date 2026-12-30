@@ -1,6 +1,7 @@
 import './utils/map-upsert-polyfill.js';
 import { categories } from './config/tools.js';
 import './utils/pkc-tool-analytics.js'; // privacy-safe tool-usage logging (side-effect import)
+import './sw-register.js'; // offline copies, from whichever page a visitor opens first
 import './pwa-nav.js'; // trims the top-pill nav to in-scope links when installed as a PWA
 import './nav-yield.js'; // the sticky top pill moves out of a tool workspace's way
 import './utils/internet-required.js'; // Office→PDF needs the network; say so offline

@@ -2,6 +2,10 @@
  * Service Worker Registration
  * Registers the service worker to enable offline caching
  *
+ * main.ts imports this, so every page registers it (tools.html, which has no
+ * main.ts, loads it itself). It used to be the home page alone, and a visitor
+ * who arrived on a tool from a search result had no offline copy of anything.
+ *
  * Note: Service Worker is disabled in development mode to prevent
  * conflicts with Vite's HMR (Hot Module Replacement)
  */
@@ -44,11 +48,30 @@ function sendTrustedHostsToSw(target: ServiceWorker | null | undefined) {
   target.postMessage({ type: 'SET_TRUSTED_CDN_HOSTS', hosts });
 }
 
+/**
+ * A first visit loads its page before the service worker is there, so none of
+ * that page passed through it. Hand over what was loaded, or the page opens
+ * offline only after a second visit. The browser still holds these files, so
+ * keeping them costs no download (sw.js, KEEP_PAGE).
+ */
+function keepThisPage(sw: ServiceWorker) {
+  const urls = new Set([window.location.origin + window.location.pathname]);
+  for (const { name } of performance.getEntriesByType('resource')) {
+    urls.add(name);
+  }
+  sw.postMessage({ type: 'KEEP_PAGE', urls: [...urls] });
+}
+
+function whenLoaded(run: () => void) {
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run);
+}
+
 if (isDevelopment) {
   console.log('[Dev Mode] Service Worker registration skipped in development');
   console.log('Service Worker will be active in production builds');
 } else if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
+  whenLoaded(() => {
     const swPath = `${import.meta.env.BASE_URL}sw.js`;
     // Absolute URL of *our* SW, so we can tell it apart from any other SW that
     // may already control this page (e.g. the main PKC site registers a
@@ -133,8 +156,13 @@ if (isDevelopment) {
       // waited for. hadOwnController is false in exactly that case.
       if (!hadOwnController) {
         console.log('[SW] First install claimed this page; not reloading.');
+        const controller = navigator.serviceWorker.controller;
+        if (controller?.scriptURL === swUrl) keepThisPage(controller);
         return;
       }
+      // Never on a tool's page: a file may be open there, and no reload brings
+      // it back. Only the home page has this button.
+      if (!document.getElementById('offline-toggle')) return;
       console.log('[SW] New service worker took over, reloading...');
       window.location.reload();
     });

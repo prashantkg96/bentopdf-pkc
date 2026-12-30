@@ -1166,9 +1166,9 @@
     "word_count": 1539
   },
   "index.html": {
-    "size": 56426,
-    "mtime_ns": 1797941957609779400,
-    "word_count": 4243
+    "size": 56362,
+    "mtime_ns": 1798601189780920900,
+    "word_count": 4240
   },
   "licensing.html": {
     "size": 47392,
@@ -1300,7 +1300,7 @@
   },
   "public/locales/en/tools.json": {
     "size": 64050,
-    "mtime_ns": 1798560023884642300,
+    "mtime_ns": 1798596624539664200,
     "word_count": 7027,
     "hashes": {
       "public/locales/en/tools.json": "bd44f5216cc6a71edb8c3a1c23f9a2b53bec276db8c0d9f86c6790491f5f62ce"
@@ -2468,9 +2468,9 @@
     "word_count": 73
   },
   "public/sw.js": {
-    "size": 17175,
-    "mtime_ns": 1798550940208914800,
-    "word_count": 1846
+    "size": 18096,
+    "mtime_ns": 1798601248745928000,
+    "word_count": 1960
   },
   "public/workers/add-attachments.worker.d.ts": {
     "size": 566,
@@ -2637,9 +2637,9 @@
     }
   },
   "simple-index.html": {
-    "size": 19654,
-    "mtime_ns": 1798550940216289300,
-    "word_count": 1588
+    "size": 19590,
+    "mtime_ns": 1798601189780920900,
+    "word_count": 1585
   },
   "src/js/canvasEditor.ts": {
     "size": 10802,
@@ -2843,7 +2843,7 @@
   },
   "src/js/logic/compare-pdfs-page.ts": {
     "size": 38421,
-    "mtime_ns": 1798560066303722000,
+    "mtime_ns": 1798596624541745300,
     "word_count": 2997
   },
   "src/js/logic/compare-render.ts": {
@@ -3063,7 +3063,7 @@
   },
   "src/js/logic/ocr-pdf-page.ts": {
     "size": 15687,
-    "mtime_ns": 1798560023882626800,
+    "mtime_ns": 1798596624541745300,
     "word_count": 1197
   },
   "src/js/logic/organize-pdf-page.ts": {
@@ -3362,9 +3362,9 @@
     "word_count": 596
   },
   "src/js/main.ts": {
-    "size": 52830,
-    "mtime_ns": 1797946666762913300,
-    "word_count": 4106
+    "size": 52918,
+    "mtime_ns": 1798601253317870700,
+    "word_count": 4118
   },
   "src/js/mobileMenu.ts": {
     "size": 1940,
@@ -3392,9 +3392,9 @@
     "word_count": 75
   },
   "src/js/sw-register.ts": {
-    "size": 5851,
-    "mtime_ns": 1788491497976260700,
-    "word_count": 633
+    "size": 7137,
+    "mtime_ns": 1798602117628888800,
+    "word_count": 815
   },
   "src/js/types/add-blank-page-type.ts": {
     "size": 159,
@@ -3943,7 +3943,7 @@
   },
   "src/js/utils/tesseract-runtime.ts": {
     "size": 6901,
-    "mtime_ns": 1798560647438136000,
+    "mtime_ns": 1798596624543750200,
     "word_count": 733
   },
   "src/js/utils/tiff-utils.ts": {
@@ -5065,8 +5065,8 @@
     "word_count": 246
   },
   "src/tests/tesseract-runtime.test.ts": {
-    "size": 7690,
-    "mtime_ns": 1798560647459154800,
+    "size": 7930,
+    "mtime_ns": 1798596624543750200,
     "word_count": 616
   },
   "src/tests/tiff-to-pdf.test.ts": {
@@ -5138,9 +5138,9 @@
     "word_count": 1186
   },
   "tools.html": {
-    "size": 24141,
-    "mtime_ns": 1797087332250865700,
-    "word_count": 1934
+    "size": 24206,
+    "mtime_ns": 1798602117624491700,
+    "word_count": 1937
   },
   "tsconfig.json": {
     "size": 1933,
@@ -5185,11 +5185,11 @@
     }
   },
   "FORK-LOG.md": {
-    "size": 67630,
-    "mtime_ns": 1798561079285278500,
-    "word_count": 8310,
+    "size": 70307,
+    "mtime_ns": 1798602117628888800,
+    "word_count": 8763,
     "hashes": {
-      "fork-log.md": "f994ee7da96f1826511592b12c98009bbec72d1bdd0985d335eff3f6bec4abb8"
+      "fork-log.md": "cb9b17ca8f9dd7c00adc75bc242f5750587b95f17457c589707377cb56ce3abf"
     }
   },
   "docs/public/images/pkc-icon-192.png": {
@@ -6055,7 +6055,12 @@
   },
   "src/tests/tesseract-start-failure.test.ts": {
     "size": 1627,
-    "mtime_ns": 1798560066317236800,
+    "mtime_ns": 1798596624545257300,
     "word_count": 177
+  },
+  "src/tests/sw-register.test.ts": {
+    "size": 7047,
+    "mtime_ns": 1798602117628888800,
+    "word_count": 673
   }
 }
