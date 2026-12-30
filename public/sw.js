@@ -387,7 +387,7 @@ async function cacheInBatches(cache, urls, batchSize = 5) {
  * Caches in batches, skips already-cached URLs, and reports progress back to
  * the requesting page so it can show a progress bar.
  */
-async function precacheUrls(urls, client) {
+async function precacheUrls(urls, client, cacheMode = 'no-cache') {
   const cache = await caches.open(CACHE_NAME);
   const total = urls.length;
   let done = 0;
@@ -401,7 +401,7 @@ async function precacheUrls(urls, client) {
           const absUrl = new URL(url, self.location.href).href;
           const hit = await cache.match(absUrl);
           if (!hit) {
-            const res = await fetch(url, { cache: 'no-cache' });
+            const res = await fetch(url, { cache: cacheMode });
             if (res && res.ok && res.status === 200) {
               const body = await res.arrayBuffer();
               // Reconstruct a fresh (non-redirected) response — a redirected
@@ -436,6 +436,21 @@ async function precacheUrls(urls, client) {
   }
   if (client && client.postMessage) {
     client.postMessage({ type: 'PRECACHE_DONE', total, failed });
+  }
+}
+
+/** This app's pages and files, and the site's shared menu. Never an API. */
+function isOwnFile(url) {
+  try {
+    const { origin, pathname, searchParams } = new URL(url);
+    return (
+      origin === self.location.origin &&
+      !searchParams.has('t') &&
+      (pathname.startsWith(`${getBasePath()}/`) ||
+        pathname.startsWith('/assets/'))
+    );
+  } catch (e) {
+    return false;
   }
 }
 
@@ -475,6 +490,16 @@ self.addEventListener('message', (event) => {
   if (event.data.type === 'PRECACHE_URLS' && Array.isArray(event.data.urls)) {
     const urls = event.data.urls.filter((u) => typeof u === 'string');
     event.waitUntil(precacheUrls(urls, event.source));
+    return;
+  }
+
+  // PKC: the page a visitor opened first, which was loaded before this worker
+  // could see it. force-cache reads the copy the browser has just fetched, so
+  // this asks the server for nothing. No client: offline-mode.ts would take a
+  // PRECACHE_DONE for its own.
+  if (event.data.type === 'KEEP_PAGE' && Array.isArray(event.data.urls)) {
+    const urls = event.data.urls.filter(isOwnFile);
+    event.waitUntil(precacheUrls(urls, null, 'force-cache'));
     return;
   }
 

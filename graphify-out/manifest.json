@@ -55,7 +55,7 @@
     "semantic_hash": ""
   },
   "public/locales/en/tools.json": {
-    "mtime": 1798560023.8846424,
+    "mtime": 1798596624.5396643,
     "ast_hash": "280ecc2975926b1613aa265bf012dd56",
     "semantic_hash": ""
   },
@@ -115,8 +115,8 @@
     "semantic_hash": "6e012f7b226d0164c82dc8c497b808b1"
   },
   "public/sw.js": {
-    "mtime": 1798550940.2089148,
-    "ast_hash": "3069929a81d12bf0cc954ba41798a9c8",
+    "mtime": 1798601248.745928,
+    "ast_hash": "ffd61fd7ae34ce31f4889ae9d064cd0d",
     "semantic_hash": ""
   },
   "public/workers/add-attachments.worker.d.ts": {
@@ -475,7 +475,7 @@
     "semantic_hash": ""
   },
   "src/js/logic/compare-pdfs-page.ts": {
-    "mtime": 1798560066.303722,
+    "mtime": 1798596624.5417452,
     "ast_hash": "876ad0f3855106d88366349ff00bd012",
     "semantic_hash": ""
   },
@@ -695,7 +695,7 @@
     "semantic_hash": "d08fb9bc503527fe8b39173707765f13"
   },
   "src/js/logic/ocr-pdf-page.ts": {
-    "mtime": 1798560023.8826268,
+    "mtime": 1798596624.5417452,
     "ast_hash": "c9575d838b92fe6e4fc4b31f8b2f572a",
     "semantic_hash": ""
   },
@@ -995,8 +995,8 @@
     "semantic_hash": ""
   },
   "src/js/main.ts": {
-    "mtime": 1797946666.7629132,
-    "ast_hash": "bd327e5362f3520bb64bb06a4e4f0ab4",
+    "mtime": 1798601253.3178706,
+    "ast_hash": "33caf88ae34b4f396dc6f43985627609",
     "semantic_hash": ""
   },
   "src/js/mobileMenu.ts": {
@@ -1025,8 +1025,8 @@
     "semantic_hash": "b49c8d9b4e3783a55f464cc585e31234"
   },
   "src/js/sw-register.ts": {
-    "mtime": 1788491497.9762607,
-    "ast_hash": "580dfb42b4fa0178daf946f551e13735",
+    "mtime": 1798602117.6288888,
+    "ast_hash": "9d4295169baba7d5fb3285437cbbb7db",
     "semantic_hash": ""
   },
   "src/js/types/add-blank-page-type.ts": {
@@ -1575,7 +1575,7 @@
     "semantic_hash": "8956da333be4404ecca02dbc02c0abe1"
   },
   "src/js/utils/tesseract-runtime.ts": {
-    "mtime": 1798560647.438136,
+    "mtime": 1798596624.5437503,
     "ast_hash": "cb781b5843d87ac4aa07e73e42be5a66",
     "semantic_hash": ""
   },
@@ -2140,8 +2140,8 @@
     "semantic_hash": "1ceb11d6440906a4d903446296ce460c"
   },
   "src/tests/tesseract-runtime.test.ts": {
-    "mtime": 1798560647.4591548,
-    "ast_hash": "f5b3e98ae00b9e1ed8ed26d2807d33e1",
+    "mtime": 1798596624.5437503,
+    "ast_hash": "6e9b617659fe4dad2d9b1fdad21cd95f",
     "semantic_hash": ""
   },
   "src/tests/tiff-to-pdf.test.ts": {
@@ -3025,8 +3025,8 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797941957.6097794,
-    "ast_hash": "7f3f5d27cf6080ef2406c589888d1fd1",
+    "mtime": 1798601189.780921,
+    "ast_hash": "43f7fefd735f4f55d01d197f16ed626f",
     "semantic_hash": ""
   },
   "licensing.html": {
@@ -3090,8 +3090,8 @@
     "semantic_hash": ""
   },
   "simple-index.html": {
-    "mtime": 1798550940.2162893,
-    "ast_hash": "4ec409a53a168ecc45e0a31c3005fd78",
+    "mtime": 1798601189.780921,
+    "ast_hash": "c89a8b7ae750517d80b576b6c6a04a3b",
     "semantic_hash": ""
   },
   "src/pages/add-attachments.html": {
@@ -3655,8 +3655,8 @@
     "semantic_hash": ""
   },
   "tools.html": {
-    "mtime": 1797087332.2508657,
-    "ast_hash": "c3211afc71f4ade7650abda2da3a9e8a",
+    "mtime": 1798602117.6244917,
+    "ast_hash": "b66260202d4a8647f81fb6df1a419c1c",
     "semantic_hash": ""
   },
   "src/tests/fixtures/sample.pdf": {
@@ -3960,8 +3960,8 @@
     "semantic_hash": ""
   },
   "FORK-LOG.md": {
-    "mtime": 1798561079.2852786,
-    "ast_hash": "f0caf9f1e286d7581f85934f7cec68d1",
+    "mtime": 1798602117.6288888,
+    "ast_hash": "f0bcf49ecfcc1729e03f20faa8ddbf5d",
     "semantic_hash": ""
   },
   "docs/tools/duplex-collate.md": {
@@ -5220,8 +5220,13 @@
     "semantic_hash": ""
   },
   "src/tests/tesseract-start-failure.test.ts": {
-    "mtime": 1798560066.317237,
+    "mtime": 1798596624.5452573,
     "ast_hash": "662ea2d54eb531779e8a81b83b84326c",
+    "semantic_hash": ""
+  },
+  "src/tests/sw-register.test.ts": {
+    "mtime": 1798602117.6288888,
+    "ast_hash": "04f2e73f689188226c2e5a6d9868b3d8",
     "semantic_hash": ""
   }
 }
