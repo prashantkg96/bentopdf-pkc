@@ -791,7 +791,8 @@ fonts. With the connection cut, OCR reads English at once; Hindi OCR and Edit PD
 
 ## 2026-12-29: OCR says when a language can't be downloaded
 
-At Prashant's word ("Fix the Hindi OCR fault"). Merged into `main` on 2026-12-30, not deployed yet.
+At Prashant's word ("Fix the Hindi OCR fault"). Merged into `main` and **live since 2026-12-30, 08:20 IST**
+(version `75fbc091-5f96-46ee-979f-0701fb5bdb4d`; the one before it was `dd4970fc-3c6d-4832-bad1-cb92b0d2c96d`).
 
 - **What went wrong.** A language file that could not be downloaded left OCR waiting for ever, with "loading language
   traineddata" on the page and no message. Every language but a kept one did it, not Hindi alone. The fault is in
@@ -809,3 +810,12 @@ At Prashant's word ("Fix the Hindi OCR fault"). Merged into `main` on 2026-12-30
 **Checked on the laptop:** the live version still waited after 45 seconds. The new build gave the message in about 2 seconds
 in Chrome, Firefox and WebKit, and left no worker behind. OCR read Hindi on the same page once the connection was back, and
 offline after that one use.
+
+**On the live site after the deploy,** signed out: Chrome, Firefox and WebKit give the message within about 2 seconds; in
+Chrome, OCR reads Hindi on the same page once the connection is back. Compare and Workflow behave as above. OCR in English and
+Hindi, Edit PDF Text, Merge and the settings page work. With the connection cut, a language used once still reads, one never
+used gives the message, and with offline mode on Merge works and Compare, Workflow and Sign PDF open.
+
+**Seen while checking, and older than this:** only `index.html` and `simple-index.html` load `sw-register.ts`, so a browser
+that has only opened a tool's own page (from a search result, say) has no offline helper, and that page does not open without
+a connection. Opening the home page once, and then the tool, is enough.
