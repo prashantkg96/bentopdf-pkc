@@ -791,7 +791,7 @@ fonts. With the connection cut, OCR reads English at once; Hindi OCR and Edit PD
 
 ## 2026-12-29: OCR says when a language can't be downloaded
 
-At Prashant's word ("Fix the Hindi OCR fault"). On the branch `laptop/ocr-failed-download`, not deployed yet.
+At Prashant's word ("Fix the Hindi OCR fault"). Merged into `main` on 2026-12-30, not deployed yet.
 
 - **What went wrong.** A language file that could not be downloaded left OCR waiting for ever, with "loading language
   traineddata" on the page and no message. Every language but a kept one did it, not Hindi alone. The fault is in
